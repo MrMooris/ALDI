@@ -99,13 +99,18 @@ input:focus{outline:none;border-color:var(--amber-line)}
 .save{width:100%;height:42px;border-radius:10px;background:var(--amber);color:#1a1304;font-weight:600;font-size:14px}
 .save:hover{filter:brightness(1.08)}
 .gear{margin-top:16px;width:100%;color:var(--faint);font-size:12.5px;padding:8px}
+.sync{margin-left:8px;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--dim);background:var(--surface);vertical-align:middle}
+.sync.ok{color:#3ec9c0;border-color:rgba(62,201,192,.42)}
+.sync.busy{color:var(--amber);border-color:var(--amber-line)}
+.sync.err{color:var(--red);border-color:rgba(229,72,77,.4)}
+.kerr{font-size:12.5px;color:var(--red);min-height:18px;margin-bottom:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <span class="eyebrow">Beosztás · ALDI</span>
+      <span class="eyebrow">Beosztás · ALDI</span><button class="sync" id="sync" type="button">…</button>
       <h1>Munkanaptár · <span class="who">Marcell</span></h1>
     </div>
     <div class="totals">
@@ -179,11 +184,116 @@ input:focus{outline:none;border-color:var(--amber-line)}
   </div>
 </div></div>
 
+<div class="scrim" id="m3"><div class="modal">
+  <div class="modal-head"><div><div class="dow">Szinkron</div><h2>Közös kód</h2></div><button class="close-x" data-c>×</button></div>
+  <div class="modal-body">
+    <div class="sub" style="margin-top:0">Írd be a közös titkos kódot. Ugyanezt a kódot adjátok meg minden eszközön, így mindenhol ugyanaz az adat jelenik meg. A kód csak ezen az eszközön marad megjegyezve.</div>
+    <label>Titkos kód (legalább 12 karakter)</label>
+    <input type="text" id="kod" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="kerr" id="kerr"></div>
+    <button class="save" id="kmentes">Csatlakozás</button>
+  </div>
+</div></div>
+
 <script>
 const $=id=>document.getElementById(id);
-let S={rate:0,tax:0,base:320925,sf:61000,ot:24500,mh:0,hrs:6},L=[],M={};
-try{Object.assign(S,JSON.parse(localStorage.getItem('mf_s')||'{}'));L=JSON.parse(localStorage.getItem('mf_l')||'[]');M=JSON.parse(localStorage.getItem('mf_m')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('mf_s',JSON.stringify(S));localStorage.setItem('mf_l',JSON.stringify(L));localStorage.setItem('mf_m',JSON.stringify(M))}catch(e){}};
+/* ---------- Felhős szinkron (Supabase) ---------- */
+const SB_URL='https://tohybruxuqduewfmwefg.supabase.co';
+const SB_KEY='sb_publishable_rmDqjd0WBdrYf4ymvMQWKw_dWCuTFMA';
+
+const DEF={rate:0,tax:0,base:320925,sf:61000,ot:24500,mh:0,hrs:6};
+let S=Object.assign({},DEF),L=[],M={};
+let T=0,pending=false,CODE='',KID='',busy=false,pushTimer=null;
+try{
+  Object.assign(S,JSON.parse(localStorage.getItem('mf_s')||'{}'));
+  L=JSON.parse(localStorage.getItem('mf_l')||'[]');
+  M=JSON.parse(localStorage.getItem('mf_m')||'{}');
+  T=+localStorage.getItem('mf_t')||0;
+  pending=localStorage.getItem('mf_p')==='1';
+  CODE=localStorage.getItem('mf_k')||'';
+}catch(e){}
+
+function persist(){try{
+  localStorage.setItem('mf_s',JSON.stringify(S));
+  localStorage.setItem('mf_l',JSON.stringify(L));
+  localStorage.setItem('mf_m',JSON.stringify(M));
+  localStorage.setItem('mf_t',String(T));
+  localStorage.setItem('mf_p',pending?'1':'0');
+}catch(e){}}
+
+function setStatus(kind,text){const b=$('sync');b.className='sync'+(kind?' '+kind:'');b.textContent=text}
+
+async function keyId(code){
+  try{
+    if(window.crypto&&crypto.subtle){
+      const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mf1:'+code));
+      return Array.from(new Uint8Array(buf)).map(x=>x.toString(16).padStart(2,'0')).join('');
+    }
+  }catch(e){}
+  return 'p:'+code;
+}
+async function rpc(fn,body){
+  const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(fn+' '+r.status);
+  const t=await r.text();
+  return t?JSON.parse(t):null;
+}
+const hasLocalData=()=>L.length>0||Object.keys(M).length>0||T>0;
+
+async function push(){
+  if(!KID)return false;
+  const t=T;
+  setStatus('busy','⟳ Mentés…');
+  try{
+    await rpc('set_calendar',{k:KID,d:{S:S,L:L,M:M,t:t}});
+    if(T===t){pending=false;persist();setStatus('ok','☁ Szinkronizálva')}
+    else{schedulePush()}
+    return true;
+  }catch(e){
+    setStatus('err','⚠ Offline – később újrapróbálom');
+    return false;
+  }
+}
+function schedulePush(){clearTimeout(pushTimer);pushTimer=setTimeout(push,800)}
+
+function applyCloud(d){
+  S=Object.assign({},DEF,d.S||{});
+  L=Array.isArray(d.L)?d.L:[];
+  M=(d.M&&typeof d.M==='object')?d.M:{};
+  T=+d.t||0;pending=false;persist();
+  [['base'],['sf'],['ot'],['tax'],['mh'],['rate']].forEach(([k])=>{if(document.activeElement!==$(k))$(k).value=S[k]||''});
+  $('hrs').value=S.hrs||6;hrsUI();
+  render();
+  if($('m1').classList.contains('open'))openDay(sel);
+}
+
+async function pull(){
+  if(!CODE||busy)return;
+  busy=true;
+  try{
+    if(!KID)KID=await keyId(CODE);
+    if(pending&&T>0){await push();busy=false;return}
+    setStatus('busy','⟳ Frissítés…');
+    const res=await rpc('get_calendar',{k:KID});
+    const cloud=res&&res.data&&typeof res.data==='object'&&Object.keys(res.data).length?res.data:null;
+    if(!cloud){
+      if(hasLocalData()){if(!T)T=Date.now();pending=true;persist();await push()}
+      else setStatus('ok','☁ Szinkronizálva');
+    }else{
+      const ct=+cloud.t||0;
+      if(ct>T)applyCloud(cloud);
+      else if(ct<T){pending=true;persist();await push()}
+      setStatus('ok','☁ Szinkronizálva');
+    }
+  }catch(e){
+    setStatus('err','⚠ Offline');
+  }
+  busy=false;
+}
+
+/* ---------- Mentés (helyben + felhőbe) ---------- */
+const save=()=>{T=Date.now();pending=!!CODE;persist();if(CODE)schedulePush()};
+
 const pad=n=>String(n).padStart(2,'0');
 const WF=['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'],WA=['vas','hét','ked','sze','csü','pén','szo'];
 const iso=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
@@ -268,7 +378,29 @@ function hrsUI(){
 }
 $('hrs').value=S.hrs||6;$('hrs').onchange=()=>{S.hrs=+$('hrs').value;save();hrsUI()};
 hrsUI();
+
+/* ---------- Kód bekérése és szinkron indítása ---------- */
+function openCode(){$('kod').value=CODE;$('kerr').textContent='';$('m3').classList.add('open')}
+$('sync').onclick=openCode;
+$('kmentes').onclick=async()=>{
+  const v=$('kod').value.trim();
+  if(v.length<12){$('kerr').textContent='A kód legalább 12 karakter legyen.';return}
+  if(v!==CODE){
+    CODE=v;KID='';
+    try{localStorage.setItem('mf_k',CODE)}catch(e){}
+    /* új kódnál a felhős adat nyer, ha van; ha nincs, a helyi adat feltöltődik */
+    T=0;pending=false;persist();
+  }
+  $('m3').classList.remove('open');
+  await pull();
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+window.addEventListener('online',pull);
+setInterval(()=>{if(!document.hidden)pull()},10000);
+
 render();
+if(CODE){setStatus('busy','⟳ Csatlakozás…');pull()}
+else{setStatus('err','🔑 Nincs kód – koppints ide');openCode()}
 </script>
 </body>
 </html>

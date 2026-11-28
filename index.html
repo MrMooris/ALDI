@@ -188,7 +188,7 @@ input:focus{outline:none;border-color:var(--amber-line)}
   <div class="modal-head"><div><div class="dow">Szinkron</div><h2>Közös kód</h2></div><button class="close-x" data-c>×</button></div>
   <div class="modal-body">
     <div class="sub" style="margin-top:0">Írd be a közös titkos kódot. Ugyanezt a kódot adjátok meg minden eszközön, így mindenhol ugyanaz az adat jelenik meg. A kód csak ezen az eszközön marad megjegyezve.</div>
-    <label>Titkos kód (legalább 12 karakter)</label>
+    <label>Titkos kód (legalább 6 karakter)</label>
     <input type="text" id="kod" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
     <div class="kerr" id="kerr"></div>
     <button class="save" id="kmentes">Csatlakozás</button>
@@ -384,7 +384,7 @@ function openCode(){$('kod').value=CODE;$('kerr').textContent='';$('m3').classLi
 $('sync').onclick=openCode;
 $('kmentes').onclick=async()=>{
   const v=$('kod').value.trim();
-  if(v.length<12){$('kerr').textContent='A kód legalább 12 karakter legyen.';return}
+  if(v.length<6){$('kerr').textContent='A kód legalább 6 karakter legyen.';return}
   if(v!==CODE){
     CODE=v;KID='';
     try{localStorage.setItem('mf_k',CODE)}catch(e){}

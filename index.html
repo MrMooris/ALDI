@@ -93,6 +93,15 @@ h1 .who{color:var(--amber)}
 .evrow{display:flex;align-items:center;gap:10px;background:var(--bg-2);border:1px solid var(--line-soft);border-left:4px solid var(--ec);border-radius:12px;padding:9px 12px;margin-bottom:6px}
 .evrow .tt{flex:1;min-width:0}.evrow .tn{font-weight:600;overflow-wrap:anywhere}.evrow .ts{font-size:12px;color:var(--dim)}
 .evrow .strk{padding:0 8px}
+.selbtn.on{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber-hi)}
+.ych svg{width:100%;height:auto;display:block}
+.ych .gl{stroke:var(--line-soft);stroke-width:1}
+.ych .ml{fill:var(--dim);font-size:11px;text-anchor:middle}
+.ych .vl{fill:var(--text);font-size:10.5px;font-weight:600;text-anchor:middle}
+.ych .bh{fill:var(--amber)}.ych .bg{fill:#4fd18b}.ych .be{fill:var(--amber);opacity:.4}
+.ych .cu{stroke:var(--text);stroke-width:1.5}
+.ych .lg{font-size:11px;color:var(--dim);margin-top:6px;display:flex;gap:14px;flex-wrap:wrap}
+.ych .lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
 .swatches{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
 .sw{width:30px;height:30px;border-radius:50%;background:var(--ec);border:3px solid transparent;box-shadow:0 0 0 1px var(--line)}
 .sw.on{border-color:var(--bg);box-shadow:0 0 0 2px var(--ec)}
@@ -432,7 +441,9 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
   <div class="modal-head"><div><div class="dow">Éves áttekintés</div><h2 id="yrt"></h2></div><button class="close-x" data-c>×</button></div>
   <div class="modal-body">
     <div class="yrnav"><button class="icon-btn" id="yp" aria-label="Előző év">‹</button><b id="yl"></b><button class="icon-btn" id="yn" aria-label="Következő év">›</button></div>
-    <div id="yrb"></div>
+    <div class="qrow" style="margin:0 0 8px"><button class="selbtn on" id="ymh">Munkaórák</button><button class="selbtn" id="ymn">Kereset (nettó)</button></div>
+    <div id="ych"></div>
+    <div id="yrb" style="margin-top:14px"></div>
   </div>
 </div></div>
 
@@ -942,7 +953,7 @@ $('sumb').addEventListener('input',e=>{
 });
 
 /* ---------- Éves áttekintés ---------- */
-let yv=null;
+let yv=null,yMode='h';
 function calcMonth(y,m){
   const dim=new Date(y,m+1,0).getDate();let tot=0,cnt=0,vd=0;
   for(let d=1;d<=dim;d++){
@@ -970,8 +981,32 @@ function openYear(y){
   +'<div class="sumrow"><span>Becsült nettó összesen</span><span>'+ft(NET)+' Ft</span></div>'
   +'<div class="sumrow"><span>Ténylegesen kapott ('+gotN+' hónap)</span><span>'+(gotN?ft(GOT)+' Ft':'–')+'</span></div>'
   +'<div class="sub">A zöld összeg a ténylegesen kapott nettó, a szürke a becslés.</div>';
+  $('ych').className='ych';$('ych').innerHTML=yChart(y,rows);
+  $('ymh').classList.toggle('on',yMode==='h');$('ymn').classList.toggle('on',yMode==='n');
   $('m4').classList.remove('open');$('m5').classList.add('open');
 }
+function yChart(y,rows){
+  const W=360,H=190,pl=6,pr=6,top=20,bot=24,cw=(W-pl-pr)/12,bw=cw*.62,cm=new Date();
+  const vals=rows.map((r,m)=>{
+    if(yMode==='h')return {v:r.tot/60,t:r.tot?Math.round(r.tot/60)+'':'',k:'h'};
+    const a=A[y+'-'+pad(m+1)];
+    if(a)return {v:a,t:Math.round(a/1000)+'k',k:'g'};
+    if(r.tot||r.vd)return {v:r.net,t:Math.round(r.net/1000)+'k',k:'e'};
+    return {v:0,t:'',k:'h'};
+  });
+  const mx=Math.max(1,...vals.map(o=>o.v)),ph=H-top-bot;
+  let g='';
+  [0,.5,1].forEach(f=>{const yy=top+ph*(1-f);g+='<line class="gl" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'"/>'});
+  vals.forEach((o,m)=>{
+    const x=pl+m*cw+(cw-bw)/2,h=o.v/mx*ph,yy=top+ph-h,isCur=cm.getFullYear()===y&&cm.getMonth()===m;
+    if(o.v>0)g+='<rect class="b'+o.k+(isCur?' cu':'')+'" x="'+x.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,h).toFixed(1)+'" rx="3"/><text class="vl" x="'+(x+bw/2).toFixed(1)+'" y="'+(yy-4).toFixed(1)+'">'+o.t+'</text>';
+    g+='<text class="ml" x="'+(pl+m*cw+cw/2).toFixed(1)+'" y="'+(H-7)+'">'+esc(new Date(y,m,1).toLocaleDateString('hu-HU',{month:'short'}).replace('.','').slice(0,3))+'</text>';
+  });
+  const lg=yMode==='h'?'<span><i style="background:var(--amber)"></i>Ledolgozott órák</span>':'<span><i style="background:#4fd18b"></i>Ténylegesen kapott</span><span><i style="background:var(--amber);opacity:.45"></i>Becsült</span>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Éves grafikon">'+g+'</svg><div class="lg">'+lg+'</div>';
+}
+$('ymh').onclick=()=>{yMode='h';openYear(yv)};
+$('ymn').onclick=()=>{yMode='n';openYear(yv)};
 $('sumyear').onclick=()=>openYear(ST.y);
 $('yp').onclick=()=>openYear(yv-1);$('yn').onclick=()=>openYear(yv+1);
 

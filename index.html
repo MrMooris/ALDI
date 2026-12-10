@@ -76,6 +76,10 @@ h1 .who{color:var(--amber)}
 .wdn i{font-style:normal}.wdn .f{display:none}
 .cell.we .daynum{color:var(--amber)}
 .cell.we .wdn{color:var(--amber);opacity:.6}
+.cell.hol{background:rgba(255,107,111,.05)}
+.cell.hol .daynum{color:#ff8a8e}
+.hl{display:none;font-size:11px;color:#ff8a8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl.w{color:var(--dim)}
 .cell.today{background:linear-gradient(180deg,rgba(245,166,35,.09),transparent 70%)}
 .cell.today .daynum{background:var(--amber);color:#1a1304;font-weight:700;box-shadow:0 0 0 4px rgba(245,166,35,.18),0 0 18px rgba(245,166,35,.45)}
 .shifts{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -83,6 +87,16 @@ h1 .who{color:var(--amber)}
 .chip.am{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber-hi)}
 .chip.pm{background:var(--indigo-soft);border-color:var(--indigo-line);color:var(--indigo)}
 .chip.x{position:relative;opacity:.6;color:var(--dim);border-color:var(--line);background:transparent}
+.chip.ev{--ec:#7fb2ff;background:color-mix(in srgb,var(--ec) 15%,transparent);border-color:color-mix(in srgb,var(--ec) 45%,transparent);color:var(--ec);text-align:left;font-weight:600}
+.chip.ev.pe{border-style:dashed}
+.evm{font-size:10.5px;color:var(--dim);text-align:center}
+.evrow{display:flex;align-items:center;gap:10px;background:var(--bg-2);border:1px solid var(--line-soft);border-left:4px solid var(--ec);border-radius:12px;padding:9px 12px;margin-bottom:6px}
+.evrow .tt{flex:1;min-width:0}.evrow .tn{font-weight:600;overflow-wrap:anywhere}.evrow .ts{font-size:12px;color:var(--dim)}
+.evrow .strk{padding:0 8px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
+.sw{width:30px;height:30px;border-radius:50%;background:var(--ec);border:3px solid transparent;box-shadow:0 0 0 1px var(--line)}
+.sw.on{border-color:var(--bg);box-shadow:0 0 0 2px var(--ec)}
+.nxt.ev{margin-left:6px}
 .chip.x::after{content:'';position:absolute;left:3px;right:3px;top:50%;height:2px;margin-top:-1px;background:var(--red);border-radius:2px}
 .badge{border-radius:99px;padding:3px 6px;font-size:11px;font-weight:600;text-align:center;white-space:nowrap}
 .badge.off{background:rgba(144,150,173,.14);border:1px solid var(--line);color:var(--dim)}
@@ -153,7 +167,41 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
 .ratio .a{background:var(--amber)}.ratio .p{background:var(--indigo)}
 .ratiol{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:6px}
 .sumbtns{display:flex;gap:8px;margin-top:16px}
-@media(min-width:620px){.wdn .f{display:inline}.wdn .a{display:none}.legend{display:flex}}
+
+.legend .hh{background:#ff8a8e}
+.nxt{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--glass);border:1px solid var(--line);color:var(--text);margin-top:8px}
+.nxt[hidden]{display:none}
+.nxt i{width:9px;height:9px;border-radius:50%;flex:none}
+.nxt i.am{background:var(--amber)}.nxt i.pm{background:var(--indigo)}
+.nxt small{color:var(--dim);font-weight:500;font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:10px 16px;display:flex;gap:16px;align-items:center;font-size:14px;font-weight:500;box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:80;transition:.2s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{color:var(--amber-hi);font-weight:700}
+.holnote{font-size:13px;color:#ff8a8e;font-weight:600;margin-bottom:10px}
+.holnote:empty{display:none}
+.h3{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:15px;font-weight:600;margin:20px 0 8px}
+.qe{display:grid;grid-template-columns:1.3fr 1fr 1fr 64px 32px;gap:6px;margin-bottom:6px;align-items:center}
+.qe input{padding:8px 6px;font-size:13px;min-width:0}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btnrow .selbtn{flex:1 1 45%}
+#qrowq{flex-wrap:wrap}
+#qrowq .selbtn{flex:1 1 45%}
+#selqs{display:contents}
+.selbar.copy #selqs{display:none}
+.sumrow input{width:130px;text-align:right;padding:6px 8px}
+.sumbtns{flex-wrap:wrap}
+.sumbtns .selbtn{flex:1 1 45%}
+.yrnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.yrnav b{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:20px}
+.yr-row{display:grid;grid-template-columns:42px 1fr 58px 92px;gap:8px;align-items:center;padding:5px 0;font-size:13px}
+.yr-row.cur .mn{color:var(--amber-hi);font-weight:700}
+.yr-row .mn{color:var(--dim)}
+.yr-bar{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.yr-bar i{display:block;height:100%;background:var(--amber);border-radius:99px}
+.yr-row .hv{text-align:right;font-variant-numeric:tabular-nums}
+.yr-row .nv{text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+.yr-row .nv.got{color:var(--teal)}
+@media(min-width:620px){.hl{display:block}.wdn .f{display:inline}.wdn .a{display:none}.legend{display:flex}}
 @media(min-width:900px){
   .wrap{max-width:none;padding:24px 36px 20px}
   .pay{flex:2 1 360px}
@@ -174,6 +222,7 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
   .navbar{margin:12px 0 10px}
   .foot{display:none}
   .gear2{display:block}
+  #undo2{display:grid}
   .nt{display:block}
   .wrap{padding-top:14px;padding-bottom:14px}
 }
@@ -201,8 +250,12 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
   .chip.am{box-shadow:inset 0 0 0 1px var(--amber-line)}
   .chip.pm{box-shadow:inset 0 0 0 1px var(--indigo-line)}
   .chip.x{box-shadow:inset 0 0 0 1px var(--line)}
+  .chip.ev{border-width:0;box-shadow:inset 3px 0 0 var(--ec);padding:3px 2px 3px 5px}
   .badge{font-size:10px;padding:3px 1px}
   .weekdays div{padding:9px 2px;font-size:12px}
+  .qe{grid-template-columns:1fr 1fr 62px 30px}
+  .qe .qn{grid-column:1/-1}
+  .qe input[type=time]::-webkit-calendar-picker-indicator{display:none}
 }
 @media(min-width:900px) and (min-height:820px){
   .wrap{height:100vh;height:100dvh}
@@ -213,10 +266,12 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
 }
 @media(min-width:1500px){.chip{font-size:14px}.daynum{font-size:17px}}
 @media print{
+  .chip.ev{background:#fff!important;box-shadow:inset 0 0 0 1px #999!important;color:#222!important}
   @page{size:A4 landscape;margin:9mm}
   :root{color-scheme:light}
   html,body{background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .scrim,.navbtns,.selbar,.foot,.sync,.legend,.gear2,.eyebrow{display:none!important}
+  .scrim,.navbtns,.selbar,.foot,.sync,.legend,.gear2,.eyebrow,.nxt,.toast{display:none!important}
+  .hl{display:block!important;color:#b33!important}
   .wrap{height:auto!important;min-height:0!important;max-width:none!important;padding:0!important;display:block}
   .stat,.pay,.cal{background:#fff!important;border:1px solid #bbb!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .totals{flex-wrap:nowrap}
@@ -250,7 +305,8 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
   <header>
     <div>
       <span class="eyebrow">Beosztás · ALDI</span><button class="sync" id="sync" type="button">…</button>
-      <h1>Munkanaptár · <span class="who">Marcell</span></h1>
+      <h1>Munkanaptár</h1>
+      <div class="nxt" id="nxt" hidden></div><div class="nxt ev" id="nxe" hidden></div>
     </div>
     <div class="totals">
       <div class="stat"><div class="label">Műszak / hó</div><div class="value" id="sc">0</div></div>
@@ -259,15 +315,16 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
       <div class="stat"><div class="label">Munkanap / hó</div><div class="value" id="sd">0</div></div>
       <div class="stat"><div class="label">Eddig összesen</div><div class="value accent" id="st">0</div></div>
       <div class="stat"><div class="label" id="svl">Szabadság idén</div><div class="value" id="sv">0</div></div>
-      <div class="pay"><div><div class="pl">Fizetés napja</div><div class="pd" id="pd">—</div></div><div><div class="pvv" id="pamt">0 Ft</div><div class="ps" id="pnote"></div></div></div>
+      <div class="pay"><div><div class="pl">Fizetés napja</div><div class="pd" id="pd">—</div></div><div><div class="pvv" id="pamt">0 Ft</div><div class="ps" id="pnote"></div><div class="ps" id="pact"></div></div></div>
     </div>
   </header>
 
 
   <div class="navbar">
     <div class="month-label" id="ml">—</div>
-    <div class="legend"><span><i class="am"></i>Délelőtt</span><span><i class="pm"></i>Délután</span></div>
+    <div class="legend"><span><i class="am"></i>Délelőtt</span><span><i class="pm"></i>Délután</span><span><i class="hh"></i>Ünnepnap</span></div>
     <div class="navbtns">
+      <button class="icon-btn gear2" id="undo2" title="Visszavonás (Ctrl+Z)" aria-label="Visszavonás">↶</button>
       <button class="today-btn gear2" id="sum2">Összefoglaló</button>
       <button class="today-btn gear2" id="gear2">⚙ Bér beállítások</button>
       <button class="today-btn" id="seltog">Kijelölés</button>
@@ -280,8 +337,7 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
   <div class="selbar" id="selbar">
     <button class="selbtn done" id="seldone">Kész</button>
     <span class="selcount"><b id="selc">0</b> nap</span>
-    <button class="selbtn selq act" data-s="06:00" data-e="12:30">+ Délelőtt 6–12:30</button>
-    <button class="selbtn selq act" data-s="14:00" data-e="20:30">+ Délután 14–20:30</button>
+    <span id="selqs"></span>
     <button class="selbtn offb act" data-m="off">Szabadnap</button>
     <button class="selbtn vacb act" data-m="vac">Szabadság</button>
     <button class="selbtn copyb" id="selcopy">Másolás</button>
@@ -300,11 +356,9 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
 <div class="scrim" id="m1"><div class="modal">
   <div class="modal-head"><div><div class="dow" id="dw"></div><h2 id="dt"></h2></div><button class="close-x" data-c>×</button></div>
   <div class="modal-body">
+    <div class="holnote" id="dhol"></div>
     <div class="shift-list" id="sl"></div>
-    <div class="qrow">
-      <button class="selbtn q" data-s="06:00" data-e="12:30">+ Délelőtt 6–12:30</button>
-      <button class="selbtn q" data-s="14:00" data-e="20:30">+ Délután 14–20:30</button>
-    </div>
+    <div class="qrow" id="qrowq"></div>
     <div class="qrow"><button class="selbtn" data-dm="off">Szabadnap</button><button class="selbtn vacb" data-dm="vac">Szabadság</button></div>
     <div class="form">
       <div><label>Mettől</label><input type="time" id="s" value="06:00"></div>
@@ -313,6 +367,21 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
     </div>
     <div class="sub" id="pre"></div>
     <button class="save" id="add">Egyedi műszak hozzáadása</button>
+    <label style="margin-top:18px">Programok</label>
+    <div id="evl"></div>
+    <div class="form two">
+      <div style="grid-column:1/-1"><input type="text" id="en" maxlength="40" placeholder="Program neve (pl. fogorvos, edzés)"></div>
+      <div><label>Mettől</label><input type="time" id="es"></div>
+      <div><label>Meddig</label><input type="time" id="ee"></div>
+    </div>
+    <div class="sub" style="margin:0 0 8px">Idő nélkül egész napos program lesz.</div>
+    <div class="swatches" id="ecs"></div>
+    <div class="form two">
+      <div><label>Ismétlődés</label><select id="er"><option value="">Nem ismétlődik</option><option value="d">Naponta</option><option value="w">Hetente</option><option value="m">Havonta</option><option value="y">Évente</option></select></div>
+      <div id="euw" style="display:none"><label>Eddig (nem kötelező)</label><input type="date" id="eu"></div>
+      <div style="grid-column:1/-1"><label>Ki látja?</label><select id="ep"><option value="0">Közös (a kóddal mindenki látja)</option><option value="1">Csak ezen az eszközön (saját)</option></select></div>
+    </div>
+    <div class="qrow"><button class="save" id="eadd" style="flex:1">Program hozzáadása</button><button class="selbtn" id="ecancel" style="display:none">Mégse</button></div>
     <label style="margin-top:16px">Jegyzet erre a napra</label>
     <textarea id="note" rows="2" maxlength="300" placeholder="pl. helyettesítés, korábban jöttem el"></textarea>
   </div>
@@ -332,6 +401,17 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
       <div><label>Napi munkaidő</label><select id="hrs"><option value="6">6 óra (próbaidő)</option><option value="8">8 óra</option></select></div>
     </div>
     <div class="sub">A havi kereset a fix összegek időarányos része: ledolgozott óra ÷ havi teljes óraszám. Ha a teljes óraszám üres, 174 óra számít (8 órás napnál), 6 órás napnál ennek időarányos része, 130,5 óra. Az órabér csak akkor számít, ha az alapbér és az átalányok 0-n vannak.</div>
+    <div class="h3">Gyorsgombok</div>
+    <div id="qedit"></div>
+    <div class="btnrow"><button class="selbtn" id="qadd">+ Új gyorsgomb</button></div>
+    <div class="h3">Mentés és visszaállítás</div>
+    <div class="btnrow">
+      <button class="selbtn" id="undo3">Utolsó módosítás visszavonása</button>
+      <button class="selbtn" id="hist">Korábbi mentések (felhő)</button>
+      <button class="selbtn" id="bkdl">Mentés letöltése</button>
+      <button class="selbtn" id="bkup">Visszatöltés fájlból</button>
+    </div>
+    <input type="file" id="bfile" accept=".json,application/json" hidden>
   </div>
 </div></div>
 
@@ -339,7 +419,28 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
   <div class="modal-head"><div><div class="dow">Összefoglaló</div><h2 id="sumt"></h2></div><button class="close-x" data-c>×</button></div>
   <div class="modal-body">
     <div id="sumb"></div>
-    <div class="sumbtns"><button class="selbtn" id="sumcsv">CSV letöltése</button><button class="selbtn" id="sumprint">Nyomtatás</button></div>
+    <div class="h3">Naptárba exportálás (.ics)</div>
+    <div class="form two">
+      <div><label>Mit exportáljak?</label><select id="icsScope"><option value="fut">Mai naptól minden</option><option value="mon">A megtekintett hónap</option></select></div>
+      <div><label>Emlékeztető</label><select id="icsAl"><option value="0">Nincs</option><option value="30">30 perccel előtte</option><option value="60">1 órával előtte</option><option value="120">2 órával előtte</option></select></div>
+    </div>
+    <div class="sumbtns"><button class="selbtn" id="sumics">Naptárfájl (.ics)</button><button class="selbtn" id="sumyear">Éves áttekintés</button><button class="selbtn" id="sumcsv">CSV letöltése</button><button class="selbtn" id="sumprint">Nyomtatás</button></div>
+  </div>
+</div></div>
+
+<div class="scrim" id="m5"><div class="modal">
+  <div class="modal-head"><div><div class="dow">Éves áttekintés</div><h2 id="yrt"></h2></div><button class="close-x" data-c>×</button></div>
+  <div class="modal-body">
+    <div class="yrnav"><button class="icon-btn" id="yp" aria-label="Előző év">‹</button><b id="yl"></b><button class="icon-btn" id="yn" aria-label="Következő év">›</button></div>
+    <div id="yrb"></div>
+  </div>
+</div></div>
+
+<div class="scrim" id="m6"><div class="modal">
+  <div class="modal-head"><div><div class="dow">Felhő</div><h2>Korábbi mentések</h2></div><button class="close-x" data-c>×</button></div>
+  <div class="modal-body">
+    <div class="sub" style="margin-top:0">Az egyes szerkesztési alkalmak előtti állapotok. A visszaállítás után az Utolsó módosítás visszavonásával még vissza lehet lépni.</div>
+    <div class="shift-list" id="histb"></div>
   </div>
 </div></div>
 
@@ -354,6 +455,8 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
   </div>
 </div></div>
 
+<div class="toast" id="toast"><span id="toastt"></span><button id="toastu" type="button">Visszavonás</button></div>
+
 <script>
 const $=id=>document.getElementById(id);
 /* ---------- Felhős szinkron (Supabase) ---------- */
@@ -361,7 +464,7 @@ const SB_URL='https://tohybruxuqduewfmwefg.supabase.co';
 const SB_KEY='sb_publishable_rmDqjd0WBdrYf4ymvMQWKw_dWCuTFMA';
 
 const DEF={rate:0,tax:0,base:320925,sf:61000,ot:24500,mh:0,hrs:6,vac:20};
-let S=Object.assign({},DEF),L=[],M={},N={},ST={};
+let S=Object.assign({},DEF),L=[],M={},N={},A={},E=[],EP=[],ST={};
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let T=0,pending=false,CODE='',KID='',busy=false,pushTimer=null;
 try{
@@ -369,6 +472,9 @@ try{
   L=JSON.parse(localStorage.getItem('mf_l')||'[]');
   M=JSON.parse(localStorage.getItem('mf_m')||'{}');
   N=JSON.parse(localStorage.getItem('mf_n')||'{}');
+  A=JSON.parse(localStorage.getItem('mf_a')||'{}');
+  E=JSON.parse(localStorage.getItem('mf_e')||'[]');if(!Array.isArray(E))E=[];
+  EP=JSON.parse(localStorage.getItem('mf_ep')||'[]');if(!Array.isArray(EP))EP=[];
   T=+localStorage.getItem('mf_t')||0;
   pending=localStorage.getItem('mf_p')==='1';
   CODE=localStorage.getItem('mf_k')||'';
@@ -379,6 +485,9 @@ function persist(){try{
   localStorage.setItem('mf_l',JSON.stringify(L));
   localStorage.setItem('mf_m',JSON.stringify(M));
   localStorage.setItem('mf_n',JSON.stringify(N));
+  localStorage.setItem('mf_a',JSON.stringify(A));
+  localStorage.setItem('mf_e',JSON.stringify(E));
+  localStorage.setItem('mf_ep',JSON.stringify(EP));
   localStorage.setItem('mf_t',String(T));
   localStorage.setItem('mf_p',pending?'1':'0');
 }catch(e){}}
@@ -400,14 +509,14 @@ async function rpc(fn,body){
   const t=await r.text();
   return t?JSON.parse(t):null;
 }
-const hasLocalData=()=>L.length>0||Object.keys(M).length>0||Object.keys(N).length>0||T>0;
+const hasLocalData=()=>L.length>0||Object.keys(M).length>0||Object.keys(N).length>0||Object.keys(A).length>0||E.length>0||T>0;
 
 async function push(){
   if(!KID)return false;
   const t=T;
   setStatus('busy','⟳ Mentés…');
   try{
-    await rpc('set_calendar',{k:KID,d:{S:S,L:L,M:M,N:N,t:t}});
+    await rpc('set_calendar',{k:KID,d:{S:S,L:L,M:M,N:N,A:A,E:E,t:t}});
     if(T===t){pending=false;persist();setStatus('ok','☁ Szinkronizálva')}
     else{schedulePush()}
     return true;
@@ -418,18 +527,7 @@ async function push(){
 }
 function schedulePush(){clearTimeout(pushTimer);pushTimer=setTimeout(push,800)}
 
-function applyCloud(d){
-  S=Object.assign({},DEF,d.S||{});
-  L=Array.isArray(d.L)?d.L:[];
-  M=(d.M&&typeof d.M==='object')?d.M:{};
-  N=(d.N&&typeof d.N==='object')?d.N:{};
-  T=+d.t||0;pending=false;persist();
-  [['base'],['sf'],['ot'],['tax'],['mh'],['rate']].forEach(([k])=>{if(document.activeElement!==$(k))$(k).value=S[k]||''});
-  $('hrs').value=S.hrs||6;hrsUI();
-  if(document.activeElement!==$('vq'))$('vq').value=S.vac||'';
-  render();
-  if($('m1').classList.contains('open'))openDay(sel);
-}
+function applyCloud(d){applyState(d);T=+d.t||0;pending=false;lastSnap=snap();undoStack=[];persist()}
 
 async function pull(){
   if(!CODE||busy)return;
@@ -456,12 +554,22 @@ async function pull(){
 }
 
 /* ---------- Mentés (helyben + felhőbe) ---------- */
-const save=()=>{T=Date.now();pending=!!CODE;persist();if(CODE)schedulePush()};
+let undoStack=[],lastSnap=null,lastTypeAt=0,toastTimer=null;
+function snap(){return JSON.stringify({S:S,L:L,M:M,N:N,A:A,E:E,EP:EP})}
+function save(kind){
+  const cs=snap();
+  if(lastSnap!==null&&cs!==lastSnap){
+    const typing=kind==='t'&&Date.now()-lastTypeAt<4000;
+    if(!typing){undoStack.push(lastSnap);if(undoStack.length>30)undoStack.shift()}
+    lastTypeAt=kind==='t'?Date.now():0;
+  }
+  lastSnap=cs;T=Date.now();pending=!!CODE;persist();if(CODE)schedulePush();
+}
 
 const pad=n=>String(n).padStart(2,'0');
 const WF=['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'],WA=['vas','hét','ked','sze','csü','pén','szo'];
 const iso=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
-const now=new Date(),todayIso=iso(now.getFullYear(),now.getMonth(),now.getDate());
+const now=new Date();let todayIso=iso(now.getFullYear(),now.getMonth(),now.getDate());
 let cur={y:now.getFullYear(),m:now.getMonth()},sel=todayIso;const picked=new Set();
 const tm=v=>{const[a,b]=v.split(':').map(Number);return a*60+b};
 const mins=x=>{let a=tm(x.s),b=tm(x.e);if(b<=a)b+=1440;return Math.max(0,b-a-(+x.b||0))};
@@ -472,13 +580,14 @@ function render(){
   const{y,m}=cur;
   $('ml').innerHTML=new Date(y,m,1).toLocaleDateString('hu-HU',{month:'long'})+' <span class="yr">'+y+'</span>';
   const pre=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
-  let h='',tot=0,cnt=0,vd=0,wdays=0,wsofar=0,otm=0,am=0,pm=0,offd=0;
+  let h='',tot=0,cnt=0,vd=0,wdays=0,wsofar=0,otm=0,am=0,pm=0,offd=0,hold=0;
   for(let i=0;i<pre;i++)h+='<div class="cell out"></div>';
   for(let d=1;d<=dim;d++){
     const dt=iso(y,m,d),wi=new Date(y,m,d).getDay(),it=L.filter(x=>x.d===dt).sort((a,b)=>tm(a.s)-tm(b.s));
     const live=it.filter(x=>!x.x);live.forEach(x=>{tot+=mins(x);cnt++});if(live.length){wdays++;if(dt<=todayIso)wsofar++}if(M[dt]==='vac')vd++;if(M[dt]==='off')offd++;
+    const ho=holOf(dt);if(ho&&ho[1]!=='w')hold++;
     otm+=Math.max(0,live.reduce((a,x)=>a+mins(x),0)-(S.hrs||6)*60);live.forEach(x=>{if(tm(x.s)<720)am++;else pm++});
-    h+=`<div class="cell${(pre+d-1)%7>=5?' we':''}${dt===todayIso?' today':''}${picked.has(dt)?' sel':''}${M[dt]?' '+M[dt]:''}" data-d="${dt}"><div class="dh"><div class="daynum">${d}</div><span class="wdn"><i class="f">${WF[wi]}</i><i class="a">${WA[wi]}</i></span>${N[dt]?'<span class="nd" title="'+esc(N[dt])+'"></span>':''}</div>${N[dt]?'<div class="nt">'+esc(N[dt])+'</div>':''}<div class="shifts">${M[dt]?`<div class="badge ${M[dt]}">${M[dt]==='vac'?'Szabi':'Szabad'}</div>`:''}${it.map(x=>`<div class="chip ${tm(x.s)<720?'am':'pm'}${x.x?' x':''}">${sh(x.s)}–${sh(x.e)}</div>`).join('')}</div></div>`;
+    h+=`<div class="cell${(pre+d-1)%7>=5?' we':''}${dt===todayIso?' today':''}${picked.has(dt)?' sel':''}${M[dt]?' '+M[dt]:''}${ho&&ho[1]!=='w'?' hol':''}" data-d="${dt}"><div class="dh"><div class="daynum">${d}</div><span class="wdn"><i class="f">${WF[wi]}</i><i class="a">${WA[wi]}</i></span>${N[dt]?'<span class="nd" title="'+esc(N[dt])+'"></span>':''}</div>${ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':ho[0])+'</div>':''}${N[dt]?'<div class="nt">'+esc(N[dt])+'</div>':''}<div class="shifts">${M[dt]?`<div class="badge ${M[dt]}">${M[dt]==='vac'?'Szabi':'Szabad'}</div>`:''}${it.map(x=>`<div class="chip ${tm(x.s)<720?'am':'pm'}${x.x?' x':''}">${sh(x.s)}–${sh(x.e)}</div>`).join('')}${evChips(dt)}</div></div>`;
   }
   const rest=(7-(pre+dim)%7)%7;for(let i=0;i<rest;i++)h+='<div class="cell out"></div>';
   $('grid').innerHTML=h;
@@ -497,23 +606,27 @@ function render(){
   let vyear=0;Object.keys(M).forEach(k=>{if(M[k]==='vac'&&k.slice(0,4)===String(y))vyear++});
   $('svl').textContent=y===now.getFullYear()?'Szabadság idén':'Szabadság '+y+'-ban';
   $('sv').innerHTML=vyear+'<small> / '+(S.vac||0)+' nap</small>';
-  ST={y,m,cnt,wdays,tot,otm,am,pm,offd,vd,vyear,gross,net};
+  ST={y,m,cnt,wdays,tot,otm,am,pm,offd,vd,vyear,gross,net,hold};
   $('se').innerHTML=ft(net)+'<small> Ft</small>';
   $('pd').textContent=new Date(y,m+1,10).toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric'});
   $('pamt').textContent='≈ '+ft(net)+' Ft';
+  {const av=A[y+'-'+pad(m+1)];if(av){const dd=av-net;$('pact').textContent='Kapott: '+ft(av)+' Ft ('+(dd>=0?'+':'−')+ft(Math.abs(dd))+')'}else $('pact').textContent=''}
   $('pnote').textContent=new Date(y,m,1).toLocaleDateString('hu-HU',{month:'long'})+' havi munkáért'+(fix>0?' · a havi összeg '+Math.round(share*100)+'%-a':'')+(vd?' · '+vd+' nap szabadság':'');
 }
 function openDay(dt){
+  const keepEv=$('m1').classList.contains('open')&&sel===dt;
   sel=dt;const d=new Date(dt+'T00:00:00');
   $('dw').textContent=d.toLocaleDateString('hu-HU',{weekday:'long'});
   $('dt').textContent=d.toLocaleDateString('hu-HU',{month:'long',day:'numeric'});
   const it=L.filter(x=>x.d===dt).sort((a,b)=>tm(a.s)-tm(b.s));
   $('sl').innerHTML=it.length?it.map(x=>`<div class="shift-row${x.x?' x':''}"><div class="time">${x.s}–${x.e}</div><div class="meta">${x.x?'áthúzva':fmt(mins(x))+(x.b?' · szünet '+x.b+' p':'')}</div><button class="strk" data-x="${x.id}">${x.x?'Vissza':'Áthúz'}</button><button class="del" data-i="${x.id}">✕</button></div>`).join(''):(M[dt]?'<div class="empty">'+(M[dt]==='vac'?'Szabadság':'Szabadnap')+' ezen a napon.</div>':'<div class="empty">Nincs műszak ezen a napon.</div>');
   $('note').value=N[dt]||'';
+  if(!keepEv)evReset();renderEv(dt);
+  {const ho=holOf(dt);$('dhol').textContent=ho?ho[0]:''}
   prev();$('m1').classList.add('open');
 }
 function prev(){$('pre').textContent='Fizetett idő: '+fmt(mins({s:$('s').value||'00:00',e:$('e').value||'00:00',b:$('b').value}))}
-$('note').oninput=()=>{const v=$('note').value;if(v.trim())N[sel]=v;else delete N[sel];save();render()};
+$('note').oninput=()=>{const v=$('note').value;if(v.trim())N[sel]=v;else delete N[sel];save('t');render()};
 function addShift(s,e,b){
   delete M[sel];L.push({id:Date.now()+Math.random(),d:sel,s,e,b});save();render();openDay(sel);
 }
@@ -521,18 +634,15 @@ let selMode=false,dq=0,copySrc=null;
 function selUI(){$('selbar').classList.toggle('open',selMode);$('selbar').classList.toggle('copy',!!copySrc);$('seltog').classList.toggle('on',selMode);$('selc').textContent=picked.size;$('selcopy').textContent=copySrc?'Mégse':'Másolás';$('selhint').textContent=copySrc?copySrc.length+' nap kijelölve. Koppints arra a napra, ahová az első kijelölt nap kerül (lapozhatsz is).':''}
 $('seltog').onclick=()=>{selMode=!selMode;if(!selMode){picked.clear();copySrc=null}selUI();render()};
 $('seldone').onclick=()=>{selMode=false;picked.clear();copySrc=null;selUI();render()};
-document.querySelectorAll('.selq').forEach(b=>b.onclick=()=>{
-  if(!picked.size)return;
-  picked.forEach(dt=>{delete M[dt];if(!L.some(x=>!x.x&&x.d===dt&&x.s===b.dataset.s&&x.e===b.dataset.e))L.push({id:Date.now()+Math.random(),d:dt,s:b.dataset.s,e:b.dataset.e,b:30})});
-  save();render()});
+
 $('seldel').onclick=()=>{
   if(!picked.size)return;
   if(!dq){dq=1;$('seldel').textContent='Biztos?';setTimeout(()=>{dq=0;$('seldel').textContent='Törlés'},2500);return}
-  dq=0;$('seldel').textContent='Törlés';L=L.filter(x=>!picked.has(x.d));picked.forEach(dt=>{delete M[dt];delete N[dt]});save();picked.clear();selUI();render()};
+  dq=0;$('seldel').textContent='Törlés';L=L.filter(x=>!picked.has(x.d));picked.forEach(dt=>{delete M[dt];delete N[dt]});save();picked.clear();selUI();render();toast('Törölve',1)};
 $('selstr').onclick=()=>{
   if(!picked.size)return;
   const its=L.filter(x=>picked.has(x.d));if(!its.length)return;
-  const all=its.every(x=>x.x);its.forEach(x=>{if(all)delete x.x;else x.x=1});save();render()};
+  const all=its.every(x=>x.x);its.forEach(x=>{if(all)delete x.x;else x.x=1});save();render();toast(all?'Áthúzás visszavonva':'Áthúzva',1)};
 const dayDiff=(a,b)=>Math.round((new Date(a+'T00:00:00')-new Date(b+'T00:00:00'))/864e5);
 const addDays=(ds,n)=>{const d=new Date(ds+'T00:00:00');d.setDate(d.getDate()+n);return iso(d.getFullYear(),d.getMonth(),d.getDate())};
 const longDate=ds=>new Date(ds+'T00:00:00').toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric'});
@@ -555,34 +665,26 @@ function pasteTo(dt){
   });
   copySrc=null;picked.clear();selMode=false;
   if(n)save();
-  selUI();render();
+  selUI();render();if(n)toast('Átmásolva',1);
   if(!n)alert('Nem másoltam semmit, mert ott már minden megvan.');
 }
 $('grid').onclick=e=>{const c=e.target.closest('.cell[data-d]');if(!c)return;const dt=c.dataset.d;if(selMode){if(copySrc){pasteTo(dt);return}picked.has(dt)?picked.delete(dt):picked.add(dt);c.classList.toggle('sel');selUI()}else openDay(dt)};
-$('sl').onclick=e=>{const xb=e.target.closest('[data-x]');if(xb){const t=L.find(x=>x.id==xb.dataset.x);if(t){if(t.x)delete t.x;else t.x=1;save();render();openDay(sel)}return}const i=e.target.closest('[data-i]');if(i){L=L.filter(x=>x.id!=i.dataset.i);save();render();openDay(sel)}};
-document.querySelectorAll('.qrow [data-s]').forEach(b=>b.onclick=()=>addShift(b.dataset.s,b.dataset.e,30));
+$('sl').onclick=e=>{const xb=e.target.closest('[data-x]');if(xb){const t=L.find(x=>x.id==xb.dataset.x);if(t){if(t.x)delete t.x;else t.x=1;save();render();openDay(sel)}return}const i=e.target.closest('[data-i]');if(i){L=L.filter(x=>x.id!=i.dataset.i);save();render();openDay(sel);toast('Műszak törölve',1)}};
 $('add').onclick=()=>{if($('s').value&&$('e').value)addShift($('s').value,$('e').value,+$('b').value||0)};
 ['s','e','b'].forEach(i=>$(i).oninput=prev);
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>b.closest('.scrim').classList.remove('open'));
 document.querySelectorAll('.scrim').forEach(s=>s.onclick=e=>{if(e.target===s)s.classList.remove('open')});
 $('gear').onclick=$('gear2').onclick=()=>$('m2').classList.add('open');
-['base','sf','ot','tax','mh','rate'].forEach(k=>{$(k).value=S[k]||'';$(k).oninput=()=>{S[k]=parseFloat($(k).value)||0;save();render()}});
-$('vq').value=S.vac||'';$('vq').oninput=()=>{S.vac=parseFloat($('vq').value)||0;save();render()};
+['base','sf','ot','tax','mh','rate'].forEach(k=>{$(k).value=S[k]||'';$(k).oninput=()=>{S[k]=parseFloat($(k).value)||0;save('t');render()}});
+$('vq').value=S.vac||'';$('vq').oninput=()=>{S.vac=parseFloat($('vq').value)||0;save('t');render()};
 const slide=d=>{try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;$('grid').animate([{opacity:.35,transform:'translateX('+(d*14)+'px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'})}catch(e){}};
 $('pv').onclick=()=>{cur.m--;if(cur.m<0){cur.m=11;cur.y--}render();slide(-1)};
 $('nx').onclick=()=>{cur.m++;if(cur.m>11){cur.m=0;cur.y++}render();slide(1)};
-$('today').onclick=()=>{cur={y:now.getFullYear(),m:now.getMonth()};render()};
-function setMarks(dts,type){dts.forEach(dt=>{L=L.filter(x=>x.d!==dt||x.x);M[dt]=type});save();render()}
+$('today').onclick=()=>{const n=new Date();cur={y:n.getFullYear(),m:n.getMonth()};render()};
+function setMarks(dts,type){dts.forEach(dt=>{L=L.filter(x=>x.d!==dt||x.x);M[dt]=type});save();render();toast(type==='vac'?'Szabadság beírva':'Szabadnap beírva',1)}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(picked.size)setMarks([...picked],b.dataset.m)});
 document.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{setMarks([sel],b.dataset.dm);openDay(sel)});
-function hrsUI(){
-  document.querySelectorAll('.q,.selq').forEach(b=>{
-    if(!b.dataset.k)b.dataset.k=b.dataset.s==='06:00'?'am':'pm';
-    const s=b.dataset.k==='am'?'06:00':'14:00',t=tm(s)+(S.hrs||6)*60+30,e=pad(Math.floor(t/60)%24)+':'+pad(t%60);
-    b.dataset.s=s;b.dataset.e=e;
-    b.textContent='+ '+(b.dataset.k==='am'?'Délelőtt ':'Délután ')+sh(s)+'–'+sh(e);
-  });
-}
+function hrsUI(){renderQuick()}
 $('hrs').value=S.hrs||6;$('hrs').onchange=()=>{S.hrs=+$('hrs').value;save();hrsUI()};
 hrsUI();
 
@@ -591,10 +693,11 @@ function openSum(){
   const q=ST,mn=new Date(q.y,q.m,1).toLocaleDateString('hu-HU',{month:'long'});
   $('sumt').textContent=mn+' '+q.y;
   const quota=S.vac||0,fm=v=>Math.floor(v/60)+' ó '+pad(Math.round(v%60))+' p';
-  const rows=[['Műszakok száma',q.cnt],['Munkanapok',q.wdays],['Összes óra',fm(q.tot)],['Ebből túlóra',q.otm?fm(q.otm):'nincs'],['Szabadnap a hónapban',q.offd+' nap'],['Szabadság a hónapban',q.vd+' nap'],['Szabadság '+q.y+'-ban',q.vyear+' / '+quota+' nap · maradt '+Math.max(0,quota-q.vyear)],['Bruttó becslés',ft(q.gross)+' Ft'],['Nettó becslés',ft(q.net)+' Ft']];
+  const rows=[['Műszakok száma',q.cnt],['Munkanapok',q.wdays],['Összes óra',fm(q.tot)],['Ebből túlóra',q.otm?fm(q.otm):'nincs'],['Szabadnap a hónapban',q.offd+' nap'],['Szabadság a hónapban',q.vd+' nap'],['Ünnep- és pihenőnap',q.hold+' nap'],['Szabadság '+q.y+'-ban',q.vyear+' / '+quota+' nap · maradt '+Math.max(0,quota-q.vyear)],['Bruttó becslés',ft(q.gross)+' Ft'],['Nettó becslés',ft(q.net)+' Ft']];
   const tot=q.am+q.pm;
-  $('sumb').innerHTML=(tot?'<div class="ratio"><i class="a" style="flex:'+q.am+'"></i><i class="p" style="flex:'+q.pm+'"></i></div><div class="ratiol"><span>Délelőtt: '+q.am+' db</span><span>Délután: '+q.pm+' db</span></div>':'')+rows.map(r=>'<div class="sumrow"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>').join('');
-  $('m4').classList.add('open');
+  $('sumb').innerHTML=(tot?'<div class="ratio"><i class="a" style="flex:'+q.am+'"></i><i class="p" style="flex:'+q.pm+'"></i></div><div class="ratiol"><span>Délelőtt: '+q.am+' db</span><span>Délután: '+q.pm+' db</span></div>':'')+rows.map(r=>'<div class="sumrow"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>').join('')+'<div class="sumrow"><span>Ténylegesen kapott nettó</span><span><input type="number" id="actual" inputmode="decimal" placeholder="Ft" value="'+esc(A[q.y+'-'+pad(q.m+1)]||'')+'"></span></div><div class="sumrow"><span>Eltérés a becsléstől</span><span id="actd"></span></div>';
+  try{const ic=JSON.parse(localStorage.getItem('mf_ics')||'{}');if(ic.scope)$('icsScope').value=ic.scope;if(ic.al!=null)$('icsAl').value=ic.al;else $('icsAl').value='60'}catch(e){}
+  actDiff();$('m4').classList.add('open');
 }
 $('sum').onclick=$('sum2').onclick=openSum;
 $('sumprint').onclick=()=>{$('m4').classList.remove('open');setTimeout(()=>window.print(),150)};
@@ -610,6 +713,370 @@ $('sumcsv').onclick=()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   a.download='munkanaptar-'+y+'-'+pad(m+1)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 };
+
+/* ---------- Ünnepnapok ---------- */
+const HOLX={
+  '2026-01-02':['Pihenőnap (áthelyezett)','r'],'2026-01-10':['Áthelyezett munkanap (szombat)','w'],
+  '2026-08-21':['Pihenőnap (áthelyezett)','r'],'2026-08-08':['Áthelyezett munkanap (szombat)','w'],
+  '2026-12-24':['Szenteste (munkaszüneti nap)','h'],'2026-12-12':['Áthelyezett munkanap (szombat)','w']
+};
+const HOLC={};
+function easterDate(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*mm+114)/31),da=((h+l-7*mm+114)%31)+1;return new Date(y,mo-1,da)}
+function holMap(y){
+  if(HOLC[y])return HOLC[y];
+  const o={};
+  [[1,1,'Újév'],[3,15,'Nemzeti ünnep'],[5,1,'A munka ünnepe'],[8,20,'Államalapítás ünnepe'],[10,23,'Nemzeti ünnep'],[11,1,'Mindenszentek'],[12,25,'Karácsony'],[12,26,'Karácsony másnapja']].forEach(([mo,d,n])=>{o[iso(y,mo-1,d)]=[n,'h']});
+  const E=easterDate(y),add=n=>{const d=new Date(E.getFullYear(),E.getMonth(),E.getDate()+n);return iso(d.getFullYear(),d.getMonth(),d.getDate())};
+  o[add(-2)]=['Nagypéntek','h'];o[add(1)]=['Húsvéthétfő','h'];o[add(50)]=['Pünkösdhétfő','h'];
+  return HOLC[y]=o;
+}
+function holOf(dt){return HOLX[dt]||holMap(+dt.slice(0,4))[dt]||null}
+
+/* ---------- Toast és visszavonás ---------- */
+function toast(msg,undoable){
+  $('toastt').textContent=msg;$('toastu').style.display=undoable?'':'none';
+  $('toast').classList.add('show');clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$('toast').classList.remove('show'),undoable?7000:2600);
+}
+function syncInputs(){
+  ['base','sf','ot','tax','mh','rate'].forEach(k=>{if(document.activeElement!==$(k))$(k).value=S[k]||''});
+  if(document.activeElement!==$('vq'))$('vq').value=S.vac||'';
+  $('hrs').value=S.hrs||6;renderQuick();renderQEdit();
+}
+function applyState(p){
+  S=Object.assign({},DEF,p.S||{});
+  L=Array.isArray(p.L)?p.L:[];
+  M=(p.M&&typeof p.M==='object')?p.M:{};
+  N=(p.N&&typeof p.N==='object')?p.N:{};
+  A=(p.A&&typeof p.A==='object')?p.A:{};
+  E=Array.isArray(p.E)?p.E:[];
+  if(Array.isArray(p.EP))EP=p.EP;
+  syncInputs();render();nxtUI();
+  if($('m1').classList.contains('open'))openDay(sel);
+}
+function undo(){
+  if(!undoStack.length){toast('Nincs mit visszavonni');return}
+  const p=JSON.parse(undoStack.pop());
+  applyState(p);lastSnap=snap();lastTypeAt=0;
+  T=Date.now();pending=!!CODE;persist();if(CODE)schedulePush();
+  toast('Visszavonva');
+}
+$('toastu').onclick=()=>{$('toast').classList.remove('show');undo()};
+$('undo2').onclick=$('undo3').onclick=undo;
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){
+    const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+    e.preventDefault();undo();
+  }
+});
+
+/* ---------- Gyorsgombok ---------- */
+function getQs(){return Array.isArray(S.qs)&&S.qs.length?S.qs:[{n:'Délelőtt',s:'06:00',e:'',b:30},{n:'Délután',s:'14:00',e:'',b:30}]}
+function qEnd(q){if(q.e)return q.e;const t=tm(q.s)+(S.hrs||6)*60+(+q.b||0);return pad(Math.floor(t/60)%24)+':'+pad(t%60)}
+function renderQuick(){
+  const mk=cls=>getQs().map(q=>{const e=qEnd(q);return '<button class="selbtn '+cls+'" data-s="'+esc(q.s)+'" data-e="'+e+'" data-b="'+(+q.b||0)+'">+ '+(q.n?esc(q.n)+' ':'')+sh(q.s)+'–'+sh(e)+'</button>'}).join('');
+  $('qrowq').innerHTML=mk('q');$('selqs').innerHTML=mk('selq');
+}
+function renderQEdit(force){
+  if(!force&&document.activeElement&&$('qedit').contains(document.activeElement))return;
+  $('qedit').innerHTML=getQs().map((q,i)=>'<div class="qe"><input class="qn" type="text" maxlength="14" placeholder="Név" value="'+esc(q.n||'')+'"><input class="qs" type="time" value="'+esc(q.s)+'"><input class="qf" type="time" value="'+esc(q.e||'')+'"><input class="qb" type="number" min="0" inputmode="numeric" value="'+(+q.b||0)+'"><button class="del" data-qd="'+i+'" aria-label="Törlés">✕</button></div>').join('')+'<div class="sub" style="margin:2px 0 0">Név · mettől · meddig (üresen hagyva a napi munkaidőből számolja) · szünet (p)</div>';
+}
+function readQ(){return [...$('qedit').querySelectorAll('.qe')].map(r=>({n:r.querySelector('.qn').value.trim(),s:r.querySelector('.qs').value||'06:00',e:r.querySelector('.qf').value||'',b:+r.querySelector('.qb').value||0}))}
+$('qedit').oninput=()=>{S.qs=readQ();save('t');renderQuick()};
+$('qedit').onclick=e=>{const d=e.target.closest('[data-qd]');if(!d)return;const qs=readQ();qs.splice(+d.dataset.qd,1);S.qs=qs;save();renderQuick();renderQEdit(true)};
+$('qadd').onclick=()=>{const qs=getQs().map(q=>Object.assign({},q));if(qs.length>=6){toast('Legfeljebb 6 gyorsgomb lehet');return}qs.push({n:'',s:'08:00',e:'',b:30});S.qs=qs;save();renderQuick();renderQEdit(true)};
+$('qrowq').onclick=e=>{const b=e.target.closest('[data-s]');if(b)addShift(b.dataset.s,b.dataset.e,+b.dataset.b||0)};
+$('selqs').onclick=e=>{
+  const b=e.target.closest('[data-s]');if(!b||!picked.size)return;
+  picked.forEach(dt=>{delete M[dt];if(!L.some(x=>!x.x&&x.d===dt&&x.s===b.dataset.s&&x.e===b.dataset.e))L.push({id:Date.now()+Math.random(),d:dt,s:b.dataset.s,e:b.dataset.e,b:+b.dataset.b||0})});
+  save();render();toast('Műszak hozzáadva',1);
+};
+
+/* ---------- Programok ---------- */
+const EC=['#ff6b6f','#4fd18b','#3ec9c0','#c08cff','#ff7ac8','#7fb2ff'];
+const ECN=['piros','zöld','türkiz','lila','rózsaszín','kék'];
+const REPN={d:'naponta',w:'hetente',m:'havonta',y:'évente'};
+let edId=null,edP=0,edCol=0,edEx=null,edD=null;
+function evMatch(x,dt){
+  if(dt<x.d)return false;
+  if(x.u&&dt>x.u)return false;
+  if(x.ex&&x.ex.indexOf(dt)>=0)return false;
+  if(!x.r)return dt===x.d;
+  if(x.r==='d')return true;
+  if(x.r==='w')return dayDiff(dt,x.d)%7===0;
+  const a=x.d.split('-'),b=dt.split('-');
+  if(x.r==='m')return a[2]===b[2];
+  if(x.r==='y')return a[1]===b[1]&&a[2]===b[2];
+  return false;
+}
+function evOn(dt){
+  const r=[];
+  E.forEach(x=>{if(evMatch(x,dt))r.push({x:x,p:0})});
+  EP.forEach(x=>{if(evMatch(x,dt))r.push({x:x,p:1})});
+  return r.sort((a,b)=>(a.x.s||'').localeCompare(b.x.s||''));
+}
+function evChips(dt){
+  const l=evOn(dt);if(!l.length)return '';
+  let h=l.slice(0,3).map(o=>'<div class="chip ev'+(o.p?' pe':'')+'" style="--ec:'+EC[o.x.c||0]+'" title="'+esc(o.x.n)+'">'+(o.x.s?sh(o.x.s)+' ':'')+esc(o.x.n)+'</div>').join('');
+  if(l.length>3)h+='<div class="evm">+'+(l.length-3)+' program</div>';
+  return h;
+}
+function renderEcs(){$('ecs').innerHTML=EC.map((c,i)=>'<button type="button" class="sw'+(i===edCol?' on':'')+'" style="--ec:'+c+'" data-c="'+i+'" aria-label="'+ECN[i]+'"></button>').join('')}
+function evReset(){
+  edId=null;edEx=null;edD=null;
+  $('en').value='';$('es').value='';$('ee').value='';$('er').value='';$('eu').value='';$('euw').style.display='none';
+  $('ep').value=String(edP);$('eadd').textContent='Program hozzáadása';$('ecancel').style.display='none';renderEcs();
+}
+function renderEv(dt){
+  const l=evOn(dt);
+  $('evl').innerHTML=l.length?l.map(o=>{const x=o.x;return '<div class="evrow" style="--ec:'+EC[x.c||0]+'"><div class="tt"><div class="tn">'+esc(x.n)+'</div><div class="ts">'+(x.s?x.s+(x.e?'–'+x.e:''):'egész napos')+(x.r?' · '+REPN[x.r]+(x.u?' '+x.u+'-ig':''):'')+(o.p?' · saját':' · közös')+'</div></div><button class="strk" data-ee="'+x.id+'" data-p="'+o.p+'">Szerkeszt</button>'+(x.r?'<button class="strk" data-eo="'+x.id+'" data-p="'+o.p+'">Csak ez</button>':'')+'<button class="del" data-ed="'+x.id+'" data-p="'+o.p+'" aria-label="'+(x.r?'Sorozat törlése':'Törlés')+'">✕</button></div>'}).join(''):'<div class="empty" style="padding:6px 0 12px">Nincs program ezen a napon.</div>';
+}
+const evFind=(id,p)=>(p==='1'?EP:E).find(x=>String(x.id)===String(id));
+$('ecs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;edCol=+b.dataset.c;renderEcs()};
+$('er').onchange=()=>{$('euw').style.display=$('er').value?'':'none'};
+$('ep').onchange=()=>{edP=+$('ep').value};
+$('eadd').onclick=()=>{
+  const n=$('en').value.trim();
+  if(!n){toast('Írd be a program nevét');$('en').focus();return}
+  const s0=$('es').value,e0=$('ee').value;
+  if(!s0&&e0){toast('Add meg a kezdési időt is');return}
+  const x={id:edId||(Date.now()+Math.random()),d:edD||sel,n:n,s:s0,e:e0,c:edCol,r:$('er').value};
+  if(x.r&&$('eu').value&&$('eu').value>=x.d)x.u=$('eu').value;
+  if(edEx&&edEx.length)x.ex=edEx;
+  const toP=$('ep').value==='1';edP=toP?1:0;
+  if(edId){E=E.filter(y=>String(y.id)!==String(edId));EP=EP.filter(y=>String(y.id)!==String(edId))}
+  (toP?EP:E).push(x);
+  const was=edId;save();render();evReset();renderEv(sel);nxtUI();toast(was?'Program mentve':'Program hozzáadva',1);
+};
+$('ecancel').onclick=()=>evReset();
+$('evl').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ee){
+    const x=evFind(b.dataset.ee,b.dataset.p);if(!x)return;
+    edId=x.id;edD=x.d;edEx=x.ex?x.ex.slice():null;edCol=x.c||0;
+    $('en').value=x.n;$('es').value=x.s||'';$('ee').value=x.e||'';$('er').value=x.r||'';$('eu').value=x.u||'';
+    $('euw').style.display=x.r?'':'none';$('ep').value=b.dataset.p;renderEcs();
+    $('eadd').textContent='Program mentése';$('ecancel').style.display='';$('en').focus();
+    if(x.r)toast('Az egész sorozatot szerkeszted');
+  }else if(b.dataset.eo){
+    const x=evFind(b.dataset.eo,b.dataset.p);if(!x)return;
+    x.ex=(x.ex||[]).concat(sel);save();render();renderEv(sel);nxtUI();toast('Erre a napra törölve',1);
+  }else if(b.dataset.ed){
+    const x=evFind(b.dataset.ed,b.dataset.p);if(!x)return;
+    if(x.r&&!confirm('Az egész ismétlődő sorozatot töröljem? (Csak erre a napra a „Csak ez" gombbal törölhetsz.)'))return;
+    if(b.dataset.p==='1')EP=EP.filter(y=>y!==x);else E=E.filter(y=>y!==x);
+    save();render();renderEv(sel);nxtUI();toast('Program törölve',1);
+  }
+};
+function nextEvent(){
+  const nd=new Date();
+  for(let i=0;i<=400;i++){
+    const dt=addDays(iso(nd.getFullYear(),nd.getMonth(),nd.getDate()),i),l=evOn(dt);
+    for(const o of l){
+      const x=o.x;
+      if(!x.s){return {o:o,d:dt,st:null}}
+      const [y,mo,d]=dt.split('-').map(Number),[h1,m1]=x.s.split(':').map(Number);
+      const st=new Date(y,mo-1,d,h1,m1);let en;
+      if(x.e){const [h2,m2]=x.e.split(':').map(Number);en=new Date(y,mo-1,d,h2,m2);if(en<=st)en.setDate(en.getDate()+1)}else en=new Date(st.getTime()+36e5);
+      if(en>nd)return {o:o,d:dt,st:st};
+    }
+  }
+  return null;
+}
+function nxeUI(){
+  const el=$('nxe'),b=nextEvent();
+  if(!b){el.hidden=true;return}
+  const td=iso(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()),dd=dayDiff(b.d,td);
+  const when=dd===0?'ma':dd===1?'holnap':new Date(b.d+'T00:00:00').toLocaleDateString('hu-HU',{weekday:'long',month:'short',day:'numeric'});
+  el.innerHTML='<i style="background:'+EC[b.o.x.c||0]+'"></i>Program: '+esc(when)+(b.o.x.s?' '+sh(b.o.x.s):'')+' <small>'+esc(b.o.x.n)+'</small>';
+  el.hidden=false;
+}
+
+/* ---------- Következő műszak ---------- */
+function nextShift(){
+  const nd=new Date();let best=null;
+  L.forEach(x=>{
+    if(x.x)return;
+    const [y,mo,d]=x.d.split('-').map(Number),[h1,m1]=x.s.split(':').map(Number),[h2,m2]=x.e.split(':').map(Number);
+    const st=new Date(y,mo-1,d,h1,m1),en=new Date(y,mo-1,d,h2,m2);if(en<=st)en.setDate(en.getDate()+1);
+    if(en<=nd)return;
+    if(!best||st<best.st)best={x:x,st:st,en:en};
+  });
+  return best;
+}
+function nxtUI(){
+  nxeUI();
+  const el=$('nxt'),b=nextShift();
+  if(!b){el.hidden=true;return}
+  const nd=new Date(),td=iso(nd.getFullYear(),nd.getMonth(),nd.getDate()),dot='<i class="'+(tm(b.x.s)<720?'am':'pm')+'"></i>',rng=sh(b.x.s)+'–'+sh(b.x.e);
+  let txt;
+  if(b.st<=nd){const left=Math.max(0,Math.round((b.en-nd)/60000));txt=dot+'Most dolgozol <small>még '+Math.floor(left/60)+' ó '+pad(left%60)+' p</small>'}
+  else{
+    const dd=dayDiff(b.x.d,td),mins2=Math.round((b.st-nd)/60000);
+    let when=dd===0?'ma':dd===1?'holnap':new Date(b.x.d+'T00:00:00').toLocaleDateString('hu-HU',{weekday:'long',month:'short',day:'numeric'});
+    const extra=dd===0?(mins2>=60?Math.floor(mins2/60)+' ó '+pad(mins2%60)+' p múlva':mins2+' p múlva'):'';
+    txt=dot+'Következő: '+esc(when)+' '+rng+(extra?' <small>'+extra+'</small>':'');
+  }
+  el.innerHTML=txt;el.hidden=false;
+}
+function tick(){
+  const n=new Date(),t=iso(n.getFullYear(),n.getMonth(),n.getDate());
+  if(t!==todayIso){todayIso=t;render()}
+  nxtUI();
+}
+setInterval(tick,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+
+/* ---------- Tényleges fizetés ---------- */
+function actDiff(){
+  const el=$('actd');if(!el)return;
+  const v=A[ST.y+'-'+pad(ST.m+1)];
+  if(!v){el.textContent='–';return}
+  const d=v-ST.net;el.textContent=(d>=0?'+':'−')+ft(Math.abs(d))+' Ft';
+}
+$('sumb').addEventListener('input',e=>{
+  if(e.target.id!=='actual')return;
+  const v=parseFloat(e.target.value),k=ST.y+'-'+pad(ST.m+1);
+  if(v>0)A[k]=v;else delete A[k];
+  save('t');render();actDiff();
+});
+
+/* ---------- Éves áttekintés ---------- */
+let yv=null;
+function calcMonth(y,m){
+  const dim=new Date(y,m+1,0).getDate();let tot=0,cnt=0,vd=0;
+  for(let d=1;d<=dim;d++){
+    const dt=iso(y,m,d);
+    L.forEach(x=>{if(x.d===dt&&!x.x){tot+=mins(x);cnt++}});
+    if(M[dt]==='vac')vd++;
+  }
+  const fix=(S.base||0)+(S.sf||0)+(S.ot||0),norm=(S.mh>0?S.mh:174*(S.hrs||6)/8)*60,share=norm?Math.min(1,(tot+vd*(S.hrs||6)*60)/norm):0;
+  const gross=fix>0?fix*share:(S.rate||0)*tot/60,net=gross*(1-(S.tax||0)/100);
+  return {tot:tot,cnt:cnt,vd:vd,gross:gross,net:net};
+}
+function openYear(y){
+  yv=y;$('yrt').textContent=y;$('yl').textContent=y;
+  const rows=[];let T2=0,C2=0,V2=0,NET=0,GOT=0,gotN=0;
+  for(let m=0;m<12;m++){const c=calcMonth(y,m);rows.push(c);T2+=c.tot;C2+=c.cnt;V2+=c.vd;if(c.tot||c.vd)NET+=c.net;const a=A[y+'-'+pad(m+1)];if(a){GOT+=a;gotN++}}
+  const mx=Math.max(1,...rows.map(r=>r.tot)),cm=new Date();
+  const fm=v=>Math.floor(v/60)+' ó';
+  $('yrb').innerHTML=rows.map((r,m)=>{
+    const a=A[y+'-'+pad(m+1)],isCur=cm.getFullYear()===y&&cm.getMonth()===m;
+    return '<div class="yr-row'+(isCur?' cur':'')+'"><span class="mn">'+esc(new Date(y,m,1).toLocaleDateString('hu-HU',{month:'short'}))+'</span><div class="yr-bar"><i style="width:'+(r.tot/mx*100)+'%"></i></div><span class="hv">'+(r.tot?fm(r.tot):'–')+'</span><span class="nv'+(a?' got':'')+'">'+(a?ft(a)+' Ft':(r.tot||r.vd?'≈ '+ft(r.net)+' Ft':'–'))+'</span></div>';
+  }).join('')
+  +'<div class="sumrow" style="margin-top:12px"><span>Összes munkaóra</span><span>'+Math.floor(T2/60)+' ó '+pad(Math.round(T2%60))+' p</span></div>'
+  +'<div class="sumrow"><span>Műszakok száma</span><span>'+C2+'</span></div>'
+  +'<div class="sumrow"><span>Szabadság</span><span>'+V2+' / '+(S.vac||0)+' nap</span></div>'
+  +'<div class="sumrow"><span>Becsült nettó összesen</span><span>'+ft(NET)+' Ft</span></div>'
+  +'<div class="sumrow"><span>Ténylegesen kapott ('+gotN+' hónap)</span><span>'+(gotN?ft(GOT)+' Ft':'–')+'</span></div>'
+  +'<div class="sub">A zöld összeg a ténylegesen kapott nettó, a szürke a becslés.</div>';
+  $('m4').classList.remove('open');$('m5').classList.add('open');
+}
+$('sumyear').onclick=()=>openYear(ST.y);
+$('yp').onclick=()=>openYear(yv-1);$('yn').onclick=()=>openYear(yv+1);
+
+/* ---------- Naptárfájl (.ics) ---------- */
+function download(name,blob){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function icsEsc(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function icsFold(line){
+  const enc=new TextEncoder();if(enc.encode(line).length<=75)return line;
+  let out='',cur='',bytes=0;
+  for(const ch of line){const b=enc.encode(ch).length;if(bytes+b>75){out+=cur+'\r\n';cur=' ';bytes=1}cur+=ch;bytes+=b}
+  return out+cur;
+}
+function buildIcs(scope,alarm){
+  const key=cur.y+'-'+pad(cur.m+1),inR=d=>scope==='mon'?d.slice(0,7)===key:d>=todayIso;
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),seq=Math.floor(Date.now()/60000);
+  const lt=(ds,t)=>ds.replace(/-/g,'')+'T'+t.replace(':','')+'00',dd=ds=>ds.replace(/-/g,'');
+  const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Munkanaptar//HU','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Munkanaptár'];
+  let n=0;
+  L.filter(x=>!x.x&&inR(x.d)).sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s)).forEach(x=>{
+    const endDs=tm(x.e)<=tm(x.s)?addDays(x.d,1):x.d;
+    out.push('BEGIN:VEVENT','UID:m-'+String(x.id).replace(/[^0-9a-zA-Z]/g,'-')+'@munkanaptar','DTSTAMP:'+stamp,'SEQUENCE:'+seq,'DTSTART:'+lt(x.d,x.s),'DTEND:'+lt(endDs,x.e),'SUMMARY:'+icsEsc('Munka ('+(tm(x.s)<720?'délelőtt':'délután')+')'),'DESCRIPTION:'+icsEsc('Szünet: '+(x.b||0)+' p\nFizetett idő: '+fmt(mins(x))+(N[x.d]?'\nJegyzet: '+N[x.d]:'')),'TRANSP:OPAQUE');
+    if(alarm>0)out.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Műszak kezdődik','TRIGGER:-PT'+alarm+'M','END:VALARM');
+    out.push('END:VEVENT');n++;
+  });
+  Object.keys(M).filter(inR).sort().forEach(d=>{
+    out.push('BEGIN:VEVENT','UID:m-'+M[d]+'-'+d+'@munkanaptar','DTSTAMP:'+stamp,'SEQUENCE:'+seq,'DTSTART;VALUE=DATE:'+dd(d),'DTEND;VALUE=DATE:'+dd(addDays(d,1)),'SUMMARY:'+(M[d]==='vac'?'Szabadság':'Szabadnap'),'TRANSP:TRANSPARENT','END:VEVENT');n++;
+  });
+  {
+    const days=[];
+    if(scope==='mon'){const dim=new Date(cur.y,cur.m+1,0).getDate();for(let d=1;d<=dim;d++)days.push(iso(cur.y,cur.m,d))}
+    else for(let i=0;i<=365;i++)days.push(addDays(todayIso,i));
+    days.forEach(dt=>evOn(dt).forEach(o=>{
+      const x=o.x,uid='e-'+String(x.id).replace(/[^0-9a-zA-Z]/g,'-')+'-'+dt+'@munkanaptar';
+      out.push('BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+stamp,'SEQUENCE:'+seq);
+      if(x.s){
+        let e1=x.e;if(!e1){const t=tm(x.s)+60;e1=pad(Math.floor(t/60)%24)+':'+pad(t%60)}
+        const endDs=(!x.e&&tm(x.s)+60>=1440)||(x.e&&tm(x.e)<=tm(x.s))?addDays(dt,1):dt;
+        out.push('DTSTART:'+lt(dt,x.s),'DTEND:'+lt(endDs,e1));
+      }else out.push('DTSTART;VALUE=DATE:'+dd(dt),'DTEND;VALUE=DATE:'+dd(addDays(dt,1)));
+      out.push('SUMMARY:'+icsEsc(x.n),'TRANSP:'+(x.s?'OPAQUE':'TRANSPARENT'));
+      if(alarm>0&&x.s)out.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(x.n),'TRIGGER:-PT'+alarm+'M','END:VALARM');
+      out.push('END:VEVENT');n++;
+    }));
+  }
+  out.push('END:VCALENDAR');
+  return {n:n,text:out.map(icsFold).join('\r\n')+'\r\n'};
+}
+$('sumics').onclick=()=>{
+  const scope=$('icsScope').value,al=+$('icsAl').value;
+  try{localStorage.setItem('mf_ics',JSON.stringify({scope:scope,al:al}))}catch(e){}
+  const r=buildIcs(scope,al);
+  if(!r.n){toast('Nincs exportálható műszak');return}
+  download('munkanaptar.ics',new Blob([r.text],{type:'text/calendar;charset=utf-8'}));
+  toast(r.n+' esemény exportálva');
+};
+
+/* ---------- Biztonsági mentés és felhős előzmények ---------- */
+$('bkdl').onclick=()=>{
+  download('munkanaptar-mentes-'+todayIso+'.json',new Blob([JSON.stringify({app:'munkanaptar',v:1,saved:new Date().toISOString(),S:S,L:L,M:M,N:N,A:A,E:E,EP:EP},null,1)],{type:'application/json'}));
+  toast('Mentés letöltve');
+};
+$('bkup').onclick=()=>$('bfile').click();
+$('bfile').onchange=()=>{
+  const f=$('bfile').files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const p=JSON.parse(r.result);
+      if(!p||!Array.isArray(p.L)||typeof p.M!=='object')throw new Error('bad');
+      if(!confirm('Visszatöltöd a mentést ('+p.L.length+' műszak)? A mostani adatok felülíródnak (ez visszavonható).'))return;
+      applyState(p);save();toast('Mentés visszatöltve',1);
+    }catch(e){toast('Ez a fájl nem munkanaptár-mentés')}
+    $('bfile').value='';
+  };
+  r.readAsText(f);
+};
+async function openHist(){
+  $('m6').classList.add('open');const box=$('histb');
+  if(!CODE){box.innerHTML='<div class="empty">Előbb add meg a közös kódot.</div>';return}
+  box.innerHTML='<div class="empty">Betöltés…</div>';
+  try{
+    if(!KID)KID=await keyId(CODE);
+    const list=await rpc('list_history',{k:KID});
+    if(!list||!list.length){box.innerHTML='<div class="empty">Még nincs korábbi mentés. Az első módosítás után kezdenek gyűlni.</div>';return}
+    box.innerHTML=list.map(h=>'<div class="shift-row"><div class="meta">'+esc(new Date(h.saved_at).toLocaleString('hu-HU',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}))+' előtti állapot</div><button class="strk" data-h="'+esc(h.hid)+'">Visszaállít</button></div>').join('');
+  }catch(e){
+    box.innerHTML='<div class="empty">A felhős előzmények még nincsenek beállítva, vagy nincs kapcsolat.</div>';
+  }
+}
+$('hist').onclick=()=>{$('m2').classList.remove('open');openHist()};
+$('histb').onclick=async e=>{
+  const b=e.target.closest('[data-h]');if(!b)return;
+  try{
+    const d=await rpc('get_history',{k:KID,h:+b.dataset.h});
+    if(!d){toast('Ez a mentés nem található');return}
+    if(!confirm('Visszaállítod ezt az állapotot? A mostani állapot felülíródik (ez visszavonható).'))return;
+    applyState(d);save();$('m6').classList.remove('open');toast('Mentés visszaállítva',1);
+  }catch(err){toast('A visszaállítás nem sikerült')}
+};
+
+lastSnap=snap();
+renderQEdit(true);
 
 /* ---------- Kód bekérése és szinkron indítása ---------- */
 function openCode(){$('kod').value=CODE;$('kerr').textContent='';$('m3').classList.add('open')}
@@ -631,7 +1098,7 @@ window.addEventListener('online',pull);
 setInterval(()=>{if(!document.hidden)pull()},10000);
 
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});
-render();
+render();nxtUI();
 if(CODE){setStatus('busy','⟳ Csatlakozás…');pull()}
 else{setStatus('err','🔑 Nincs kód – koppints ide');openCode()}
 </script>

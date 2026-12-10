@@ -93,6 +93,7 @@ h1 .who{color:var(--amber)}
 .evrow{display:flex;align-items:center;gap:10px;background:var(--bg-2);border:1px solid var(--line-soft);border-left:4px solid var(--ec);border-radius:12px;padding:9px 12px;margin-bottom:6px}
 .evrow .tt{flex:1;min-width:0}.evrow .tn{font-weight:600;overflow-wrap:anywhere}.evrow .ts{font-size:12px;color:var(--dim)}
 .evrow .strk{padding:0 8px}
+.pills{display:contents}
 .selbtn.on{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber-hi)}
 .ych svg{width:100%;height:auto;display:block}
 .ych .gl{stroke:var(--line-soft);stroke-width:1}
@@ -250,6 +251,43 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
   .navbtns{gap:5px;min-width:0}
   .icon-btn{width:36px;height:36px}
   .today-btn{height:36px;padding:0 11px;font-size:13px}
+  .foot{display:none}
+  .gear2{display:block}
+  #undo2{display:grid}
+  header>div:first-child{min-width:0;max-width:100%}
+  header{min-width:0}
+  .pills{display:flex;gap:6px;width:100%;overflow-x:auto;scrollbar-width:none;margin-top:2px}
+  .pills::-webkit-scrollbar{display:none}
+  .pills .nxt,.pills .nxt.ev{margin:0;flex:none;white-space:nowrap;font-size:12px;padding:3px 10px}
+  .totals .stat{flex:1 1 28%;min-width:0;padding:7px 10px;border-radius:13px}
+  .stat .label{font-size:11px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat .value{font-size:19px}
+  .stat .value small{font-size:11px;margin-left:2px}
+  .ovt,#ovt{font-size:10.5px}
+  .pay{padding:9px 13px;gap:8px}
+  .pay .pd{font-size:15px}.pay .pl,.pay .ps{font-size:11px}
+  .pay .pvv{font-size:20px}
+  header{margin-bottom:10px}
+  .navbar{flex-wrap:wrap;row-gap:8px;margin:10px 0 8px}
+  .navbar::after{content:'';flex-basis:100%;order:2;height:0}
+  .month-label{order:1;flex:1 1 auto}
+  #pv,#nx{order:1}
+  .navbtns{display:contents}
+  #undo2,#sum2,#gear2,#seltog,#today{order:3}
+  #sum2{flex:1}
+  #gear2 .gl{display:none}
+  #gear2{width:38px;padding:0;font-size:16px}
+  #today,#seltog{flex:none}
+  .chip{font-size:9.5px;letter-spacing:-.05em}
+  .chip.ev{white-space:normal;line-height:1.15;overflow:hidden;max-height:2.4em;overflow-wrap:anywhere;font-size:9.5px}
+}
+@media(max-width:400px){
+  .chip{font-size:9px;letter-spacing:-.06em;padding:3px 0;font-variant-numeric:proportional-nums;text-overflow:clip}
+  .chip.ev{font-size:9px;padding:3px 1px 3px 4px}
+  .totals .stat{padding:7px 8px}
+  .stat .value{font-size:18px}
+  .stat .value small{font-size:10px;letter-spacing:-.02em}
+  .cell{padding:5px 1px 6px}
   .cell{padding:5px 3px 6px;gap:4px}
   .dh{gap:3px}
   .daynum{font-size:13px;min-width:24px;height:24px}
@@ -315,7 +353,7 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
     <div>
       <span class="eyebrow">Beosztás · ALDI</span><button class="sync" id="sync" type="button">…</button>
       <h1>Munkanaptár</h1>
-      <div class="nxt" id="nxt" hidden></div><div class="nxt ev" id="nxe" hidden></div>
+      <div class="pills"><div class="nxt" id="nxt" hidden></div><div class="nxt ev" id="nxe" hidden></div></div>
     </div>
     <div class="totals">
       <div class="stat"><div class="label">Műszak / hó</div><div class="value" id="sc">0</div></div>
@@ -335,7 +373,7 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
     <div class="navbtns">
       <button class="icon-btn gear2" id="undo2" title="Visszavonás (Ctrl+Z)" aria-label="Visszavonás">↶</button>
       <button class="today-btn gear2" id="sum2">Összefoglaló</button>
-      <button class="today-btn gear2" id="gear2">⚙ Bér beállítások</button>
+      <button class="today-btn gear2" id="gear2" aria-label="Bér beállítások">⚙<span class="gl"> Bér beállítások</span></button>
       <button class="today-btn" id="seltog">Kijelölés</button>
       <button class="today-btn" id="today">Ma</button>
       <button class="icon-btn" id="pv" aria-label="Előző hónap">‹</button>

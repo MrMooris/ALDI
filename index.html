@@ -305,7 +305,8 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
   .qe input[type=time]::-webkit-calendar-picker-indicator{display:none}
 }
 @media(max-width:619px){
-  .wrap{height:100vh;height:100dvh;min-height:0;padding:max(6px,env(safe-area-inset-top)) 8px 6px;overflow:hidden}
+  html,body{height:100%;overflow:hidden}
+  .wrap{height:100vh;height:100dvh;height:var(--ah,100dvh);min-height:0;max-height:var(--ah,100dvh);padding:max(6px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));overflow:hidden}
   header{margin-bottom:5px;gap:4px}
   header>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px}
   header>div:first-child h1{font-size:18px;line-height:1.1}
@@ -1186,6 +1187,8 @@ $('histb').onclick=async e=>{
   }catch(err){toast('A visszaállítás nem sikerült')}
 };
 
+function setAh(){try{document.documentElement.style.setProperty('--ah',(window.visualViewport?Math.min(innerHeight,window.visualViewport.height):innerHeight)+'px')}catch(e){}}
+setAh();addEventListener('resize',setAh);addEventListener('orientationchange',setAh);if(window.visualViewport)visualViewport.addEventListener('resize',setAh);
 lastSnap=snap();
 renderQEdit(true);
 

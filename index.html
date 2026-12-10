@@ -304,6 +304,44 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
   .qe .qn{grid-column:1/-1}
   .qe input[type=time]::-webkit-calendar-picker-indicator{display:none}
 }
+@media(max-width:619px){
+  .wrap{height:100vh;height:100dvh;min-height:0;padding:max(6px,env(safe-area-inset-top)) 8px 6px;overflow:hidden}
+  header{margin-bottom:5px;gap:4px}
+  header>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px}
+  header>div:first-child h1{font-size:18px;line-height:1.1}
+  .eyebrow{display:none}
+  .sync{margin:0;font-size:10.5px;padding:2px 8px}
+  .pills{gap:5px;margin:0}
+  .pills .nxt,.pills .nxt.ev{font-size:11px;padding:2px 9px}
+  .pills .nxt small{font-size:10.5px}
+  .totals{gap:5px}
+  .totals .stat{flex:1 1 28%;padding:4px 8px;border-radius:10px}
+  .stat .label{font-size:9.5px;margin-bottom:0}
+  .stat .value{font-size:14.5px;line-height:1.2}
+  .stat .value small{font-size:9.5px;margin-left:2px}
+  .ovt{display:none}
+  .pay{padding:5px 11px;border-radius:12px;gap:6px}
+  .pay .pl{font-size:9.5px}.pay .pd{font-size:12px;margin-top:0}
+  .pay .pvv{font-size:17px}
+  #pnote{display:none}
+  .pay .ps{font-size:10px}
+  .navbar{margin:6px 0 5px;row-gap:5px}
+  .month-label{font-size:17px}
+  .icon-btn{width:30px;height:30px;border-radius:9px}
+  .today-btn{height:30px;font-size:12px;padding:0 9px;border-radius:9px}
+  #gear2{width:32px;font-size:14px}
+  .cal{flex:1 1 0;min-height:0;border-radius:14px}
+  .weekdays div{padding:5px 2px;font-size:10.5px}
+  .grid{min-height:0;grid-auto-rows:minmax(0,1fr)}
+  .cell{padding:3px 1px 3px;gap:2px;overflow:hidden}
+  .daynum{font-size:11px;min-width:18px;height:18px}
+  .nd{width:6px;height:6px;box-shadow:none}
+  .shifts{gap:2px}
+  .chip{font-size:8.5px;padding:2px 0;line-height:1.2}
+  .chip.ev{font-size:8.5px;max-height:2.4em;padding:2px 1px 2px 4px}
+  .badge{font-size:8.5px;padding:2px 1px}
+  .evm{font-size:8.5px}
+}
 @media(min-width:900px) and (min-height:820px){
   .wrap{height:100vh;height:100dvh}
   .cal{min-height:0}

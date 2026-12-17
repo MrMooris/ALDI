@@ -151,6 +151,15 @@ body:not(.wt) #lgt{display:none}
 .badge.wrk{background:rgba(124,140,255,.16);border:1px solid rgba(124,140,255,.5);color:#a9b4ff}
 .cell.wrk{background:rgba(124,140,255,.05)}
 .selbtn.wrkb{color:#a9b4ff;border-color:rgba(124,140,255,.5)}
+.cell.hr{position:relative;padding-bottom:17px}
+.rst{position:absolute;right:4px;bottom:3px;font-size:9.5px;line-height:1;font-weight:600;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:1px 4px;background:rgba(255,255,255,.03);font-variant-numeric:tabular-nums;pointer-events:none}
+.rst.lo{color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent)}
+@media(max-width:480px){.rst{font-size:8px;right:2px;bottom:2px;padding:1px 2px}.cell.hr{padding-bottom:14px}}
+.nsl{position:absolute;left:5px;bottom:3px;font-size:9.5px;line-height:1;font-weight:600;color:#b9a3ff;pointer-events:none}
+.rst.ns{color:#b9a3ff;border-color:rgba(185,163,255,.4);background:rgba(185,163,255,.08)}
+.rst.ns i{font-style:normal}
+.strk.on{color:#b9a3ff;border-color:rgba(185,163,255,.5)}
+@media(max-width:480px){.nsl{font-size:8px;left:3px;bottom:2px}.rst.ns i{display:none}}
 .cell.warn .daynum::after{content:'⚠';color:var(--red);font-size:.75em;margin-left:3px}
 .wtx{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(229,72,77,.1);border:1px solid rgba(229,72,77,.35);color:#ff9a9d;font-size:12.5px;line-height:1.4}
 .cell.cfree{background:radial-gradient(ellipse 85% 60% at 50% 0%,rgba(255,255,255,.085),rgba(255,255,255,.025) 65%,transparent)}
@@ -187,6 +196,7 @@ body:not(.wt) #lgt{display:none}
 .chip.wt{border-radius:12px;padding:4px 8px 5px;white-space:normal;line-height:1.2}
 .chip.wt .ct{display:block;font-size:.88em;font-weight:500;opacity:.85;margin-top:2px;padding-top:2px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 25%,transparent);white-space:normal;overflow-wrap:anywhere;letter-spacing:0}
 @media(max-width:619px){.chip .ct,.chip.wt .ct{display:none}.chip.wt{border-radius:99px;padding:3px 6px;white-space:nowrap}}
+div.shift-row{gap:5px}div.shift-row .time{flex:1 1 0;min-width:84px;font-size:15px}div.shift-row .del{padding:6px 8px;min-width:0}div.shift-row .strk{padding-left:8px;padding-right:8px}.shift-row .del{flex:0 0 auto}
 .shift-row .ttl{order:4;flex:1 1 100%;font-size:13px;font-weight:600}
 .lane::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--pd)}
 .lane.lm{--pd:#f5a623;background:rgba(245,166,35,.2);border-color:rgba(245,166,35,.6);color:#ffc766}
@@ -855,11 +865,27 @@ const tzT=(who2,t)=>tzZ==='LV'?(who2==='m'?addT(t,60):t):(who2==='g'?addT(t,-60)
 function warnsG(){
   const w={},add=(d,t)=>{const a=w[d]=w[d]||[];if(a.indexOf(t)<0)a.push(t)};
   const live=GL.filter(x=>!x.x).map(x=>{const st=new Date(x.d+'T'+x.s+':00').getTime();let en=new Date(x.d+'T'+x.e+':00').getTime();if(en<=st)en+=864e5;return{x:x,st:st,en:en}}).sort((a,b)=>a.st-b.st);
-  for(let i=1;i<live.length;i++){const gap=(live[i].st-live[i-1].en)/6e4;if(gap>=0&&gap<720)add(live[i].x.d,'Csak '+fmt(gap)+' pihenő az előző műszak után (min. 12 ó)')}
+  const NSW=nsG().byId;
+  for(let i=1;i<live.length;i++){const gap=(live[i].st-live[i-1].en)/6e4;if(gap>=0&&gap<720&&!NSW[live[i].x.id])add(live[i].x.d,'Csak '+fmt(gap)+' pihenő az előző műszak után (min. 12 ó)')}
   const wk={};live.forEach(o=>{const k=weekKey(o.x.d);(wk[k]=wk[k]||[]).push(o.x)});
   Object.keys(wk).forEach(k=>{const t=wk[k].reduce((a,x)=>a+mins(x),0);if(t>2400)wk[k].forEach(x=>add(x.d,'A héten '+fmt(t)+' munka (max. 40 ó)'))});
   return w;
 }
+const BASE='RIX';
+function nsG(){
+  const r={byId:{},byDate:{},arr:{}},live=GL.filter(x=>!x.x).map(x=>{const st=new Date(x.d+'T'+x.s+':00').getTime();let en=new Date(x.d+'T'+x.e+':00').getTime();if(en<=st)en+=864e5;const cd=(x.t||'').match(/\b[A-Z]{3}\b/g)||[];return{x:x,st:st,en:en,dep:cd[0],arr:cd[cd.length-1]}}).sort((a,b)=>a.st-b.st);
+  for(let i=1;i<live.length;i++){const p=live[i-1],c=live[i],g=Math.round((c.st-p.en)/6e4);if(g<120||g>=2880||c.x.d===p.x.d)continue;
+    const auto=!!p.arr&&p.arr!==BASE&&c.dep===p.arr&&g<1800;
+    const on=c.x.n===1?true:c.x.n===-1?false:auto;
+    if(on){const a=p.arr||'?';r.byId[c.x.id]={apt:a,gap:g};r.byDate[c.x.d]={apt:a,gap:g};r.arr[p.x.d]=a}}
+  return r;
+}
+function restG(){
+  const r={},live=GL.filter(x=>!x.x).map(x=>{const st=new Date(x.d+'T'+x.s+':00').getTime();let en=new Date(x.d+'T'+x.e+':00').getTime();if(en<=st)en+=864e5;return{d:x.d,st:st,en:en}}).sort((a,b)=>a.st-b.st);
+  for(let i=1;i<live.length;i++){const g=Math.round((live[i].st-live[i-1].en)/6e4);if(g>=0&&g<2880&&r[live[i].d]==null)r[live[i].d]=g}
+  return r;
+}
+const rstF=g=>Math.floor(g/60)+'h'+(g%60?pad(g%60):'');
 function weekRows(y,m){
   const first=iso(y,m,1),last=iso(y,m,new Date(y,m+1,0).getDate()),rows=[];
   for(let k=weekKey(first);k<=last;k=addDays(k,7)){
@@ -878,7 +904,7 @@ function render(){
   const{y,m}=cur;
   $('ml').innerHTML=new Date(y,m,1).toLocaleDateString('hu-HU',{month:'long'})+' <span class="yr">'+y+'</span>';
   const pre=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
-  const WG=who==='g'?warnsG():{};
+  const WG=who==='g'?warnsG():{};const RG=who==='g'?restG():{},NS=who==='g'?nsG():{byDate:{},arr:{}};
   let h='',tot=0,cnt=0,vd=0,wdays=0,wsofar=0,otm=0,am=0,pm=0,offd=0,sbyd=0,hold=0,ext=0;
   for(let i=0;i<pre;i++)h+='<div class="cell out"></div>';
   for(let d=1;d<=dim;d++){
@@ -886,7 +912,7 @@ function render(){
     const live=it.filter(x=>!x.x);live.forEach(x=>{tot+=mins(x);cnt++;ext+=(+x.p||0)});if(live.length){wdays++;if(dt<=todayIso)wsofar++}if(M[dt]==='vac')vd++;if(M[dt]==='off')offd++;if(M[dt]==='wrk'&&!live.length){wdays++;if(dt<=todayIso)wsofar++}if(M[dt]==='sby')sbyd++;
     const ho=holOf(dt);if(ho&&ho[1]!=='w')hold++;
     otm+=Math.max(0,live.reduce((a,x)=>a+mins(x),0)-(S.hrs||6)*60);live.forEach(x=>{if(tm(x.s)<720)am++;else pm++});
-    h+=`<div class="cell${(pre+d-1)%7>=5?' we':''}${dt===todayIso?' today':''}${picked.has(dt)?' sel':''}${WG[dt]?' warn':''}${M[dt]?' '+M[dt]:''}${ho&&ho[1]!=='w'?' hol':''}" data-d="${dt}"><div class="dh"><div class="daynum">${d}</div><span class="wdn"><i class="f">${WF[wi]}</i><i class="a">${WA[wi]}</i></span>${N[dt]?'<span class="nd" title="'+esc(N[dt])+'"></span>':''}</div>${ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':ho[0])+'</div>':''}${N[dt]?'<div class="nt">'+esc(N[dt])+'</div>':''}<div class="shifts">${M[dt]?`<div class="badge ${M[dt]}">${mkL(M[dt],1)}</div>`:''}${it.map(x=>`<div class="chip ${tm(x.s)<720?'am':'pm'}${x.x?' x':''}${x.t?' wt':''}">${sh(x.s)}–${sh(x.e)}${x.t?'<span class="ct">'+esc(x.t)+'</span>':''}${x.p?'<sup class="xs">+</sup><span class="xl"> +'+xlab(x.p)+'</span>':''}</div>`).join('')}${evChips(dt)}</div></div>`;
+    h+=`<div class="cell${(pre+d-1)%7>=5?' we':''}${dt===todayIso?' today':''}${picked.has(dt)?' sel':''}${WG[dt]?' warn':''}${M[dt]?' '+M[dt]:''}${ho&&ho[1]!=='w'?' hol':''}${RG[dt]!=null||NS.arr[dt]?' hr':''}" data-d="${dt}"><div class="dh"><div class="daynum">${d}</div><span class="wdn"><i class="f">${WF[wi]}</i><i class="a">${WA[wi]}</i></span>${N[dt]?'<span class="nd" title="'+esc(N[dt])+'"></span>':''}</div>${ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':ho[0])+'</div>':''}${N[dt]?'<div class="nt">'+esc(N[dt])+'</div>':''}<div class="shifts">${M[dt]?`<div class="badge ${M[dt]}">${mkL(M[dt],1)}</div>`:''}${it.map(x=>`<div class="chip ${tm(x.s)<720?'am':'pm'}${x.x?' x':''}${x.t?' wt':''}">${sh(x.s)}–${sh(x.e)}${x.t?'<span class="ct">'+esc(x.t)+'</span>':''}${x.p?'<sup class="xs">+</sup><span class="xl"> +'+xlab(x.p)+'</span>':''}</div>`).join('')}${evChips(dt)}</div>${NS.arr[dt]?'<span class="nsl" title="Nightstop: '+NS.arr[dt]+'">🌙 '+NS.arr[dt]+'</span>':''}${RG[dt]!=null?(NS.byDate[dt]?'<span class="rst ns" title="Nightstop '+NS.byDate[dt].apt+' · pihenő"><i>'+NS.byDate[dt].apt+' </i>🌙 '+rstF(RG[dt])+'</span>':'<span class="rst'+(RG[dt]<720?' lo':'')+'" title="Pihenő az előző műszak után">'+rstF(RG[dt])+'</span>'):''}</div>`;
   }
   const rest=(7-(pre+dim)%7)%7;for(let i=0;i<rest;i++)h+='<div class="cell out"></div>';
   $('grid').innerHTML=h;
@@ -918,7 +944,8 @@ function openDay(dt){
   $('dw').textContent=d.toLocaleDateString('hu-HU',{weekday:'long'});
   $('dt').textContent=d.toLocaleDateString('hu-HU',{month:'long',day:'numeric'});
   const it=L.filter(x=>x.d===dt).sort((a,b)=>tm(a.s)-tm(b.s));
-  $('sl').innerHTML=it.length?it.map(x=>`<div class="shift-row${x.x?' x':''}"><div class="time">${x.s}–${x.e}</div>${x.t?'<div class="ttl">'+esc(x.t)+'</div>':''}<div class="meta">${x.x?'áthúzva':fmt(mins(x))+((x.p||x.b)?'<br><small>'+(x.p?'plusz '+xlab(x.p):'')+(x.p&&x.b?' · ':'')+(x.b?'szünet '+x.b+' p':'')+'</small>':'')}</div><button class="strk" data-xo="${x.id}">${x.p?'+'+xlab(x.p):'+ idő'}</button><button class="strk" data-x="${x.id}">${x.x?'Vissza':'Áthúz'}</button><button class="del" data-i="${x.id}">✕</button></div>${xe==x.id?'<div class="xrow"><button data-xp="30">+30 p</button><button data-xp="60">+1 ó</button><button data-xp="120">+2 ó</button><input type="number" id="xcus" min="0" inputmode="numeric" placeholder="perc" value="'+(x.p||'')+'"><button data-xc="1">OK</button><button data-xp="0">Nincs</button></div>':''}`).join(''):(M[dt]?'<div class="empty">'+mkL(M[dt],0)+' ezen a napon. <button class="selbtn" data-clrm type="button" style="margin-left:8px">✕ Jelölés törlése</button></div>':'<div class="empty">Nincs műszak ezen a napon.</div>');
+  const NSD=who==='g'?nsG():{byId:{}};
+  $('sl').innerHTML=it.length?it.map(x=>`<div class="shift-row${x.x?' x':''}"><div class="time">${x.s}–${x.e}</div>${x.t?'<div class="ttl">'+esc(x.t)+'</div>':''}<div class="meta">${x.x?'áthúzva':fmt(mins(x))+((x.p||x.b)?'<br><small>'+(x.p?'plusz '+xlab(x.p):'')+(x.p&&x.b?' · ':'')+(x.b?'szünet '+x.b+' p':'')+'</small>':'')}</div><button class="strk" data-xo="${x.id}">${x.p?'+'+xlab(x.p):'+ idő'}</button>${who==='g'&&!x.x?'<button class="strk'+(NSD.byId[x.id]?' on':'')+'" data-ns="'+x.id+'" title="Nightstop">🌙'+(NSD.byId[x.id]?' ✓':'')+'</button>':''}<button class="strk" data-x="${x.id}">${x.x?'Vissza':'Áthúz'}</button><button class="del" data-i="${x.id}">✕</button></div>${xe==x.id?'<div class="xrow"><button data-xp="30">+30 p</button><button data-xp="60">+1 ó</button><button data-xp="120">+2 ó</button><input type="number" id="xcus" min="0" inputmode="numeric" placeholder="perc" value="'+(x.p||'')+'"><button data-xc="1">OK</button><button data-xp="0">Nincs</button></div>':''}`).join(''):(M[dt]?'<div class="empty">'+mkL(M[dt],0)+' ezen a napon. <button class="selbtn" data-clrm type="button" style="margin-left:8px">✕ Jelölés törlése</button></div>':'<div class="empty">Nincs műszak ezen a napon.</div>');
   if(who==='g'){const wt=warnsG()[dt];if(wt)$('sl').insertAdjacentHTML('beforeend','<div class="wtx">⚠ '+wt.map(esc).join('<br>⚠ ')+'</div>')}
   $('note').value=N[dt]||'';
   if(!keepEv)evReset();renderEv(dt);
@@ -990,6 +1017,9 @@ function titleOf(route,free){return [route,free].filter(Boolean).join(' · ')}
 function addShift(s,e,b,t){
   delete M[sel];const o={id:Date.now()+Math.random(),d:sel,s,e,b};if(t)o.t=t;L.push(o);save();render();openDay(sel);
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ns]');if(!b)return;const t=L.find(x=>x.id==b.dataset.ns);if(!t)return;
+  if(nsG().byId[t.id]){t.n=-1}else{t.n=1;if(!nsG().byId[t.id]){delete t.n;toast('Nightstophoz kell egy előző műszak (48 órán belül)');return}}
+  save();render();openDay(sel)});
 let selMode=false,dq=0,copySrc=null;
 function selUI(){document.body.classList.toggle('selmode',!!selMode);$('selbar').classList.toggle('open',selMode);$('selbar').classList.toggle('copy',!!copySrc);$('seltog').classList.toggle('on',selMode);$('selc').textContent=picked.size;$('selcopy').textContent=copySrc?'Mégse':'Másolás';$('selhint').textContent=copySrc?copySrc.length+' nap kijelölve. Koppints arra a napra, ahová az első kijelölt nap kerül (lapozhatsz is).':''}
 $('seltog').onclick=()=>{selMode=!selMode;if(!selMode){picked.clear();copySrc=null}selUI();render()};
@@ -1070,7 +1100,7 @@ function openSum(){
   $('sumb').innerHTML=(tot?'<div class="ratio"><i class="a" style="flex:'+q.am+'"></i><i class="p" style="flex:'+q.pm+'"></i></div><div class="ratiol"><span>Délelőtt: '+q.am+' db</span><span>Délután: '+q.pm+' db</span></div>':'')+rows.map(r=>'<div class="sumrow"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>').join('')+(who==='g'?'':'<div class="sumrow"><span>Ténylegesen kapott nettó</span><span><input type="number" id="actual" inputmode="decimal" placeholder="Ft" value="'+esc(A[q.y+'-'+pad(q.m+1)]||'')+'"></span></div><div class="sumrow"><span>Eltérés a becsléstől</span><span id="actd"></span></div>');
   try{const ic=JSON.parse(localStorage.getItem('mf_ics')||'{}');if(ic.scope)$('icsScope').value=ic.scope;if(ic.al!=null)$('icsAl').value=ic.al;else $('icsAl').value='60'}catch(e){}
   if(who==='g'){
-    const wg=warnsG(),pf=q.y+'-'+pad(q.m+1),ks=Object.keys(wg).filter(k=>k.slice(0,7)===pf).sort();
+    const wg0=warnsG(),wg={};Object.keys(wg0).forEach(k=>{const f=wg0[k].filter(t=>t.indexOf('pihenő')<0);if(f.length)wg[k]=f});const pf=q.y+'-'+pad(q.m+1),ks=Object.keys(wg).filter(k=>k.slice(0,7)===pf).sort();
     $('sumb').insertAdjacentHTML('beforeend','<div class="sumrow"><span>Figyelmeztetések</span><span>'+(ks.length?ks.length+' nap':'nincs')+'</span></div>'+ks.map(k=>'<div class="wtx">⚠ '+esc(new Date(k+'T00:00:00').toLocaleDateString('hu-HU',{month:'short',day:'numeric'}))+': '+wg[k].map(esc).join(' · ')+'</div>').join('')+'<div class="sub">Általános (lett munka-törvény szerinti) ellenőrzés: min. 12 ó pihenő két műszak között, max. 40 ó/hét. A légi személyzet saját szabályai ettől eltérhetnek.</div>');
   }else{
     const wr=weekRows(q.y,q.m);

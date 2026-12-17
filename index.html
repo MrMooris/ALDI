@@ -159,6 +159,35 @@ body:not(.wt) #lgt{display:none}
 @media(max-width:619px){.cell.cfree::after{font-size:7px;top:8px;right:3px;letter-spacing:-.02em}}
 .legend#lgt i.cf{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.7)}
 .lane{display:block;border:1px solid;border-radius:99px;padding:3px 8px;font-size:11.5px;line-height:1.25;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gform{display:none}body.wg .gform{display:block}
+.aprow{display:grid;grid-template-columns:1fr 1fr 30px;gap:8px;margin-bottom:8px;align-items:end}
+.aprow .apdel{height:42px;border:0;background:transparent;color:var(--dim);font-size:16px}
+.aprow.first{grid-template-columns:1fr 1fr}
+.selcust .aprow{gap:5px;margin-bottom:5px}
+.selcust .apwrap{width:100%}
+.selcust .api,.selcust input.api[type=text]{width:100%;text-align:left;padding:0 24px 0 8px;font-size:13px}
+.selcust .aprow label{font-size:10px;margin-bottom:2px}
+.selcust .aprow .apdel{height:36px}
+.selcust .apadd{height:30px;margin-bottom:4px}
+.selrow .selbtn{min-width:max-content!important;flex:1 1 auto!important}
+.apadd{margin-bottom:8px}
+.apb{position:relative}
+.api{padding-right:30px!important;width:100%}
+.apx{position:absolute;right:2px;top:0;bottom:0;width:28px;border:0;background:transparent;color:var(--dim);font-size:13px}
+.apl{display:none;position:absolute;left:0;top:calc(100% + 4px);z-index:80;max-height:210px;width:max(100%,250px);max-width:calc(100vw - 56px);overflow:auto;background:#1b1d29;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.apb[data-r] .apl{left:auto;right:0}
+.apl.up{top:auto;bottom:calc(100% + 4px)}
+.apl.open{display:block}
+.api-i{padding:9px 11px;font-size:13px;display:flex;gap:7px;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.04)}
+.api-i b{color:#ffb3df;min-width:34px}
+.api-i small{color:var(--dim);margin-left:auto;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.api-i:active{background:rgba(255,122,200,.14)}
+.apn{padding:10px 12px;font-size:12px;color:var(--dim)}
+.chip .ct{font-weight:500;opacity:.9}
+.chip.wt{border-radius:12px;padding:4px 8px 5px;white-space:normal;line-height:1.2}
+.chip.wt .ct{display:block;font-size:.88em;font-weight:500;opacity:.85;margin-top:2px;padding-top:2px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 25%,transparent);white-space:normal;overflow-wrap:anywhere;letter-spacing:0}
+@media(max-width:619px){.chip .ct,.chip.wt .ct{display:none}.chip.wt{border-radius:99px;padding:3px 6px;white-space:nowrap}}
+.shift-row .ttl{order:4;flex:1 1 100%;font-size:13px;font-weight:600}
 .lane::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--pd)}
 .lane.lm{--pd:#f5a623;background:rgba(245,166,35,.2);border-color:rgba(245,166,35,.6);color:#ffc766}
 .lane.lg{--pd:#ff7ac8;background:rgba(255,122,200,.2);border-color:rgba(255,122,200,.6);color:#ffb3df}
@@ -281,7 +310,7 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
 .selcust input[type=text]{width:66px}
 .selcust input[type=number]{width:48px}
 .selcust .u{font-size:12px;color:var(--dim);white-space:nowrap}
-.selcust{gap:5px}.selcust .selbtn{flex:1 1 0;min-width:0;padding:0 6px;margin-left:auto}
+.selcust{gap:5px;flex-wrap:wrap}.selcust .selbtn{flex:1 1 0;min-width:0;padding:0 6px;margin-left:auto}
 .selbar{gap:8px}
 .selbar.copy #selqs{display:none}
 .sumrow input{width:130px;text-align:right;padding:6px 8px}
@@ -538,6 +567,8 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
       <span>–</span>
       <input type="text" id="ce" data-t="1" inputmode="numeric" maxlength="5" placeholder="óó:pp" autocomplete="off" value="16:00" aria-label="Meddig">
       <input type="number" id="cb" min="0" inputmode="numeric" value="30" aria-label="Szünet (perc)"><span class="u">p</span>
+      <div class="gform apwrap" style="flex:1 1 100%;order:8;min-width:0"><div class="aprows" id="cprows"></div><button type="button" class="selbtn apadd" id="cpadd">+ Szektor</button></div>
+      <input type="text" id="ct" maxlength="40" placeholder="Cím / megjegyzés" autocomplete="off" aria-label="Cím" style="flex:1 1 100%;order:9;min-width:0">
       <button class="selbtn done" id="cadd">Hozzáad</button>
     </div>
     <div class="selrow act">
@@ -570,6 +601,8 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
       <div><label>Meddig</label><input type="text" id="e" value="12:30" data-t="1" inputmode="numeric" maxlength="5" placeholder="óó:pp" autocomplete="off"></div>
       <div><label>Szünet (p)</label><input type="number" id="b" value="30" min="0" inputmode="numeric"></div>
     </div>
+    <div class="gform apwrap"><div class="aprows" id="aprows"></div><button type="button" class="selbtn apadd" id="apadd">+ Szektor</button></div>
+    <div class="form" style="grid-template-columns:1fr"><div><label>Cím / megjegyzés (nem kötelező)</label><input type="text" id="tt" maxlength="40" placeholder="pl. Riga – London" autocomplete="off"></div></div>
     <div class="sub" id="pre"></div>
     <button class="save" id="add">Egyedi műszak hozzáadása</button>
     <label style="margin-top:18px">Programok</label>
@@ -853,7 +886,7 @@ function render(){
     const live=it.filter(x=>!x.x);live.forEach(x=>{tot+=mins(x);cnt++;ext+=(+x.p||0)});if(live.length){wdays++;if(dt<=todayIso)wsofar++}if(M[dt]==='vac')vd++;if(M[dt]==='off')offd++;if(M[dt]==='wrk'&&!live.length){wdays++;if(dt<=todayIso)wsofar++}if(M[dt]==='sby')sbyd++;
     const ho=holOf(dt);if(ho&&ho[1]!=='w')hold++;
     otm+=Math.max(0,live.reduce((a,x)=>a+mins(x),0)-(S.hrs||6)*60);live.forEach(x=>{if(tm(x.s)<720)am++;else pm++});
-    h+=`<div class="cell${(pre+d-1)%7>=5?' we':''}${dt===todayIso?' today':''}${picked.has(dt)?' sel':''}${WG[dt]?' warn':''}${M[dt]?' '+M[dt]:''}${ho&&ho[1]!=='w'?' hol':''}" data-d="${dt}"><div class="dh"><div class="daynum">${d}</div><span class="wdn"><i class="f">${WF[wi]}</i><i class="a">${WA[wi]}</i></span>${N[dt]?'<span class="nd" title="'+esc(N[dt])+'"></span>':''}</div>${ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':ho[0])+'</div>':''}${N[dt]?'<div class="nt">'+esc(N[dt])+'</div>':''}<div class="shifts">${M[dt]?`<div class="badge ${M[dt]}">${mkL(M[dt],1)}</div>`:''}${it.map(x=>`<div class="chip ${tm(x.s)<720?'am':'pm'}${x.x?' x':''}">${sh(x.s)}–${sh(x.e)}${x.p?'<sup class="xs">+</sup><span class="xl"> +'+xlab(x.p)+'</span>':''}</div>`).join('')}${evChips(dt)}</div></div>`;
+    h+=`<div class="cell${(pre+d-1)%7>=5?' we':''}${dt===todayIso?' today':''}${picked.has(dt)?' sel':''}${WG[dt]?' warn':''}${M[dt]?' '+M[dt]:''}${ho&&ho[1]!=='w'?' hol':''}" data-d="${dt}"><div class="dh"><div class="daynum">${d}</div><span class="wdn"><i class="f">${WF[wi]}</i><i class="a">${WA[wi]}</i></span>${N[dt]?'<span class="nd" title="'+esc(N[dt])+'"></span>':''}</div>${ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':ho[0])+'</div>':''}${N[dt]?'<div class="nt">'+esc(N[dt])+'</div>':''}<div class="shifts">${M[dt]?`<div class="badge ${M[dt]}">${mkL(M[dt],1)}</div>`:''}${it.map(x=>`<div class="chip ${tm(x.s)<720?'am':'pm'}${x.x?' x':''}${x.t?' wt':''}">${sh(x.s)}–${sh(x.e)}${x.t?'<span class="ct">'+esc(x.t)+'</span>':''}${x.p?'<sup class="xs">+</sup><span class="xl"> +'+xlab(x.p)+'</span>':''}</div>`).join('')}${evChips(dt)}</div></div>`;
   }
   const rest=(7-(pre+dim)%7)%7;for(let i=0;i<rest;i++)h+='<div class="cell out"></div>';
   $('grid').innerHTML=h;
@@ -885,7 +918,7 @@ function openDay(dt){
   $('dw').textContent=d.toLocaleDateString('hu-HU',{weekday:'long'});
   $('dt').textContent=d.toLocaleDateString('hu-HU',{month:'long',day:'numeric'});
   const it=L.filter(x=>x.d===dt).sort((a,b)=>tm(a.s)-tm(b.s));
-  $('sl').innerHTML=it.length?it.map(x=>`<div class="shift-row${x.x?' x':''}"><div class="time">${x.s}–${x.e}</div><div class="meta">${x.x?'áthúzva':fmt(mins(x))+((x.p||x.b)?'<br><small>'+(x.p?'plusz '+xlab(x.p):'')+(x.p&&x.b?' · ':'')+(x.b?'szünet '+x.b+' p':'')+'</small>':'')}</div><button class="strk" data-xo="${x.id}">${x.p?'+'+xlab(x.p):'+ idő'}</button><button class="strk" data-x="${x.id}">${x.x?'Vissza':'Áthúz'}</button><button class="del" data-i="${x.id}">✕</button></div>${xe==x.id?'<div class="xrow"><button data-xp="30">+30 p</button><button data-xp="60">+1 ó</button><button data-xp="120">+2 ó</button><input type="number" id="xcus" min="0" inputmode="numeric" placeholder="perc" value="'+(x.p||'')+'"><button data-xc="1">OK</button><button data-xp="0">Nincs</button></div>':''}`).join(''):(M[dt]?'<div class="empty">'+mkL(M[dt],0)+' ezen a napon.</div>':'<div class="empty">Nincs műszak ezen a napon.</div>');
+  $('sl').innerHTML=it.length?it.map(x=>`<div class="shift-row${x.x?' x':''}"><div class="time">${x.s}–${x.e}</div>${x.t?'<div class="ttl">'+esc(x.t)+'</div>':''}<div class="meta">${x.x?'áthúzva':fmt(mins(x))+((x.p||x.b)?'<br><small>'+(x.p?'plusz '+xlab(x.p):'')+(x.p&&x.b?' · ':'')+(x.b?'szünet '+x.b+' p':'')+'</small>':'')}</div><button class="strk" data-xo="${x.id}">${x.p?'+'+xlab(x.p):'+ idő'}</button><button class="strk" data-x="${x.id}">${x.x?'Vissza':'Áthúz'}</button><button class="del" data-i="${x.id}">✕</button></div>${xe==x.id?'<div class="xrow"><button data-xp="30">+30 p</button><button data-xp="60">+1 ó</button><button data-xp="120">+2 ó</button><input type="number" id="xcus" min="0" inputmode="numeric" placeholder="perc" value="'+(x.p||'')+'"><button data-xc="1">OK</button><button data-xp="0">Nincs</button></div>':''}`).join(''):(M[dt]?'<div class="empty">'+mkL(M[dt],0)+' ezen a napon. <button class="selbtn" data-clrm type="button" style="margin-left:8px">✕ Jelölés törlése</button></div>':'<div class="empty">Nincs műszak ezen a napon.</div>');
   if(who==='g'){const wt=warnsG()[dt];if(wt)$('sl').insertAdjacentHTML('beforeend','<div class="wtx">⚠ '+wt.map(esc).join('<br>⚠ ')+'</div>')}
   $('note').value=N[dt]||'';
   if(!keepEv)evReset();renderEv(dt);
@@ -894,8 +927,67 @@ function openDay(dt){
 }
 function prev(){$('pre').textContent='Fizetett idő: '+fmt(mins({s:$('s').value||'00:00',e:$('e').value||'00:00',b:$('b').value}))}
 $('note').oninput=()=>{const v=$('note').value;if(v.trim())N[sel]=v;else delete N[sel];save('t');render()};
-function addShift(s,e,b){
-  delete M[sel];L.push({id:Date.now()+Math.random(),d:sel,s,e,b});save();render();openDay(sel);
+/* ---------- Repülőtér-választó ---------- */
+const AIRP='RIX|Riga|Riga|Lettország;TLL|Tallinn|Tallinn|Észtország;VNO|Vilnius|Vilnius|Litvánia;KUN|Kaunas|Kaunas|Litvánia;PLQ|Palanga|Palanga|Litvánia;LPX|Liepāja|Liepāja|Lettország;TAY|Tartu|Tartu|Észtország;HEL|Helsinki|Helsinki-Vantaa|Finnország;TKU|Turku|Turku|Finnország;OUL|Oulu|Oulu|Finnország;ARN|Stockholm|Arlanda|Svédország;GOT|Göteborg|Landvetter|Svédország;MMX|Malmö|Malmö|Svédország;CPH|Koppenhága|Kastrup|Dánia;BLL|Billund|Billund|Dánia;OSL|Oslo|Gardermoen|Norvégia;BGO|Bergen|Flesland|Norvégia;SVG|Stavanger|Sola|Norvégia;TRD|Trondheim|Værnes|Norvégia;TOS|Tromsø|Langnes|Norvégia;KEF|Reykjavik|Keflavík|Izland;BER|Berlin|Brandenburg|Németország;HAM|Hamburg|Hamburg|Németország;MUC|München|München|Németország;FRA|Frankfurt|Frankfurt|Németország;DUS|Düsseldorf|Düsseldorf|Németország;CGN|Köln|Köln/Bonn|Németország;STR|Stuttgart|Stuttgart|Németország;NUE|Nürnberg|Nürnberg|Németország;LEJ|Lipcse|Leipzig/Halle|Németország;HAJ|Hannover|Hannover|Németország;BRE|Bréma|Bremen|Németország;AMS|Amszterdam|Schiphol|Hollandia;BRU|Brüsszel|Brussels|Belgium;CDG|Párizs|Charles de Gaulle|Franciaország;ORY|Párizs|Orly|Franciaország;NCE|Nizza|Côte d’Azur|Franciaország;LYS|Lyon|Saint-Exupéry|Franciaország;MRS|Marseille|Provence|Franciaország;TLS|Toulouse|Blagnac|Franciaország;BOD|Bordeaux|Mérignac|Franciaország;LGW|London|Gatwick|Egyesült Királyság;LHR|London|Heathrow|Egyesült Királyság;STN|London|Stansted|Egyesült Királyság;LTN|London|Luton|Egyesült Királyság;MAN|Manchester|Manchester|Egyesült Királyság;BHX|Birmingham|Birmingham|Egyesült Királyság;EDI|Edinburgh|Edinburgh|Egyesült Királyság;GLA|Glasgow|Glasgow|Egyesült Királyság;DUB|Dublin|Dublin|Írország;ZRH|Zürich|Zürich|Svájc;GVA|Genf|Genève|Svájc;BSL|Bázel|EuroAirport|Svájc;VIE|Bécs|Schwechat|Ausztria;SZG|Salzburg|Salzburg|Ausztria;BUD|Budapest|Liszt Ferenc|Magyarország;PRG|Prága|Václav Havel|Csehország;WAW|Varsó|Chopin|Lengyelország;KRK|Krakkó|Balice|Lengyelország;GDN|Gdańsk|Lech Wałęsa|Lengyelország;WRO|Wrocław|Wrocław|Lengyelország;KTW|Katowice|Pyrzowice|Lengyelország;BTS|Pozsony|Bratislava|Szlovákia;LJU|Ljubljana|Ljubljana|Szlovénia;ZAG|Zágráb|Zagreb|Horvátország;SPU|Split|Split|Horvátország;DBV|Dubrovnik|Dubrovnik|Horvátország;BEG|Belgrád|Nikola Tesla|Szerbia;SOF|Szófia|Sofia|Bulgária;OTP|Bukarest|Henri Coandă|Románia;ATH|Athén|Eleftherios Venizelos|Görögország;SKG|Thesszaloniki|Makedonia|Görögország;IST|Isztambul|Isztambul|Törökország;AYT|Antalya|Antalya|Törökország;LCA|Larnaka|Larnaca|Ciprus;FCO|Róma|Fiumicino|Olaszország;MXP|Milánó|Malpensa|Olaszország;BGY|Milánó|Bergamo|Olaszország;VCE|Velence|Marco Polo|Olaszország;BLQ|Bologna|Bologna|Olaszország;NAP|Nápoly|Napoli|Olaszország;CTA|Catania|Catania|Olaszország;PMO|Palermo|Palermo|Olaszország;BCN|Barcelona|El Prat|Spanyolország;MAD|Madrid|Barajas|Spanyolország;VLC|Valencia|Valencia|Spanyolország;AGP|Málaga|Málaga|Spanyolország;ALC|Alicante|Alicante|Spanyolország;PMI|Palma|Palma de Mallorca|Spanyolország;IBZ|Ibiza|Ibiza|Spanyolország;TFS|Tenerife|Tenerife Sur|Spanyolország;LPA|Gran Canaria|Gran Canaria|Spanyolország;LIS|Lisszabon|Humberto Delgado|Portugália;OPO|Porto|Francisco Sá Carneiro|Portugália;FAO|Faro|Faro|Portugália;MLA|Málta|Malta|Málta;TLV|Tel-Aviv|Ben Gurion|Izrael;DXB|Dubai|Dubai|Egyesült Arab Emírségek;AUH|Abu-Dzabi|Zayed|Egyesült Arab Emírségek;TBS|Tbiliszi|Tbilisi|Grúzia;GYD|Baku|Heydar Aliyev|Azerbajdzsán;EVN|Jereván|Zvartnots|Örményország;KIV|Chişinău|Chişinău|Moldova'.split(';').map(r=>{const a=r.split('|');return{c:a[0],city:a[1],n:a[2],ct:a[3]}});
+const apN=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function apList(q){
+  const k=apN(q.trim());
+  if(!k)return AIRP.slice();
+  const sc=a=>{const c=a.c.toLowerCase(),ci=apN(a.city),n=apN(a.n),ct=apN(a.ct);
+    if(c.indexOf(k)===0)return 0;if(ci.indexOf(k)===0)return 1;if(n.indexOf(k)===0)return 2;
+    if(ci.indexOf(k)>=0||n.indexOf(k)>=0)return 3;if(ct.indexOf(k)===0)return 4;return 9};
+  return AIRP.map(a=>({a:a,s:sc(a)})).filter(o=>o.s<9).sort((x,y)=>x.s-y.s).map(o=>o.a);
+}
+function apVal(el){
+  if(el.dataset.code)return el.dataset.code;
+  const v=el.value.trim();return /^[A-Za-z]{3}$/.test(v)?v.toUpperCase():v;
+}
+function apInit(wrap){
+  const inp=wrap.querySelector('.api'),btn=wrap.querySelector('.apx'),lst=wrap.querySelector('.apl');
+  if(wrap.hasAttribute('data-up'))lst.classList.add('up');
+  const close=()=>lst.classList.remove('open');
+  const show=all=>{
+    const l=apList(all?'':inp.value);
+    lst.innerHTML=l.length?l.slice(0,60).map(a=>'<div class="api-i" data-c="'+a.c+'" data-l="'+esc(a.c+' · '+a.city)+'"><b>'+a.c+'</b> <span>'+esc(a.city)+'</span> <small>'+esc(a.n)+'</small></div>').join(''):'<div class="apn">Nincs találat – a beírt szöveg így marad</div>';
+    document.querySelectorAll('.apl.open').forEach(x=>{if(x!==lst)x.classList.remove('open')});
+    lst.classList.add('open');
+  };
+  inp.addEventListener('input',()=>{delete inp.dataset.code;show(false)});
+  inp.addEventListener('focus',()=>show(false));
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=lst.querySelector('.api-i');if(f&&lst.classList.contains('open')){e.preventDefault();inp.value=f.dataset.l;inp.dataset.code=f.dataset.c;close()}}else if(e.key==='Escape')close()});
+  btn.addEventListener('click',()=>{if(lst.classList.contains('open'))close();else{show(true);inp.focus({preventScroll:true})}});
+  lst.addEventListener('mousedown',e=>e.preventDefault());
+  lst.addEventListener('click',e=>{const it=e.target.closest('.api-i');if(!it)return;inp.value=it.dataset.l;inp.dataset.code=it.dataset.c;close()});
+}
+apReset($('aprows'),false);apReset($('cprows'),true);
+$('apadd').onclick=()=>apRowAdd($('aprows'),false,apLast($('aprows')));
+$('cpadd').onclick=()=>apRowAdd($('cprows'),true,apLast($('cprows')));
+document.addEventListener('click',e=>{if(!e.target.closest('.apb'))document.querySelectorAll('.apl.open').forEach(x=>x.classList.remove('open'))});
+function apRowAdd(box,up,dep){
+  const first=!box.children.length;
+  const pk=(ph,lbl,r)=>'<div><label>'+lbl+'</label><div class="apb"'+(up?' data-up':'')+(r?' data-r':'')+'><input type="text" class="api" maxlength="30" placeholder="'+ph+'" autocomplete="off"><button type="button" class="apx" tabindex="-1" aria-label="Lista">▾</button><div class="apl"></div></div></div>';
+  const d=document.createElement('div');d.className='aprow'+(first?' first':'');
+  d.innerHTML=pk('pl. RIX','Indulás',false)+pk('pl. LGW','Érkezés',true)+(first?'':'<button type="button" class="apdel" aria-label="Szektor törlése">✕</button>');
+  box.appendChild(d);
+  d.querySelectorAll('.apb').forEach(apInit);
+  const del=d.querySelector('.apdel');if(del)del.onclick=()=>d.remove();
+  if(dep){const i=d.querySelector('.api');i.value=dep.l;i.dataset.code=dep.c}
+}
+function apRows(box){return [...box.querySelectorAll('.aprow')].map(r=>{const i=r.querySelectorAll('.api');return[apVal(i[0]),apVal(i[1])]}).filter(l=>l[0]||l[1])}
+function apLast(box){const r=[...box.querySelectorAll('.aprow')].pop();if(!r)return null;const i=r.querySelectorAll('.api')[1];return i&&i.value.trim()?{c:apVal(i),l:i.value.trim()}:null}
+function apTitle(legs){
+  let out=[],cur=null;
+  legs.forEach(l=>{
+    if(l[0]&&l[1]){if(cur&&cur[cur.length-1]===l[0])cur.push(l[1]);else{if(cur)out.push(cur.join(' → '));cur=[l[0],l[1]]}}
+    else{if(cur){out.push(cur.join(' → '));cur=null}out.push(l[0]||l[1])}
+  });
+  if(cur)out.push(cur.join(' → '));
+  return out.join(' · ');
+}
+function apReset(box,up){box.innerHTML='';apRowAdd(box,up)}
+function titleOf(route,free){return [route,free].filter(Boolean).join(' · ')}
+function addShift(s,e,b,t){
+  delete M[sel];const o={id:Date.now()+Math.random(),d:sel,s,e,b};if(t)o.t=t;L.push(o);save();render();openDay(sel);
 }
 let selMode=false,dq=0,copySrc=null;
 function selUI(){document.body.classList.toggle('selmode',!!selMode);$('selbar').classList.toggle('open',selMode);$('selbar').classList.toggle('copy',!!copySrc);$('seltog').classList.toggle('on',selMode);$('selc').textContent=picked.size;$('selcopy').textContent=copySrc?'Mégse':'Másolás';$('selhint').textContent=copySrc?copySrc.length+' nap kijelölve. Koppints arra a napra, ahová az első kijelölt nap kerül (lapozhatsz is).':''}
@@ -926,7 +1018,7 @@ function pasteTo(dt){
   copySrc.forEach(sd=>{
     const td=addDays(dt,dayDiff(sd,copySrc[0])),src=L.filter(x=>x.d===sd&&!x.x);
     if(src.length){
-      src.forEach(x=>{if(!L.some(y=>!y.x&&y.d===td&&y.s===x.s&&y.e===x.e)){L.push({id:Date.now()+Math.random(),d:td,s:x.s,e:x.e,b:x.b});n++}});
+      src.forEach(x=>{if(!L.some(y=>!y.x&&y.d===td&&y.s===x.s&&y.e===x.e)){L.push(Object.assign({id:Date.now()+Math.random(),d:td,s:x.s,e:x.e,b:x.b},x.t?{t:x.t}:{}));n++}});
       delete M[td];
     }else if(M[sd]&&!L.some(y=>!y.x&&y.d===td)){M[td]=M[sd];n++}
   });
@@ -947,7 +1039,7 @@ $('sl').onclick=e=>{
     xe=null;save();render();openDay(sel);toast(v>0?'Plusz idő: '+xlab(v):'Plusz idő törölve',1);return;
   }
   const xb=e.target.closest('[data-x]');if(xb){const t=L.find(x=>x.id==xb.dataset.x);if(t){if(t.x)delete t.x;else t.x=1;save();render();openDay(sel)}return}const i=e.target.closest('[data-i]');if(i){L=L.filter(x=>x.id!=i.dataset.i);save();render();openDay(sel);toast('Műszak törölve',1)}};
-$('add').onclick=()=>{if($('s').value&&$('e').value)addShift($('s').value,$('e').value,+$('b').value||0)};
+$('add').onclick=()=>{if($('s').value&&$('e').value){const t=titleOf(apTitle(apRows($('aprows'))),$('tt').value.trim());$('tt').value='';apReset($('aprows'),false);addShift($('s').value,$('e').value,+$('b').value||0,t)}};
 ['s','e','b'].forEach(i=>$(i).oninput=prev);
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>b.closest('.scrim').classList.remove('open'));
 document.querySelectorAll('.scrim').forEach(s=>s.onclick=e=>{if(e.target===s)s.classList.remove('open')});
@@ -961,7 +1053,8 @@ $('nx').onclick=()=>{cur.m++;if(cur.m>11){cur.m=0;cur.y++}render();slide(1)};
 $('today').onclick=()=>{const n=new Date();cur={y:n.getFullYear(),m:n.getMonth()};render()};
 function setMarks(dts,type){dts.forEach(dt=>{L=L.filter(x=>x.d!==dt||x.x);M[dt]=type});save();render();toast(mkL(type,0)+' beírva',1)}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(picked.size)setMarks([...picked],b.dataset.m)});
-document.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{setMarks([sel],b.dataset.dm);openDay(sel)});
+document.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{if(M[sel]===b.dataset.dm){delete M[sel];save();render();openDay(sel);toast('Jelölés törölve',1);return}setMarks([sel],b.dataset.dm);openDay(sel)});
+$('sl').addEventListener('click',e=>{if(e.target.closest('[data-clrm]')){delete M[sel];save();render();openDay(sel);toast('Jelölés törölve',1)}});
 function hrsUI(){renderQuick()}
 $('hrs').value=S.hrs||6;$('hrs').onchange=()=>{S.hrs=+$('hrs').value;save();hrsUI()};
 hrsUI();
@@ -1099,9 +1192,9 @@ $('qedit').oninput=()=>{S[QK()]=readQ();save('t');renderQuick()};
 $('qedit').onclick=e=>{const d=e.target.closest('[data-qd]');if(!d)return;const qs=readQ();qs.splice(+d.dataset.qd,1);S[QK()]=qs;save();renderQuick();renderQEdit(true)};
 $('qadd').onclick=()=>{const qs=getQs().map(q=>Object.assign({},q));if(qs.length>=6){toast('Legfeljebb 6 gyorsgomb lehet');return}qs.push({n:'',s:'08:00',e:who==='g'?'16:00':'',b:30});S[QK()]=qs;save();renderQuick();renderQEdit(true)};
 $('qrowq').onclick=e=>{const b=e.target.closest('[data-s]');if(b)addShift(b.dataset.s,b.dataset.e,+b.dataset.b||0)};
-function addToPicked(s0,e0,b0){
+function addToPicked(s0,e0,b0,t0){
   if(!picked.size){toast('Előbb jelölj ki napokat');return}
-  picked.forEach(dt=>{delete M[dt];if(!L.some(x=>!x.x&&x.d===dt&&x.s===s0&&x.e===e0))L.push({id:Date.now()+Math.random(),d:dt,s:s0,e:e0,b:b0})});
+  picked.forEach(dt=>{delete M[dt];if(!L.some(x=>!x.x&&x.d===dt&&x.s===s0&&x.e===e0)){const o={id:Date.now()+Math.random(),d:dt,s:s0,e:e0,b:b0};if(t0)o.t=t0;L.push(o)}});
   save();render();toast('Műszak hozzáadva '+picked.size+' napra',1);
 }
 $('selqs').onclick=e=>{const b=e.target.closest('[data-s]');if(b)addToPicked(b.dataset.s,b.dataset.e,+b.dataset.b||0)};
@@ -1117,7 +1210,7 @@ $('selcustb').onclick=()=>{const o=$('selcust').classList.toggle('open');$('selc
 $('cadd').onclick=()=>{
   const s0=$('cs').value,e0=$('ce').value;
   if(!s0||!e0){toast('Add meg a kezdést és a végét (pl. 630 és 1300)');return}
-  addToPicked(s0,e0,+$('cb').value||0);
+  addToPicked(s0,e0,+$('cb').value||0,titleOf(apTitle(apRows($('cprows'))),$('ct').value.trim()));apReset($('cprows'),true);$('ct').value='';
 };
 
 
@@ -1138,7 +1231,7 @@ function renderT(){
     if(cfree){none++;if(!nextFree)nextFree=d+'.'}
     const ho=holOf(dt),lv=holLVof(dt);
     const lane=(c,t)=>t?'<div class="lane '+c+'">'+t+'</div>':'';
-    let mt=im.map(x=>sh(tzT('m',x.s))+'–'+sh(tzT('m',x.e))).join(' · '),mc='lm',gt=ig.map(x=>sh(tzT('g',x.s))+'–'+sh(tzT('g',x.e))).join(' · '),gc='lg';
+    let mt=im.map(x=>sh(tzT('m',x.s))+'–'+sh(tzT('m',x.e))+(x.t?' '+esc(x.t):'')).join(' · '),mc='lm',gt=ig.map(x=>sh(tzT('g',x.s))+'–'+sh(tzT('g',x.e))+(x.t?' '+esc(x.t):'')).join(' · '),gc='lg';
     if(!im.length&&MM[dt]){mt=mkL(MM[dt],1,false);mc='lm st-'+MM[dt]}
     if(!ig.length&&GM[dt]){gt=mkL(GM[dt],1,true);gc='lg st-'+GM[dt]}
     const ch=lane(mc,mt)+lane(gc,gt);
@@ -1156,7 +1249,7 @@ function openT(dt){
   $('m7t').textContent=new Date(dt+'T00:00:00').toLocaleDateString('hu-HU',{month:'long',day:'numeric'})+' · '+WF[wi];
   const blk=(name,col,arr,mk)=>{const isG=arr===GL;
     const its=arr.filter(x=>x.d===dt).sort((a,b)=>tm(a.s)-tm(b.s));
-    const body=its.length?its.map(x=>'<div class="ts">'+tzT(isG?'g':'m',x.s)+'–'+tzT(isG?'g':'m',x.e)+' ('+tzZ+')'+' · '+fmt(mins(x))+(x.x?' · áthúzva':'')+'</div>').join(''):'<div class="ts">'+(mk[dt]?mkL(mk[dt],0,mk===GM):'Nincs beírva műszak')+'</div>';
+    const body=its.length?its.map(x=>'<div class="ts">'+tzT(isG?'g':'m',x.s)+'–'+tzT(isG?'g':'m',x.e)+' ('+tzZ+')'+(x.t?' · '+esc(x.t):'')+' · '+fmt(mins(x))+(x.x?' · áthúzva':'')+'</div>').join(''):'<div class="ts">'+(mk[dt]?mkL(mk[dt],0,mk===GM):'Nincs beírva műszak')+'</div>';
     return '<div class="tdrow" style="--c:'+col+'"><div class="tt"><div class="tn">'+name+'</div>'+body+'</div></div>';
   };
   const ev=evOn(dt).map(o=>'<div class="tdrow" style="--c:'+EC[o.x.c||0]+'"><div class="tt"><div class="tn">'+esc(o.x.n)+'</div><div class="ts">'+(o.x.s?o.x.s+(o.x.e?'–'+o.x.e:''):'egész napos')+evLab(o.p)+'</div></div></div>').join('');
@@ -1453,7 +1546,7 @@ function buildIcs(scope,alarm){
   let n=0;
   L.filter(x=>!x.x&&inR(x.d)).sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s)).forEach(x=>{
     const endDs=tm(x.e)<=tm(x.s)?addDays(x.d,1):x.d;
-    out.push('BEGIN:VEVENT','UID:m-'+String(x.id).replace(/[^0-9a-zA-Z]/g,'-')+'@munkanaptar','DTSTAMP:'+stamp,'SEQUENCE:'+seq,'DTSTART:'+lt(x.d,x.s),'DTEND:'+lt(endDs,x.e),'SUMMARY:'+icsEsc('Munka ('+(tm(x.s)<720?'délelőtt':'délután')+')'),'DESCRIPTION:'+icsEsc('Szünet: '+(x.b||0)+' p\nFizetett idő: '+fmt(mins(x))+(N[x.d]?'\nJegyzet: '+N[x.d]:'')),'TRANSP:OPAQUE');
+    out.push('BEGIN:VEVENT','UID:m-'+String(x.id).replace(/[^0-9a-zA-Z]/g,'-')+'@munkanaptar','DTSTAMP:'+stamp,'SEQUENCE:'+seq,'DTSTART:'+lt(x.d,x.s),'DTEND:'+lt(endDs,x.e),'SUMMARY:'+icsEsc(x.t?x.t:'Munka ('+(tm(x.s)<720?'délelőtt':'délután')+')'),'DESCRIPTION:'+icsEsc('Szünet: '+(x.b||0)+' p\nFizetett idő: '+fmt(mins(x))+(N[x.d]?'\nJegyzet: '+N[x.d]:'')),'TRANSP:OPAQUE');
     if(x.p)out.push('DESCRIPTION:'+icsEsc('Plusz idő (ottmaradás): '+xlab(x.p)));
     if(alarm>0)out.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Műszak kezdődik','TRIGGER:-PT'+alarm+'M','END:VALARM');
     out.push('END:VEVENT');n++;

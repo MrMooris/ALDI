@@ -148,6 +148,9 @@ body:not(.wt) #lgt{display:none}
 .badge.sby{background:rgba(255,159,67,.14);border:1px solid rgba(255,159,67,.45);color:#ffb26b}
 .cell.sby{background:rgba(255,159,67,.05)}
 .selbtn.sbyb{color:#ffb26b;border-color:rgba(255,159,67,.45)}
+.badge.wrk{background:rgba(124,140,255,.16);border:1px solid rgba(124,140,255,.5);color:#a9b4ff}
+.cell.wrk{background:rgba(124,140,255,.05)}
+.selbtn.wrkb{color:#a9b4ff;border-color:rgba(124,140,255,.5)}
 .gonly{display:none}body.wg .gonly{display:inline-block}
 .cell.sel{background:var(--amber-soft);box-shadow:inset 0 0 0 2px var(--amber)}
 .selbar{display:none;align-items:center;gap:8px;flex-wrap:wrap;border-radius:16px;padding:10px 12px;margin-bottom:12px}
@@ -503,6 +506,7 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
       <button class="selbtn done" id="cadd">Hozzáad</button>
     </div>
     <div class="selrow act">
+      <button class="selbtn wrkb wrkl" data-m="wrk">Munka</button>
       <button class="selbtn offb offl" data-m="off">Szabadnap</button>
       <button class="selbtn sbyb gonly" data-m="sby">Standby</button>
       <button class="selbtn vacb" data-m="vac">Szabadság</button>
@@ -525,7 +529,7 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
     <div class="holnote" id="dhol"></div>
     <div class="shift-list" id="sl"></div>
     <div class="qrow" id="qrowq"></div>
-    <div class="qrow"><button class="selbtn offl" data-dm="off">Szabadnap</button><button class="selbtn sbyb gonly" data-dm="sby">Standby</button><button class="selbtn vacb" data-dm="vac">Szabadság</button></div>
+    <div class="qrow"><button class="selbtn wrkb wrkl" data-dm="wrk">Munka</button><button class="selbtn offl" data-dm="off">Szabadnap</button><button class="selbtn sbyb gonly" data-dm="sby">Standby</button><button class="selbtn vacb" data-dm="vac">Szabadság</button></div>
     <div class="form">
       <div><label>Mettől</label><input type="text" id="s" value="06:00" data-t="1" inputmode="numeric" maxlength="5" placeholder="óó:pp" autocomplete="off"></div>
       <div><label>Meddig</label><input type="text" id="e" value="12:30" data-t="1" inputmode="numeric" maxlength="5" placeholder="óó:pp" autocomplete="off"></div>
@@ -774,7 +778,7 @@ const xlab=p=>{p=+p||0;const h=Math.floor(p/60),m=p%60;return (h?h+'ó':'')+(m?m
 function holHU(dt){return HOLX[dt]||holMap(+dt.slice(0,4))[dt]||null}
 function workdaysHU(y,m){let n=0;const dim=new Date(y,m+1,0).getDate();for(let d=1;d<=dim;d++){const dt=iso(y,m,d),w=new Date(y,m,d).getDay(),ho=holHU(dt);if(ho&&ho[1]==='w'){n++;continue}if(w>0&&w<6&&!ho)n++}return n}
 function normMin(y,m){return S.mh>0?S.mh*60:workdaysHU(y,m)*(S.hrs||6)*60}
-const mkL=(v,sh,g)=>{if(g===undefined)g=who==='g';return v==='vac'?(sh?'Szabi':'Szabadság'):v==='sby'?(sh?'STBY':'Standby'):(g?'OFF':(sh?'Szabad':'Szabadnap'))};
+const mkL=(v,sh,g)=>{if(g===undefined)g=who==='g';return v==='wrk'?(g?(sh?'DUTY':'Duty'):'Munka'):v==='vac'?(sh?'Szabi':'Szabadság'):v==='sby'?(sh?'STBY':'Standby'):(g?'OFF':(sh?'Szabad':'Szabadnap'))};
 const quotaFor=y=>(S.vacY&&S.vacY[y]!=null)?+S.vacY[y]:(S.vac||0);
 const fmt=m=>Math.floor(m/60)+' ó '+pad(Math.round(m%60))+' p';
 const ft=n=>Math.round(n).toLocaleString('hu-HU');
@@ -788,7 +792,7 @@ function render(){
   for(let i=0;i<pre;i++)h+='<div class="cell out"></div>';
   for(let d=1;d<=dim;d++){
     const dt=iso(y,m,d),wi=new Date(y,m,d).getDay(),it=L.filter(x=>x.d===dt).sort((a,b)=>tm(a.s)-tm(b.s));
-    const live=it.filter(x=>!x.x);live.forEach(x=>{tot+=mins(x);cnt++;ext+=(+x.p||0)});if(live.length){wdays++;if(dt<=todayIso)wsofar++}if(M[dt]==='vac')vd++;if(M[dt]==='off')offd++;if(M[dt]==='sby')sbyd++;
+    const live=it.filter(x=>!x.x);live.forEach(x=>{tot+=mins(x);cnt++;ext+=(+x.p||0)});if(live.length){wdays++;if(dt<=todayIso)wsofar++}if(M[dt]==='vac')vd++;if(M[dt]==='off')offd++;if(M[dt]==='wrk'&&!live.length){wdays++;if(dt<=todayIso)wsofar++}if(M[dt]==='sby')sbyd++;
     const ho=holOf(dt);if(ho&&ho[1]!=='w')hold++;
     otm+=Math.max(0,live.reduce((a,x)=>a+mins(x),0)-(S.hrs||6)*60);live.forEach(x=>{if(tm(x.s)<720)am++;else pm++});
     h+=`<div class="cell${(pre+d-1)%7>=5?' we':''}${dt===todayIso?' today':''}${picked.has(dt)?' sel':''}${M[dt]?' '+M[dt]:''}${ho&&ho[1]!=='w'?' hol':''}" data-d="${dt}"><div class="dh"><div class="daynum">${d}</div><span class="wdn"><i class="f">${WF[wi]}</i><i class="a">${WA[wi]}</i></span>${N[dt]?'<span class="nd" title="'+esc(N[dt])+'"></span>':''}</div>${ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':ho[0])+'</div>':''}${N[dt]?'<div class="nt">'+esc(N[dt])+'</div>':''}<div class="shifts">${M[dt]?`<div class="badge ${M[dt]}">${mkL(M[dt],1)}</div>`:''}${it.map(x=>`<div class="chip ${tm(x.s)<720?'am':'pm'}${x.x?' x':''}">${sh(x.s)}–${sh(x.e)}${x.p?'<sup class="xs">+</sup><span class="xl"> +'+xlab(x.p)+'</span>':''}</div>`).join('')}${evChips(dt)}</div></div>`;
@@ -1099,6 +1103,7 @@ function viewUI(){
   document.querySelectorAll('#vtabs button').forEach(b=>b.classList.toggle('on',b.dataset.w===who));
   const g=who==='g';
   document.querySelectorAll('.offl').forEach(b=>b.textContent=g?'OFF':'Szabadnap');
+  document.querySelectorAll('.wrkl').forEach(b=>b.textContent=g?'Duty':'Munka');
   $('paybox').style.display=g?'none':'';
   document.querySelector('#m2 h2').textContent=g?'Baba':'Bér';
   document.querySelector('#m2 .dow').textContent=g?'Gyorsgombok és mentés':'Beállítások';

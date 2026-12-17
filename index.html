@@ -557,6 +557,16 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
 .cell.cfree::after{font-size:clamp(5.5px,calc(3.6px + 4.9cqw),12px)!important}
 .cell .lane,.cell .chip{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
 .cell .lane{border-radius:12px!important}
+.cell .lane .lt{display:block!important;margin-top:.12em;padding-top:.12em;border-top:1px solid rgba(255,255,255,.14);font-weight:500}
+.cell .chip .ct{display:block!important}
+.cell .chip.wt .ct{border-top:1px solid rgba(255,255,255,.16)!important;margin-top:.12em!important;padding-top:.12em!important}
+/* vonalas kivitel: az idő nagyobb és vastagabb, alatta vékony vonal, alatta kisebb címsor */
+.cell .chip,.cell .lane{font-weight:700!important}
+.cell .chip .ct,.cell .lane .lt{font-size:.86em!important;font-weight:500!important;opacity:.92}
+.cell .chip.wt{border-radius:12px!important;padding:.3em .55em .38em!important}
+.cell .lane:has(.lt){border-radius:12px!important}
+.cell .rst{font-size:calc(clamp(5.5px,calc(3.6px + 4.9cqw),12px) * .82)!important;font-weight:600!important}
+.cell .chip.wt .ct,.cell .lane .lt{margin-top:.3em!important;padding-top:.3em!important;line-height:1.15!important}
 </style>
 </head>
 <body>

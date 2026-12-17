@@ -152,14 +152,19 @@ body:not(.wt) #lgt{display:none}
 .cell.wrk{background:rgba(124,140,255,.05)}
 .selbtn.wrkb{color:#a9b4ff;border-color:rgba(124,140,255,.5)}
 .cell.hr{position:relative;padding-bottom:17px}
-.rst{position:absolute;right:4px;bottom:3px;font-size:9.5px;line-height:1;font-weight:600;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:1px 4px;background:rgba(255,255,255,.03);font-variant-numeric:tabular-nums;pointer-events:none}
+.rst{position:absolute;right:5px;top:5px;white-space:nowrap;font-size:9.5px;line-height:1;font-weight:600;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:1px 4px;background:rgba(255,255,255,.03);font-variant-numeric:tabular-nums;pointer-events:none}
 .rst.lo{color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent)}
-@media(max-width:480px){.rst{font-size:8px;right:2px;bottom:2px;padding:1px 2px}.cell.hr{padding-bottom:14px}}
+@media(max-width:619px){.rst .rl,.nsl .rl,.rst .mo{display:none}}
+.nsl i{font-style:normal}
+@media(min-width:620px){.cell.hs .wdn{display:none}.rst{top:13px}}
+@media(max-width:480px){.rst{font-size:8px;right:2px;top:3px;padding:1px 2px}.cell.hr{padding-bottom:14px}}
 .nsl{position:absolute;left:5px;bottom:3px;font-size:9.5px;line-height:1;font-weight:600;color:#b9a3ff;pointer-events:none}
 .rst.ns{color:#b9a3ff;border-color:rgba(185,163,255,.4);background:rgba(185,163,255,.08)}
-.rst.ns i{font-style:normal}
+.rst i{font-style:normal;font-weight:500}.rst .mo{font-weight:400}
+.cell.hs{position:relative}
+@media(min-width:620px){.rst .mo{display:none}}
 .strk.on{color:#b9a3ff;border-color:rgba(185,163,255,.5)}
-@media(max-width:480px){.nsl{font-size:8px;left:3px;bottom:2px}.rst.ns i{display:none}}
+@media(max-width:480px){.nsl{font-size:8px;left:3px;bottom:2px}}
 .cell.warn .daynum::after{content:'⚠';color:var(--red);font-size:.75em;margin-left:3px}
 .wtx{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(229,72,77,.1);border:1px solid rgba(229,72,77,.35);color:#ff9a9d;font-size:12.5px;line-height:1.4}
 .cell.cfree{background:radial-gradient(ellipse 85% 60% at 50% 0%,rgba(255,255,255,.085),rgba(255,255,255,.025) 65%,transparent)}
@@ -912,7 +917,7 @@ function render(){
     const live=it.filter(x=>!x.x);live.forEach(x=>{tot+=mins(x);cnt++;ext+=(+x.p||0)});if(live.length){wdays++;if(dt<=todayIso)wsofar++}if(M[dt]==='vac')vd++;if(M[dt]==='off')offd++;if(M[dt]==='wrk'&&!live.length){wdays++;if(dt<=todayIso)wsofar++}if(M[dt]==='sby')sbyd++;
     const ho=holOf(dt);if(ho&&ho[1]!=='w')hold++;
     otm+=Math.max(0,live.reduce((a,x)=>a+mins(x),0)-(S.hrs||6)*60);live.forEach(x=>{if(tm(x.s)<720)am++;else pm++});
-    h+=`<div class="cell${(pre+d-1)%7>=5?' we':''}${dt===todayIso?' today':''}${picked.has(dt)?' sel':''}${WG[dt]?' warn':''}${M[dt]?' '+M[dt]:''}${ho&&ho[1]!=='w'?' hol':''}${RG[dt]!=null||NS.arr[dt]?' hr':''}" data-d="${dt}"><div class="dh"><div class="daynum">${d}</div><span class="wdn"><i class="f">${WF[wi]}</i><i class="a">${WA[wi]}</i></span>${N[dt]?'<span class="nd" title="'+esc(N[dt])+'"></span>':''}</div>${ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':ho[0])+'</div>':''}${N[dt]?'<div class="nt">'+esc(N[dt])+'</div>':''}<div class="shifts">${M[dt]?`<div class="badge ${M[dt]}">${mkL(M[dt],1)}</div>`:''}${it.map(x=>`<div class="chip ${tm(x.s)<720?'am':'pm'}${x.x?' x':''}${x.t?' wt':''}">${sh(x.s)}–${sh(x.e)}${x.t?'<span class="ct">'+esc(x.t)+'</span>':''}${x.p?'<sup class="xs">+</sup><span class="xl"> +'+xlab(x.p)+'</span>':''}</div>`).join('')}${evChips(dt)}</div>${NS.arr[dt]?'<span class="nsl" title="Nightstop: '+NS.arr[dt]+'">🌙 '+NS.arr[dt]+'</span>':''}${RG[dt]!=null?(NS.byDate[dt]?'<span class="rst ns" title="Nightstop '+NS.byDate[dt].apt+' · pihenő"><i>'+NS.byDate[dt].apt+' </i>🌙 '+rstF(RG[dt])+'</span>':'<span class="rst'+(RG[dt]<720?' lo':'')+'" title="Pihenő az előző műszak után">'+rstF(RG[dt])+'</span>'):''}</div>`;
+    h+=`<div class="cell${(pre+d-1)%7>=5?' we':''}${dt===todayIso?' today':''}${picked.has(dt)?' sel':''}${WG[dt]?' warn':''}${M[dt]?' '+M[dt]:''}${ho&&ho[1]!=='w'?' hol':''}${NS.arr[dt]?' hr':''}${RG[dt]!=null?' hs':''}" data-d="${dt}"><div class="dh"><div class="daynum">${d}</div><span class="wdn"><i class="f">${WF[wi]}</i><i class="a">${WA[wi]}</i></span>${N[dt]?'<span class="nd" title="'+esc(N[dt])+'"></span>':''}</div>${ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':ho[0])+'</div>':''}${N[dt]?'<div class="nt">'+esc(N[dt])+'</div>':''}<div class="shifts">${M[dt]?`<div class="badge ${M[dt]}">${mkL(M[dt],1)}</div>`:''}${it.map(x=>`<div class="chip ${tm(x.s)<720?'am':'pm'}${x.x?' x':''}${x.t?' wt':''}">${sh(x.s)}–${sh(x.e)}${x.t?'<span class="ct">'+esc(x.t)+'</span>':''}${x.p?'<sup class="xs">+</sup><span class="xl"> +'+xlab(x.p)+'</span>':''}</div>`).join('')}${evChips(dt)}</div>${NS.arr[dt]?'<span class="nsl" title="Nightstop: '+NS.arr[dt]+'">🌙 <i class="rl">Layover </i>'+NS.arr[dt]+'</span>':''}${RG[dt]!=null?(NS.byDate[dt]?'<span class="rst ns" title="Nightstop '+NS.byDate[dt].apt+' · pihenő"><i class="rl">Layover '+NS.byDate[dt].apt+' </i><b class="mo">🌙</b> '+rstF(RG[dt])+'</span>':'<span class="rst'+(RG[dt]<720?' lo':'')+'" title="Pihenő az előző műszak után"><i class="rl">Rest </i>'+rstF(RG[dt])+'</span>'):''}</div>`;
   }
   const rest=(7-(pre+dim)%7)%7;for(let i=0;i<rest;i++)h+='<div class="cell out"></div>';
   $('grid').innerHTML=h;

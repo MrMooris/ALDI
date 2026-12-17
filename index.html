@@ -643,6 +643,7 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
 <div class="scrim" id="m2"><div class="modal">
   <div class="modal-head"><div><div class="dow">Beállítások</div><h2>Bér</h2></div><button class="close-x" data-c>×</button></div>
   <div class="modal-body">
+    <div class="gform" id="vgbox"><div class="form"><div><label>Annual leave (days)</label><input type="number" id="vqg" inputmode="numeric"></div></div></div>
     <div id="paybox"><div class="form two">
       <div><label>Alapbér / hó (bruttó)</label><input type="number" id="base" inputmode="decimal"></div>
       <div><label>Műszakpótlék átalány</label><input type="number" id="sf" inputmode="decimal"></div>
@@ -862,7 +863,7 @@ const xlab=p=>{p=+p||0;const h=Math.floor(p/60),m=p%60;return (h?h+'ó':'')+(m?m
 function holHU(dt){return HOLX[dt]||holMap(+dt.slice(0,4))[dt]||null}
 function workdaysHU(y,m){let n=0;const dim=new Date(y,m+1,0).getDate();for(let d=1;d<=dim;d++){const dt=iso(y,m,d),w=new Date(y,m,d).getDay(),ho=holHU(dt);if(ho&&ho[1]==='w'){n++;continue}if(w>0&&w<6&&!ho)n++}return n}
 function normMin(y,m){return S.mh>0?S.mh*60:workdaysHU(y,m)*(S.hrs||6)*60}
-const mkL=(v,sh,g)=>{if(g===undefined)g=who==='g';return v==='wrk'?(g?(sh?'DUTY':'Duty'):'Munka'):v==='vac'?(sh?'Szabi':'Szabadság'):v==='sby'?(sh?'STBY':'Standby'):(g?'OFF':(sh?'Szabad':'Szabadnap'))};
+const mkL=(v,sh,g)=>{if(g===undefined)g=who==='g';return v==='wrk'?(g?(sh?'DUTY':'Duty'):'Munka'):v==='vac'?(g?(sh?'VAC':'Vacation'):(sh?'Szabi':'Szabadság')):v==='sby'?(sh?'STBY':'Standby'):(g?'OFF':(sh?'Szabad':'Szabadnap'))};
 const addT=(t,dm)=>{const v=((tm(t)+dm)%1440+1440)%1440;return pad(Math.floor(v/60))+':'+pad(v%60)};
 const weekKey=dt=>addDays(dt,-((new Date(dt+'T00:00:00').getDay()+6)%7));
 let tzZ='HU';try{const z=localStorage.getItem('mf_tz');if(z==='LV'||z==='HU')tzZ=z}catch(e){}
@@ -900,7 +901,7 @@ function weekRows(y,m){
   }
   return rows;
 }
-const quotaFor=y=>(S.vacY&&S.vacY[y]!=null)?+S.vacY[y]:(S.vac||0);
+const quotaFor=y=>who==='g'?(S.vacG!=null?+S.vacG:28):(S.vacY&&S.vacY[y]!=null)?+S.vacY[y]:(S.vac||0);
 const fmt=m=>Math.floor(m/60)+' ó '+pad(Math.round(m%60))+' p';
 const ft=n=>Math.round(n).toLocaleString('hu-HU');
 const sh=t=>{const[h,m]=t.split(':');return (+h)+(m==='00'?'':':'+m)};
@@ -1082,6 +1083,7 @@ document.querySelectorAll('.scrim').forEach(s=>s.onclick=e=>{if(e.target===s)s.c
 $('gear').onclick=$('gear2').onclick=()=>$('m2').classList.add('open');
 ['base','sf','ot','tax','mh','rate'].forEach(k=>{$(k).value=S[k]||'';$(k).oninput=()=>{S[k]=parseFloat($(k).value)||0;save('t');render()}});
 $('xpay').value=S.xpay?'1':'0';$('xpay').onchange=()=>{S.xpay=+$('xpay').value;save();render()};
+$('vqg').value=S.vacG!=null?S.vacG:28;$('vqg').oninput=()=>{S.vacG=parseFloat($('vqg').value)||0;save('t');render()};
 $('vq').value=S.vac||'';$('vq').oninput=()=>{S.vac=parseFloat($('vq').value)||0;save('t');render()};
 const slide=d=>{try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;$('grid').animate([{opacity:.35,transform:'translateX('+(d*14)+'px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'})}catch(e){}};
 $('pv').onclick=()=>{cur.m--;if(cur.m<0){cur.m=11;cur.y--}render();slide(-1)};
@@ -1100,7 +1102,7 @@ function openSum(){
   const q=ST,mn=new Date(q.y,q.m,1).toLocaleDateString('hu-HU',{month:'long'});
   $('sumt').textContent=mn+' '+q.y;
   const quota=quotaFor(q.y),fm=v=>Math.floor(v/60)+' ó '+pad(Math.round(v%60))+' p';
-  const rows=[['Műszakok száma',q.cnt],['Munkanapok',q.wdays],['Összes óra',fm(q.tot)],['Ebből túlóra',q.otm?fm(q.otm):'nincs'],[(who==='g'?'OFF':'Szabadnap')+' a hónapban',q.offd+' nap'],['Szabadság a hónapban',q.vd+' nap'],['Ünnep- és pihenőnap',q.hold+' nap'],['Szabadság '+q.y+'-ban',q.vyear+' / '+quota+' nap · maradt '+Math.max(0,quota-q.vyear)],['Bruttó becslés',ft(q.gross)+' Ft'],['Nettó becslés',ft(q.net)+' Ft'],['Standby a hónapban',q.sbyd+' nap']].filter((r,i)=>who==='g'?[0,1,2,4,5,6,10].indexOf(i)>=0:i!==10);
+  const rows=[['Műszakok száma',q.cnt],['Munkanapok',q.wdays],['Összes óra',fm(q.tot)],['Ebből túlóra',q.otm?fm(q.otm):'nincs'],[(who==='g'?'OFF':'Szabadnap')+' a hónapban',q.offd+' nap'],[who==='g'?'Vacation this month':'Szabadság a hónapban',who==='g'?q.vd+' days':q.vd+' nap'],['Ünnep- és pihenőnap',q.hold+' nap'],[who==='g'?'Vacation '+q.y:'Szabadság '+q.y+'-ban',who==='g'?q.vyear+' / '+quota+' days · '+Math.max(0,quota-q.vyear)+' left':q.vyear+' / '+quota+' nap · maradt '+Math.max(0,quota-q.vyear)],['Bruttó becslés',ft(q.gross)+' Ft'],['Nettó becslés',ft(q.net)+' Ft'],['Standby a hónapban',q.sbyd+' nap']].filter((r,i)=>who==='g'?[0,1,2,4,5,6,7,10].indexOf(i)>=0:i!==10);
   const tot=q.am+q.pm;
   $('sumb').innerHTML=(tot?'<div class="ratio"><i class="a" style="flex:'+q.am+'"></i><i class="p" style="flex:'+q.pm+'"></i></div><div class="ratiol"><span>Délelőtt: '+q.am+' db</span><span>Délután: '+q.pm+' db</span></div>':'')+rows.map(r=>'<div class="sumrow"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>').join('')+(who==='g'?'':'<div class="sumrow"><span>Ténylegesen kapott nettó</span><span><input type="number" id="actual" inputmode="decimal" placeholder="Ft" value="'+esc(A[q.y+'-'+pad(q.m+1)]||'')+'"></span></div><div class="sumrow"><span>Eltérés a becsléstől</span><span id="actd"></span></div>');
   try{const ic=JSON.parse(localStorage.getItem('mf_ics')||'{}');if(ic.scope)$('icsScope').value=ic.scope;if(ic.al!=null)$('icsAl').value=ic.al;else $('icsAl').value='60'}catch(e){}
@@ -1174,7 +1176,7 @@ function toast(msg,undoable){
 }
 function syncInputs(){
   ['base','sf','ot','tax','mh','rate'].forEach(k=>{if(document.activeElement!==$(k))$(k).value=S[k]||''});
-  if(document.activeElement!==$('vq'))$('vq').value=S.vac||'';
+  if(document.activeElement!==$('vq'))$('vq').value=S.vac||'';if(document.activeElement!==$('vqg'))$('vqg').value=S.vacG!=null?S.vacG:28;
   $('xpay').value=S.xpay?'1':'0';
   $('hrs').value=S.hrs||6;renderQuick();renderQEdit();
 }
@@ -1307,6 +1309,7 @@ function viewUI(){
   const g=who==='g';
   document.querySelectorAll('.offl').forEach(b=>b.textContent=g?'OFF':'Szabadnap');
   document.querySelectorAll('.wrkl').forEach(b=>b.textContent=g?'Duty':'Munka');
+  document.querySelectorAll('.vacb').forEach(b=>b.textContent=g?'Vacation':'Szabadság');
   $('paybox').style.display=g?'none':'';
   document.querySelector('#m2 h2').textContent=g?'Baba':'Bér';
   document.querySelector('#m2 .dow').textContent=g?'Gyorsgombok és mentés':'Beállítások';
@@ -1527,7 +1530,7 @@ function openYear(y){
   +(X2?'<div class="sumrow"><span>Plusz idő (ottmaradás)</span><span>'+Math.floor(X2/60)+' ó '+pad(X2%60)+' p</span></div>':'')
   +'<div class="sumrow"><span>'+(who==='g'?'OFF':'Szabadnap')+'</span><span>'+O2+' nap</span></div>'
   +(who==='g'?'<div class="sumrow"><span>Standby</span><span>'+B2+' nap</span></div>':'')
-  +(who==='g'?'':'<div class="sumrow"><span>Szabadság</span><span>'+V2+' / '+quotaFor(y)+' nap</span></div>'
+  +(who==='g'?'<div class="sumrow"><span>Vacation</span><span>'+V2+' / '+quotaFor(y)+' days</span></div>':'<div class="sumrow"><span>Szabadság</span><span>'+V2+' / '+quotaFor(y)+' nap</span></div>'
   +'<div class="sumrow"><span>Becsült nettó összesen</span><span>'+ft(NET)+' Ft</span></div>'
   +'<div class="sumrow"><span>Ténylegesen kapott ('+gotN+' hónap)</span><span>'+(gotN?ft(GOT)+' Ft':'–')+'</span></div>'
   +(gotN?'<div class="sumrow"><span>Eltérés a becsléstől (ezekre a hónapokra)</span><span>'+(GOT>=NETg?'+':'−')+ft(Math.abs(GOT-NETg))+' Ft</span></div>':'')

@@ -542,7 +542,7 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
 
 /* egységes, a cella szélességével arányos betűméret */
 .cell{container-type:inline-size}
-.cell .chip,.cell .lane,.cell .badge,.cell .rst,.cell .hl,.cell .nt{font-size:clamp(7px,calc(4.46px + 6cqw),14px)!important;letter-spacing:-.02em!important}
+.cell .chip,.cell .lane,.cell .badge,.cell .rst,.cell .hl,.cell .nt{font-size:clamp(5.5px,calc(3.6px + 4.9cqw),12px)!important;letter-spacing:-.02em!important}
 .cell .chip .ct,.cell .lane .lt,.cell .chip .xl{font-size:1em!important;font-weight:500}
 .cell .chip,.cell .lane{padding-top:.28em!important;padding-bottom:.3em!important;line-height:1.2!important}
 .cell .chip.ev{line-height:1.2!important;max-height:none!important}
@@ -554,6 +554,9 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
   .cal{overflow-y:auto!important;scrollbar-width:none}
   .cell{overflow:visible!important}
 }
+.cell.cfree::after{font-size:clamp(5.5px,calc(3.6px + 4.9cqw),12px)!important}
+.cell .lane,.cell .chip{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+.cell .lane{border-radius:12px!important}
 </style>
 </head>
 <body>

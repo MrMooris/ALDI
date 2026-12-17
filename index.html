@@ -878,16 +878,16 @@ function warnsG(){
 }
 const BASE='RIX';
 function nsG(){
-  const r={byId:{},byDate:{},arr:{}},live=GL.filter(x=>!x.x).map(x=>{const st=new Date(x.d+'T'+x.s+':00').getTime();let en=new Date(x.d+'T'+x.e+':00').getTime();if(en<=st)en+=864e5;const cd=(x.t||'').match(/\b[A-Z]{3}\b/g)||[];return{x:x,st:st,en:en,dep:cd[0],arr:cd[cd.length-1]}}).sort((a,b)=>a.st-b.st);
+  const r={byId:{},byDate:{},arr:{},prev:{}},live=GL.filter(x=>!x.x).map(x=>{const st=new Date(x.d+'T'+x.s+':00').getTime();let en=new Date(x.d+'T'+x.e+':00').getTime();if(en<=st)en+=864e5;const cd=(x.t||'').match(/\b[A-Z]{3}\b/g)||[];return{x:x,st:st,en:en,dep:cd[0],arr:cd[cd.length-1]}}).sort((a,b)=>a.st-b.st);
   for(let i=1;i<live.length;i++){const p=live[i-1],c=live[i],g=Math.round((c.st-p.en)/6e4);if(g<120||g>=2880||c.x.d===p.x.d)continue;
     const auto=!!p.arr&&p.arr!==BASE&&c.dep===p.arr&&g<1800;
     const on=c.x.n===1?true:c.x.n===-1?false:auto;
-    if(on){const a=p.arr||'?';r.byId[c.x.id]={apt:a,gap:g};r.byDate[c.x.d]={apt:a,gap:g};r.arr[p.x.d]=a}}
+    if(on){const a=p.arr||'?';r.byId[c.x.id]={apt:a,gap:g};r.byDate[c.x.d]={apt:a,gap:g};r.prev[p.x.d]={apt:a,gap:g};r.arr[p.x.d]=a}}
   return r;
 }
 function restG(){
   const r={},live=GL.filter(x=>!x.x).map(x=>{const st=new Date(x.d+'T'+x.s+':00').getTime();let en=new Date(x.d+'T'+x.e+':00').getTime();if(en<=st)en+=864e5;return{d:x.d,st:st,en:en}}).sort((a,b)=>a.st-b.st);
-  for(let i=1;i<live.length;i++){const g=Math.round((live[i].st-live[i-1].en)/6e4);if(g>=0&&g<2880&&r[live[i].d]==null)r[live[i].d]=g}
+  for(let i=1;i<live.length;i++){const g=Math.round((live[i].st-live[i-1].en)/6e4);if(g>=0&&g<2880&&live[i].d!==live[i-1].d)r[live[i-1].d]=g}
   return r;
 }
 const rstF=g=>Math.floor(g/60)+'h'+(g%60?pad(g%60):'');
@@ -909,7 +909,7 @@ function render(){
   const{y,m}=cur;
   $('ml').innerHTML=new Date(y,m,1).toLocaleDateString('hu-HU',{month:'long'})+' <span class="yr">'+y+'</span>';
   const pre=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
-  const WG=who==='g'?warnsG():{};const RG=who==='g'?restG():{},NS=who==='g'?nsG():{byDate:{},arr:{}};
+  const WG=who==='g'?warnsG():{};const RG=who==='g'?restG():{},NS=who==='g'?nsG():{byDate:{},arr:{},prev:{}};
   let h='',tot=0,cnt=0,vd=0,wdays=0,wsofar=0,otm=0,am=0,pm=0,offd=0,sbyd=0,hold=0,ext=0;
   for(let i=0;i<pre;i++)h+='<div class="cell out"></div>';
   for(let d=1;d<=dim;d++){
@@ -917,7 +917,7 @@ function render(){
     const live=it.filter(x=>!x.x);live.forEach(x=>{tot+=mins(x);cnt++;ext+=(+x.p||0)});if(live.length){wdays++;if(dt<=todayIso)wsofar++}if(M[dt]==='vac')vd++;if(M[dt]==='off')offd++;if(M[dt]==='wrk'&&!live.length){wdays++;if(dt<=todayIso)wsofar++}if(M[dt]==='sby')sbyd++;
     const ho=holOf(dt);if(ho&&ho[1]!=='w')hold++;
     otm+=Math.max(0,live.reduce((a,x)=>a+mins(x),0)-(S.hrs||6)*60);live.forEach(x=>{if(tm(x.s)<720)am++;else pm++});
-    h+=`<div class="cell${(pre+d-1)%7>=5?' we':''}${dt===todayIso?' today':''}${picked.has(dt)?' sel':''}${WG[dt]?' warn':''}${M[dt]?' '+M[dt]:''}${ho&&ho[1]!=='w'?' hol':''}${NS.arr[dt]?' hr':''}${RG[dt]!=null?' hs':''}" data-d="${dt}"><div class="dh"><div class="daynum">${d}</div><span class="wdn"><i class="f">${WF[wi]}</i><i class="a">${WA[wi]}</i></span>${N[dt]?'<span class="nd" title="'+esc(N[dt])+'"></span>':''}</div>${ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':ho[0])+'</div>':''}${N[dt]?'<div class="nt">'+esc(N[dt])+'</div>':''}<div class="shifts">${M[dt]?`<div class="badge ${M[dt]}">${mkL(M[dt],1)}</div>`:''}${it.map(x=>`<div class="chip ${tm(x.s)<720?'am':'pm'}${x.x?' x':''}${x.t?' wt':''}">${sh(x.s)}–${sh(x.e)}${x.t?'<span class="ct">'+esc(x.t)+'</span>':''}${x.p?'<sup class="xs">+</sup><span class="xl"> +'+xlab(x.p)+'</span>':''}</div>`).join('')}${evChips(dt)}</div>${NS.arr[dt]?'<span class="nsl" title="Nightstop: '+NS.arr[dt]+'">🌙 <i class="rl">Layover </i>'+NS.arr[dt]+'</span>':''}${RG[dt]!=null?(NS.byDate[dt]?'<span class="rst ns" title="Nightstop '+NS.byDate[dt].apt+' · pihenő"><i class="rl">Layover '+NS.byDate[dt].apt+' </i><b class="mo">🌙</b> '+rstF(RG[dt])+'</span>':'<span class="rst'+(RG[dt]<720?' lo':'')+'" title="Pihenő az előző műszak után"><i class="rl">Rest </i>'+rstF(RG[dt])+'</span>'):''}</div>`;
+    h+=`<div class="cell${(pre+d-1)%7>=5?' we':''}${dt===todayIso?' today':''}${picked.has(dt)?' sel':''}${WG[dt]?' warn':''}${M[dt]?' '+M[dt]:''}${ho&&ho[1]!=='w'?' hol':''}${RG[dt]!=null?' hs':''}" data-d="${dt}"><div class="dh"><div class="daynum">${d}</div><span class="wdn"><i class="f">${WF[wi]}</i><i class="a">${WA[wi]}</i></span>${N[dt]?'<span class="nd" title="'+esc(N[dt])+'"></span>':''}</div>${ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':ho[0])+'</div>':''}${N[dt]?'<div class="nt">'+esc(N[dt])+'</div>':''}<div class="shifts">${M[dt]?`<div class="badge ${M[dt]}">${mkL(M[dt],1)}</div>`:''}${it.map(x=>`<div class="chip ${tm(x.s)<720?'am':'pm'}${x.x?' x':''}${x.t?' wt':''}">${sh(x.s)}–${sh(x.e)}${x.t?'<span class="ct">'+esc(x.t)+'</span>':''}${x.p?'<sup class="xs">+</sup><span class="xl"> +'+xlab(x.p)+'</span>':''}</div>`).join('')}${evChips(dt)}</div>${RG[dt]!=null?(NS.prev[dt]?'<span class="rst ns" title="Nightstop '+NS.prev[dt].apt+' · pihenő"><i class="rl">Layover '+NS.prev[dt].apt+' </i><b class="mo">🌙</b> '+rstF(RG[dt])+'</span>':'<span class="rst'+(RG[dt]<720?' lo':'')+'" title="Pihenő a következő műszakig"><i class="rl">Rest </i>'+rstF(RG[dt])+'</span>'):''}</div>`;
   }
   const rest=(7-(pre+dim)%7)%7;for(let i=0;i<rest;i++)h+='<div class="cell out"></div>';
   $('grid').innerHTML=h;

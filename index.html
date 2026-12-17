@@ -145,6 +145,10 @@ body:not(.wt) #lgt{display:none}
 .badge.vac{background:rgba(62,201,192,.14);border:1px solid rgba(62,201,192,.4);color:var(--teal)}
 .cell.vac{background:rgba(62,201,192,.05)}
 .cell.off{background:rgba(144,150,173,.06)}
+.badge.sby{background:rgba(255,159,67,.14);border:1px solid rgba(255,159,67,.45);color:#ffb26b}
+.cell.sby{background:rgba(255,159,67,.05)}
+.selbtn.sbyb{color:#ffb26b;border-color:rgba(255,159,67,.45)}
+.gonly{display:none}body.wg .gonly{display:inline-block}
 .cell.sel{background:var(--amber-soft);box-shadow:inset 0 0 0 2px var(--amber)}
 .selbar{display:none;align-items:center;gap:8px;flex-wrap:wrap;border-radius:16px;padding:10px 12px;margin-bottom:12px}
 .selbar.open{display:flex}
@@ -499,7 +503,8 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
       <button class="selbtn done" id="cadd">Hozzáad</button>
     </div>
     <div class="selrow act">
-      <button class="selbtn offb" data-m="off">Szabadnap</button>
+      <button class="selbtn offb offl" data-m="off">Szabadnap</button>
+      <button class="selbtn sbyb gonly" data-m="sby">Standby</button>
       <button class="selbtn vacb" data-m="vac">Szabadság</button>
       <button class="selbtn strb" id="selstr">Áthúzás</button>
       <button class="selbtn delb" id="seldel">Törlés</button>
@@ -520,7 +525,7 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
     <div class="holnote" id="dhol"></div>
     <div class="shift-list" id="sl"></div>
     <div class="qrow" id="qrowq"></div>
-    <div class="qrow"><button class="selbtn" data-dm="off">Szabadnap</button><button class="selbtn vacb" data-dm="vac">Szabadság</button></div>
+    <div class="qrow"><button class="selbtn offl" data-dm="off">Szabadnap</button><button class="selbtn sbyb gonly" data-dm="sby">Standby</button><button class="selbtn vacb" data-dm="vac">Szabadság</button></div>
     <div class="form">
       <div><label>Mettől</label><input type="text" id="s" value="06:00" data-t="1" inputmode="numeric" maxlength="5" placeholder="óó:pp" autocomplete="off"></div>
       <div><label>Meddig</label><input type="text" id="e" value="12:30" data-t="1" inputmode="numeric" maxlength="5" placeholder="óó:pp" autocomplete="off"></div>
@@ -769,6 +774,7 @@ const xlab=p=>{p=+p||0;const h=Math.floor(p/60),m=p%60;return (h?h+'ó':'')+(m?m
 function holHU(dt){return HOLX[dt]||holMap(+dt.slice(0,4))[dt]||null}
 function workdaysHU(y,m){let n=0;const dim=new Date(y,m+1,0).getDate();for(let d=1;d<=dim;d++){const dt=iso(y,m,d),w=new Date(y,m,d).getDay(),ho=holHU(dt);if(ho&&ho[1]==='w'){n++;continue}if(w>0&&w<6&&!ho)n++}return n}
 function normMin(y,m){return S.mh>0?S.mh*60:workdaysHU(y,m)*(S.hrs||6)*60}
+const mkL=(v,sh,g)=>{if(g===undefined)g=who==='g';return v==='vac'?(sh?'Szabi':'Szabadság'):v==='sby'?(sh?'STBY':'Standby'):(g?'OFF':(sh?'Szabad':'Szabadnap'))};
 const quotaFor=y=>(S.vacY&&S.vacY[y]!=null)?+S.vacY[y]:(S.vac||0);
 const fmt=m=>Math.floor(m/60)+' ó '+pad(Math.round(m%60))+' p';
 const ft=n=>Math.round(n).toLocaleString('hu-HU');
@@ -778,14 +784,14 @@ function render(){
   const{y,m}=cur;
   $('ml').innerHTML=new Date(y,m,1).toLocaleDateString('hu-HU',{month:'long'})+' <span class="yr">'+y+'</span>';
   const pre=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
-  let h='',tot=0,cnt=0,vd=0,wdays=0,wsofar=0,otm=0,am=0,pm=0,offd=0,hold=0,ext=0;
+  let h='',tot=0,cnt=0,vd=0,wdays=0,wsofar=0,otm=0,am=0,pm=0,offd=0,sbyd=0,hold=0,ext=0;
   for(let i=0;i<pre;i++)h+='<div class="cell out"></div>';
   for(let d=1;d<=dim;d++){
     const dt=iso(y,m,d),wi=new Date(y,m,d).getDay(),it=L.filter(x=>x.d===dt).sort((a,b)=>tm(a.s)-tm(b.s));
-    const live=it.filter(x=>!x.x);live.forEach(x=>{tot+=mins(x);cnt++;ext+=(+x.p||0)});if(live.length){wdays++;if(dt<=todayIso)wsofar++}if(M[dt]==='vac')vd++;if(M[dt]==='off')offd++;
+    const live=it.filter(x=>!x.x);live.forEach(x=>{tot+=mins(x);cnt++;ext+=(+x.p||0)});if(live.length){wdays++;if(dt<=todayIso)wsofar++}if(M[dt]==='vac')vd++;if(M[dt]==='off')offd++;if(M[dt]==='sby')sbyd++;
     const ho=holOf(dt);if(ho&&ho[1]!=='w')hold++;
     otm+=Math.max(0,live.reduce((a,x)=>a+mins(x),0)-(S.hrs||6)*60);live.forEach(x=>{if(tm(x.s)<720)am++;else pm++});
-    h+=`<div class="cell${(pre+d-1)%7>=5?' we':''}${dt===todayIso?' today':''}${picked.has(dt)?' sel':''}${M[dt]?' '+M[dt]:''}${ho&&ho[1]!=='w'?' hol':''}" data-d="${dt}"><div class="dh"><div class="daynum">${d}</div><span class="wdn"><i class="f">${WF[wi]}</i><i class="a">${WA[wi]}</i></span>${N[dt]?'<span class="nd" title="'+esc(N[dt])+'"></span>':''}</div>${ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':ho[0])+'</div>':''}${N[dt]?'<div class="nt">'+esc(N[dt])+'</div>':''}<div class="shifts">${M[dt]?`<div class="badge ${M[dt]}">${M[dt]==='vac'?'Szabi':'Szabad'}</div>`:''}${it.map(x=>`<div class="chip ${tm(x.s)<720?'am':'pm'}${x.x?' x':''}">${sh(x.s)}–${sh(x.e)}${x.p?'<sup class="xs">+</sup><span class="xl"> +'+xlab(x.p)+'</span>':''}</div>`).join('')}${evChips(dt)}</div></div>`;
+    h+=`<div class="cell${(pre+d-1)%7>=5?' we':''}${dt===todayIso?' today':''}${picked.has(dt)?' sel':''}${M[dt]?' '+M[dt]:''}${ho&&ho[1]!=='w'?' hol':''}" data-d="${dt}"><div class="dh"><div class="daynum">${d}</div><span class="wdn"><i class="f">${WF[wi]}</i><i class="a">${WA[wi]}</i></span>${N[dt]?'<span class="nd" title="'+esc(N[dt])+'"></span>':''}</div>${ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':ho[0])+'</div>':''}${N[dt]?'<div class="nt">'+esc(N[dt])+'</div>':''}<div class="shifts">${M[dt]?`<div class="badge ${M[dt]}">${mkL(M[dt],1)}</div>`:''}${it.map(x=>`<div class="chip ${tm(x.s)<720?'am':'pm'}${x.x?' x':''}">${sh(x.s)}–${sh(x.e)}${x.p?'<sup class="xs">+</sup><span class="xl"> +'+xlab(x.p)+'</span>':''}</div>`).join('')}${evChips(dt)}</div></div>`;
   }
   const rest=(7-(pre+dim)%7)%7;for(let i=0;i<rest;i++)h+='<div class="cell out"></div>';
   $('grid').innerHTML=h;
@@ -804,7 +810,7 @@ function render(){
   let vyear=0;Object.keys(M).forEach(k=>{if(M[k]==='vac'&&k.slice(0,4)===String(y))vyear++});
   $('svl').textContent=y===now.getFullYear()?'Szabadság idén':'Szabadság '+y+'-ban';
   $('sv').innerHTML=vyear+'<small> / '+quotaFor(y)+' nap</small>';
-  ST={y,m,cnt,wdays,tot,ext,otm,am,pm,offd,vd,vyear,gross,net,hold};
+  ST={y,m,cnt,wdays,tot,ext,otm,am,pm,offd,sbyd,vd,vyear,gross,net,hold};
   $('se').innerHTML=ft(net)+'<small> Ft</small>';
   $('pd').textContent=new Date(y,m+1,10).toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric'});
   $('pamt').textContent='≈ '+ft(net)+' Ft';
@@ -817,7 +823,7 @@ function openDay(dt){
   $('dw').textContent=d.toLocaleDateString('hu-HU',{weekday:'long'});
   $('dt').textContent=d.toLocaleDateString('hu-HU',{month:'long',day:'numeric'});
   const it=L.filter(x=>x.d===dt).sort((a,b)=>tm(a.s)-tm(b.s));
-  $('sl').innerHTML=it.length?it.map(x=>`<div class="shift-row${x.x?' x':''}"><div class="time">${x.s}–${x.e}</div><div class="meta">${x.x?'áthúzva':fmt(mins(x))+((x.p||x.b)?'<br><small>'+(x.p?'plusz '+xlab(x.p):'')+(x.p&&x.b?' · ':'')+(x.b?'szünet '+x.b+' p':'')+'</small>':'')}</div><button class="strk" data-xo="${x.id}">${x.p?'+'+xlab(x.p):'+ idő'}</button><button class="strk" data-x="${x.id}">${x.x?'Vissza':'Áthúz'}</button><button class="del" data-i="${x.id}">✕</button></div>${xe==x.id?'<div class="xrow"><button data-xp="30">+30 p</button><button data-xp="60">+1 ó</button><button data-xp="120">+2 ó</button><input type="number" id="xcus" min="0" inputmode="numeric" placeholder="perc" value="'+(x.p||'')+'"><button data-xc="1">OK</button><button data-xp="0">Nincs</button></div>':''}`).join(''):(M[dt]?'<div class="empty">'+(M[dt]==='vac'?'Szabadság':'Szabadnap')+' ezen a napon.</div>':'<div class="empty">Nincs műszak ezen a napon.</div>');
+  $('sl').innerHTML=it.length?it.map(x=>`<div class="shift-row${x.x?' x':''}"><div class="time">${x.s}–${x.e}</div><div class="meta">${x.x?'áthúzva':fmt(mins(x))+((x.p||x.b)?'<br><small>'+(x.p?'plusz '+xlab(x.p):'')+(x.p&&x.b?' · ':'')+(x.b?'szünet '+x.b+' p':'')+'</small>':'')}</div><button class="strk" data-xo="${x.id}">${x.p?'+'+xlab(x.p):'+ idő'}</button><button class="strk" data-x="${x.id}">${x.x?'Vissza':'Áthúz'}</button><button class="del" data-i="${x.id}">✕</button></div>${xe==x.id?'<div class="xrow"><button data-xp="30">+30 p</button><button data-xp="60">+1 ó</button><button data-xp="120">+2 ó</button><input type="number" id="xcus" min="0" inputmode="numeric" placeholder="perc" value="'+(x.p||'')+'"><button data-xc="1">OK</button><button data-xp="0">Nincs</button></div>':''}`).join(''):(M[dt]?'<div class="empty">'+mkL(M[dt],0)+' ezen a napon.</div>':'<div class="empty">Nincs műszak ezen a napon.</div>');
   $('note').value=N[dt]||'';
   if(!keepEv)evReset();renderEv(dt);
   {const ho=holOf(dt);$('dhol').textContent=ho?ho[0]:''}
@@ -890,7 +896,7 @@ const slide=d=>{try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
 $('pv').onclick=()=>{cur.m--;if(cur.m<0){cur.m=11;cur.y--}render();slide(-1)};
 $('nx').onclick=()=>{cur.m++;if(cur.m>11){cur.m=0;cur.y++}render();slide(1)};
 $('today').onclick=()=>{const n=new Date();cur={y:n.getFullYear(),m:n.getMonth()};render()};
-function setMarks(dts,type){dts.forEach(dt=>{L=L.filter(x=>x.d!==dt||x.x);M[dt]=type});save();render();toast(type==='vac'?'Szabadság beírva':'Szabadnap beírva',1)}
+function setMarks(dts,type){dts.forEach(dt=>{L=L.filter(x=>x.d!==dt||x.x);M[dt]=type});save();render();toast(mkL(type,0)+' beírva',1)}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(picked.size)setMarks([...picked],b.dataset.m)});
 document.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{setMarks([sel],b.dataset.dm);openDay(sel)});
 function hrsUI(){renderQuick()}
@@ -902,7 +908,7 @@ function openSum(){
   const q=ST,mn=new Date(q.y,q.m,1).toLocaleDateString('hu-HU',{month:'long'});
   $('sumt').textContent=mn+' '+q.y;
   const quota=quotaFor(q.y),fm=v=>Math.floor(v/60)+' ó '+pad(Math.round(v%60))+' p';
-  const rows=[['Műszakok száma',q.cnt],['Munkanapok',q.wdays],['Összes óra',fm(q.tot)],['Ebből túlóra',q.otm?fm(q.otm):'nincs'],['Szabadnap a hónapban',q.offd+' nap'],['Szabadság a hónapban',q.vd+' nap'],['Ünnep- és pihenőnap',q.hold+' nap'],['Szabadság '+q.y+'-ban',q.vyear+' / '+quota+' nap · maradt '+Math.max(0,quota-q.vyear)],['Bruttó becslés',ft(q.gross)+' Ft'],['Nettó becslés',ft(q.net)+' Ft']].filter((r,i)=>who!=='g'||[0,1,2,4,5,6].indexOf(i)>=0);
+  const rows=[['Műszakok száma',q.cnt],['Munkanapok',q.wdays],['Összes óra',fm(q.tot)],['Ebből túlóra',q.otm?fm(q.otm):'nincs'],[(who==='g'?'OFF':'Szabadnap')+' a hónapban',q.offd+' nap'],['Szabadság a hónapban',q.vd+' nap'],['Ünnep- és pihenőnap',q.hold+' nap'],['Szabadság '+q.y+'-ban',q.vyear+' / '+quota+' nap · maradt '+Math.max(0,quota-q.vyear)],['Bruttó becslés',ft(q.gross)+' Ft'],['Nettó becslés',ft(q.net)+' Ft'],['Standby a hónapban',q.sbyd+' nap']].filter((r,i)=>who==='g'?[0,1,2,4,5,6,10].indexOf(i)>=0:i!==10);
   const tot=q.am+q.pm;
   $('sumb').innerHTML=(tot?'<div class="ratio"><i class="a" style="flex:'+q.am+'"></i><i class="p" style="flex:'+q.pm+'"></i></div><div class="ratiol"><span>Délelőtt: '+q.am+' db</span><span>Délután: '+q.pm+' db</span></div>':'')+rows.map(r=>'<div class="sumrow"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>').join('')+(who==='g'?'':'<div class="sumrow"><span>Ténylegesen kapott nettó</span><span><input type="number" id="actual" inputmode="decimal" placeholder="Ft" value="'+esc(A[q.y+'-'+pad(q.m+1)]||'')+'"></span></div><div class="sumrow"><span>Eltérés a becsléstől</span><span id="actd"></span></div>');
   try{const ic=JSON.parse(localStorage.getItem('mf_ics')||'{}');if(ic.scope)$('icsScope').value=ic.scope;if(ic.al!=null)$('icsAl').value=ic.al;else $('icsAl').value='60'}catch(e){}
@@ -916,7 +922,7 @@ $('sumcsv').onclick=()=>{
   for(let d=1;d<=dim;d++){
     const dt=iso(y,m,d),nm=WF[new Date(y,m,d).getDay()],it=L.filter(x=>x.d===dt).sort((a,b)=>tm(a.s)-tm(b.s)),nt=N[dt]||'';
     if(it.length)it.forEach(x=>{const mm=mins(x);rows.push([dt,nm,x.x?'Áthúzva':'Munka',x.s,x.e,x.b||0,Math.floor(mm/60)+':'+pad(Math.round(mm%60)),x.p||0,nt])});
-    else if(M[dt]||nt)rows.push([dt,nm,M[dt]==='vac'?'Szabadság':M[dt]==='off'?'Szabadnap':'',"","","","","",nt]);
+    else if(M[dt]||nt)rows.push([dt,nm,mkL(M[dt],0),"","","","","",nt]);
   }
   const csv='\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
@@ -1057,8 +1063,8 @@ function renderT(){
     if(im.length&&ig.length)both++;else if(!im.length&&!ig.length)none++;
     const ho=holOf(dt),lv=holLVof(dt);
     let ch=im.map(x=>'<div class="chip tm">'+sh(x.s)+'–'+sh(x.e)+'</div>').join('')+ig.map(x=>'<div class="chip tg">'+sh(x.s)+'–'+sh(x.e)+'</div>').join('');
-    if(!im.length&&MM[dt])ch+='<div class="chip tm tf">'+(MM[dt]==='vac'?'szabi':'szabad')+'</div>';
-    if(!ig.length&&GM[dt])ch+='<div class="chip tg tf">'+(GM[dt]==='vac'?'szabi':'szabad')+'</div>';
+    if(!im.length&&MM[dt])ch+='<div class="chip tm tf">'+mkL(MM[dt],1,false).toLowerCase()+'</div>';
+    if(!ig.length&&GM[dt])ch+='<div class="chip tg tf">'+mkL(GM[dt],1,true)+'</div>';
     h+='<div class="cell'+((pre+d-1)%7>=5?' we':'')+(dt===todayIso?' today':'')+((ho&&ho[1]!=='w')||lv?' hol':'')+'" data-d="'+dt+'"><div class="dh"><div class="daynum">'+d+'</div><span class="wdn"><i class="f">'+WF[wi]+'</i><i class="a">'+WA[wi]+'</i></span></div>'+(ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':'HU: '+ho[0])+'</div>':'')+(lv?'<div class="hl h">'+esc('LV: '+lv[0])+'</div>':'')+'<div class="shifts">'+ch+evChips(dt)+'</div></div>';
   }
   const rest=(7-(pre+dim)%7)%7;for(let i=0;i<rest;i++)h+='<div class="cell out"></div>';
@@ -1073,7 +1079,7 @@ function openT(dt){
   $('m7t').textContent=new Date(dt+'T00:00:00').toLocaleDateString('hu-HU',{month:'long',day:'numeric'})+' · '+WF[wi];
   const blk=(name,col,arr,mk)=>{
     const its=arr.filter(x=>x.d===dt).sort((a,b)=>tm(a.s)-tm(b.s));
-    const body=its.length?its.map(x=>'<div class="ts">'+x.s+'–'+x.e+' · '+fmt(mins(x))+(x.x?' · áthúzva':'')+'</div>').join(''):'<div class="ts">'+(mk[dt]==='vac'?'Szabadság':mk[dt]==='off'?'Szabadnap':'Nincs beírva műszak')+'</div>';
+    const body=its.length?its.map(x=>'<div class="ts">'+x.s+'–'+x.e+' · '+fmt(mins(x))+(x.x?' · áthúzva':'')+'</div>').join(''):'<div class="ts">'+(mk[dt]?mkL(mk[dt],0,mk===GM):'Nincs beírva műszak')+'</div>';
     return '<div class="tdrow" style="--c:'+col+'"><div class="tt"><div class="tn">'+name+'</div>'+body+'</div></div>';
   };
   const ev=evOn(dt).map(o=>'<div class="tdrow" style="--c:'+EC[o.x.c||0]+'"><div class="tt"><div class="tn">'+esc(o.x.n)+'</div><div class="ts">'+(o.x.s?o.x.s+(o.x.e?'–'+o.x.e:''):'egész napos')+evLab(o.p)+'</div></div></div>').join('');
@@ -1092,6 +1098,7 @@ function viewUI(){
   document.body.classList.toggle('wg',who==='g');document.body.classList.toggle('wt',who==='t');
   document.querySelectorAll('#vtabs button').forEach(b=>b.classList.toggle('on',b.dataset.w===who));
   const g=who==='g';
+  document.querySelectorAll('.offl').forEach(b=>b.textContent=g?'OFF':'Szabadnap');
   $('paybox').style.display=g?'none':'';
   document.querySelector('#m2 h2').textContent=g?'Baba':'Bér';
   document.querySelector('#m2 .dow').textContent=g?'Gyorsgombok és mentés':'Beállítások';
@@ -1365,7 +1372,7 @@ function buildIcs(scope,alarm){
     out.push('END:VEVENT');n++;
   });
   Object.keys(M).filter(inR).sort().forEach(d=>{
-    out.push('BEGIN:VEVENT','UID:m-'+M[d]+'-'+d+'@munkanaptar','DTSTAMP:'+stamp,'SEQUENCE:'+seq,'DTSTART;VALUE=DATE:'+dd(d),'DTEND;VALUE=DATE:'+dd(addDays(d,1)),'SUMMARY:'+(M[d]==='vac'?'Szabadság':'Szabadnap'),'TRANSP:TRANSPARENT','END:VEVENT');n++;
+    out.push('BEGIN:VEVENT','UID:m-'+M[d]+'-'+d+'@munkanaptar','DTSTAMP:'+stamp,'SEQUENCE:'+seq,'DTSTART;VALUE=DATE:'+dd(d),'DTEND;VALUE=DATE:'+dd(addDays(d,1)),'SUMMARY:'+mkL(M[d],0),'TRANSP:TRANSPARENT','END:VEVENT');n++;
   });
   {
     const days=[];

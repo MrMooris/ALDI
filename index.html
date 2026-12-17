@@ -154,7 +154,7 @@ body:not(.wt) #lgt{display:none}
 .cell.hr{position:relative;padding-bottom:17px}
 .rst{position:absolute;right:5px;top:5px;white-space:nowrap;font-size:9.5px;line-height:1;font-weight:600;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:1px 4px;background:rgba(255,255,255,.03);font-variant-numeric:tabular-nums;pointer-events:none}
 .rst.lo{color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent)}
-@media(max-width:619px){.rst .rl,.nsl .rl,.rst .mo{display:none}}
+
 .nsl i{font-style:normal}
 @media(min-width:620px){.cell.hs .wdn{display:none}.rst{top:13px}}
 @media(max-width:480px){.rst{font-size:8px;right:2px;top:3px;padding:1px 2px}.cell.hr{padding-bottom:14px}}
@@ -200,7 +200,7 @@ body:not(.wt) #lgt{display:none}
 .chip .ct{font-weight:500;opacity:.9}
 .chip.wt{border-radius:12px;padding:4px 8px 5px;white-space:normal;line-height:1.2}
 .chip.wt .ct{display:block;font-size:.88em;font-weight:500;opacity:.85;margin-top:2px;padding-top:2px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 25%,transparent);white-space:normal;overflow-wrap:anywhere;letter-spacing:0}
-@media(max-width:619px){.chip .ct,.chip.wt .ct{display:none}.chip.wt{border-radius:99px;padding:3px 6px;white-space:nowrap}}
+
 div.shift-row{gap:5px}div.shift-row .time{flex:1 1 0;min-width:84px;font-size:15px}div.shift-row .del{padding:6px 8px;min-width:0}div.shift-row .strk{padding-left:8px;padding-right:8px}.shift-row .del{flex:0 0 auto}
 .shift-row .ttl{order:4;flex:1 1 100%;font-size:13px;font-weight:600}
 .lane::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--pd)}
@@ -218,9 +218,14 @@ div.shift-row{gap:5px}div.shift-row .time{flex:1 1 0;min-width:84px;font-size:15
 #tf{color:inherit!important}
 @media(max-width:619px){.lane{white-space:normal;border-radius:10px;font-size:9px;padding:3px 2px;letter-spacing:-.05em;line-height:1.15}.lane::before{width:4px;height:4px;margin-right:2px}}
 @media(max-width:400px){.lane{font-size:8.5px}}
-.tzs{display:none;position:absolute;top:4px;right:6px;z-index:5;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.03)}
+@media(max-width:619px){
+  .chip:not(.ev){white-space:normal!important;overflow:visible!important;line-height:1.15!important;border-radius:11px!important;padding-left:1px!important;padding-right:1px!important;letter-spacing:-.04em!important}
+  .chip.ev{border-radius:8px!important}
+}
+@media(max-width:400px){.lane::before{display:none}}
+.tzs{display:none;align-self:center;margin-left:12px;order:1;z-index:5;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.03)}
 body.wt .tzs{display:flex}
-.tzs button{height:16px;padding:0 4px;font-size:8.5px;font-weight:600;color:var(--dim);background:transparent;border:0;line-height:1}
+.tzs button{height:22px;padding:0 8px;font-size:10.5px;font-weight:600;color:var(--dim);background:transparent;border:0;line-height:1}
 .tzs button.on{background:rgba(255,255,255,.14);color:var(--text,#e9ecf5)}
 .wkok{color:#4fd18b}.wklow{color:#ffb26b}
 body.wg .badge.wrk{background:rgba(125,211,252,.14);border:1px solid rgba(125,211,252,.55);color:#9fdcff}
@@ -523,6 +528,32 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
   .nd{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media screen and (max-width:619px){
+  .chip .ct,.chip.wt .ct{display:block;font-size:6.5px;line-height:1.1;font-weight:500;letter-spacing:-.04em;white-space:normal;overflow-wrap:anywhere;margin-top:1px;border-top:0;padding-top:0}
+  .chip.wt{border-radius:10px;padding:2px 1px 3px;white-space:normal}
+  .lane .lt{display:block;font-size:6.5px;line-height:1.1;font-weight:500;letter-spacing:-.04em;white-space:normal;overflow-wrap:anywhere}
+  .rst{font-size:6.5px;line-height:1.1;white-space:normal;text-align:right;max-width:30px;padding:1px 2px;top:2px;right:1px;border-radius:4px}
+  .rst .rl{display:inline;font-weight:500}.rst .mo{display:none}
+  .hl{display:block;font-size:6.5px;line-height:1.1;white-space:normal;overflow-wrap:anywhere;max-height:2.3em}
+  .nt{display:block;font-size:6.5px;line-height:1.1;white-space:normal;overflow-wrap:anywhere;max-height:2.3em}
+  .cell.hs .shifts{margin-top:3px}.cell:has(.rst.ns) .shifts{margin-top:11px}
+}
+
+/* egységes, a cella szélességével arányos betűméret */
+.cell{container-type:inline-size}
+.cell .chip,.cell .lane,.cell .badge,.cell .rst,.cell .hl,.cell .nt{font-size:clamp(7px,calc(4.46px + 6cqw),14px)!important;letter-spacing:-.02em!important}
+.cell .chip .ct,.cell .lane .lt,.cell .chip .xl{font-size:1em!important;font-weight:500}
+.cell .chip,.cell .lane{padding-top:.28em!important;padding-bottom:.3em!important;line-height:1.2!important}
+.cell .chip.ev{line-height:1.2!important;max-height:none!important}
+.cell .rst{line-height:1.15!important}
+
+/* a sor mindig akkora, hogy a cella teljes tartalma kiférjen */
+@media(max-width:619px),(min-width:900px) and (min-height:820px){
+  .grid{grid-auto-rows:minmax(min-content,1fr)!important}
+  .cal{overflow-y:auto!important;scrollbar-width:none}
+  .cell{overflow:visible!important}
+}
 </style>
 </head>
 <body>
@@ -547,12 +578,11 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
       <div class="stat po"><div class="label" id="svl">Szabadság idén</div><div class="value" id="sv">0</div></div>
       <div class="pay po"><div><div class="pl">Fizetés napja</div><div class="pd" id="pd">—</div></div><div><div class="pvv" id="pamt">0 Ft</div><div class="ps" id="pnote"></div><div class="ps" id="pact"></div></div></div>
     </div>
-    <div class="tzs" id="tzs"><button type="button" data-z="LV">Latvia</button><button type="button" data-z="HU">Hungary</button></div>
   </header>
 
 
   <div class="navbar">
-    <div class="month-label" id="ml">—</div>
+    <div class="month-label" id="ml">—</div><div class="tzs" id="tzs"><button type="button" data-z="LV">Latvia</button><button type="button" data-z="HU">Hungary</button></div>
     <div class="legend" id="lgt"><span><i class="mm"></i>Babo</span><span><i class="gg"></i>Baba</span><span><i class="cf"></i>Közös szabad</span></div><div class="legend" id="lg1"><span><i class="am"></i>Délelőtt</span><span><i class="pm"></i>Délután</span><span><i class="hh"></i>Ünnepnap</span></div>
     <div class="navbtns">
       <button class="icon-btn gear2" id="undo2" title="Visszavonás (Ctrl+Z)" aria-label="Visszavonás">↶</button>
@@ -1269,7 +1299,7 @@ function renderT(){
     if(cfree){none++;if(!nextFree)nextFree=d+'.'}
     const ho=holOf(dt),lv=holLVof(dt);
     const lane=(c,t)=>t?'<div class="lane '+c+'">'+t+'</div>':'';
-    let mt=im.map(x=>sh(tzT('m',x.s))+'–'+sh(tzT('m',x.e))+(x.t?' '+esc(x.t):'')).join(' · '),mc='lm',gt=ig.map(x=>sh(tzT('g',x.s))+'–'+sh(tzT('g',x.e))+(x.t?' '+esc(x.t):'')).join(' · '),gc='lg';
+    let mt=im.map(x=>sh(tzT('m',x.s))+'–'+sh(tzT('m',x.e))+(x.t?'<span class="lt"> '+esc(x.t)+'</span>':'')).join(' · '),mc='lm',gt=ig.map(x=>sh(tzT('g',x.s))+'–'+sh(tzT('g',x.e))+(x.t?'<span class="lt"> '+esc(x.t)+'</span>':'')).join(' · '),gc='lg';
     if(!im.length&&MM[dt]){mt=mkL(MM[dt],1,false);mc='lm st-'+MM[dt]}
     if(!ig.length&&GM[dt]){gt=mkL(GM[dt],1,true);gc='lg st-'+GM[dt]}
     const ch=lane(mc,mt)+lane(gc,gt);

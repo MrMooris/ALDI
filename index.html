@@ -155,7 +155,10 @@ body:not(.wt) #lgt{display:none}
 .wtx{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(229,72,77,.1);border:1px solid rgba(229,72,77,.35);color:#ff9a9d;font-size:12.5px;line-height:1.4}
 .cell.cfree{box-shadow:inset 0 0 0 1.5px rgba(79,209,139,.65)}
 .legend#lgt i.cf{background:transparent;box-shadow:inset 0 0 0 1.5px #4fd18b}
-.tzb{height:20px;padding:0 7px;margin-left:4px;vertical-align:middle;border-radius:8px;border:1px solid rgba(255,122,200,.45);background:transparent;color:#ffa3d8;font-size:11px;font-weight:600}
+.tzs{display:none;position:absolute;top:4px;right:6px;z-index:5;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.03)}
+body.wt .tzs{display:flex}
+.tzs button{height:16px;padding:0 4px;font-size:8.5px;font-weight:600;color:var(--dim);background:transparent;border:0;line-height:1}
+.tzs button.on{background:rgba(255,255,255,.14);color:var(--text,#e9ecf5)}
 .wkok{color:#4fd18b}.wklow{color:#ffb26b}
 .gonly{display:none}body.wg .gonly{display:inline-block}
 .cell.sel{background:var(--amber-soft);box-shadow:inset 0 0 0 2px var(--amber)}
@@ -455,7 +458,7 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
 </head>
 <body>
 <div class="wrap">
-  <header>
+  <header style="position:relative">
     <div>
       <span class="eyebrow">Beosztás · ALDI</span><button class="sync" id="sync" type="button">…</button><div class="vtabs" id="vtabs"><button data-w="t">Együtt</button><button data-w="m">Babo</button><button data-w="g">Baba</button></div>
       <h1>Munkanaptár</h1>
@@ -463,7 +466,7 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
     </div>
     <div class="totals" id="tott">
       <div class="stat"><div class="label">Babo · óra / hó</div><div class="value" id="tm" style="color:#ffbe4d">0</div></div>
-      <div class="stat"><div class="label">Baba · óra / hó <button class="tzb" id="tzb" type="button">lett idő</button></div><div class="value" id="tg" style="color:#ffa3d8">0</div></div>
+      <div class="stat"><div class="label">Baba · óra / hó</div><div class="value" id="tg" style="color:#ffa3d8">0</div></div>
       <div class="stat"><div class="label">Közös szabad</div><div class="value" id="tf" style="color:#4fd18b">–</div></div>
     </div>
     <div class="totals" id="tot1">
@@ -475,6 +478,7 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
       <div class="stat po"><div class="label" id="svl">Szabadság idén</div><div class="value" id="sv">0</div></div>
       <div class="pay po"><div><div class="pl">Fizetés napja</div><div class="pd" id="pd">—</div></div><div><div class="pvv" id="pamt">0 Ft</div><div class="ps" id="pnote"></div><div class="ps" id="pact"></div></div></div>
     </div>
+    <div class="tzs" id="tzs"><button type="button" data-z="LV">Latvia</button><button type="button" data-z="HU">Hungary</button></div>
   </header>
 
 
@@ -788,7 +792,8 @@ function normMin(y,m){return S.mh>0?S.mh*60:workdaysHU(y,m)*(S.hrs||6)*60}
 const mkL=(v,sh,g)=>{if(g===undefined)g=who==='g';return v==='wrk'?(g?(sh?'DUTY':'Duty'):'Munka'):v==='vac'?(sh?'Szabi':'Szabadság'):v==='sby'?(sh?'STBY':'Standby'):(g?'OFF':(sh?'Szabad':'Szabadnap'))};
 const addT=(t,dm)=>{const v=((tm(t)+dm)%1440+1440)%1440;return pad(Math.floor(v/60))+':'+pad(v%60)};
 const weekKey=dt=>addDays(dt,-((new Date(dt+'T00:00:00').getDay()+6)%7));
-let tzHU=false;try{tzHU=localStorage.getItem('mf_tz')==='1'}catch(e){}
+let tzZ='HU';try{const z=localStorage.getItem('mf_tz');if(z==='LV'||z==='HU')tzZ=z}catch(e){}
+const tzT=(who2,t)=>tzZ==='LV'?(who2==='m'?addT(t,60):t):(who2==='g'?addT(t,-60):t);
 function warnsG(){
   const w={},add=(d,t)=>{const a=w[d]=w[d]||[];if(a.indexOf(t)<0)a.push(t)};
   const live=GL.filter(x=>!x.x).map(x=>{const st=new Date(x.d+'T'+x.s+':00').getTime();let en=new Date(x.d+'T'+x.e+':00').getTime();if(en<=st)en+=864e5;return{x:x,st:st,en:en}}).sort((a,b)=>a.st-b.st);
@@ -1098,7 +1103,7 @@ function renderT(){
   const pre=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
   const pf=y+'-'+pad(m+1),hasM=ML.some(x=>x.d.slice(0,7)===pf)||Object.keys(MM).some(k=>k.slice(0,7)===pf),hasG=GL.some(x=>x.d.slice(0,7)===pf)||Object.keys(GM).some(k=>k.slice(0,7)===pf);
   let h='',tM=0,tG=0,both=0,none=0,nM=0,nG=0,nextFree='';
-  $('tzb').textContent=tzHU?'magyar idő':'lett idő';
+  document.querySelectorAll('#tzs button').forEach(b=>b.classList.toggle('on',b.dataset.z===tzZ));
   for(let i=0;i<pre;i++)h+='<div class="cell out"></div>';
   for(let d=1;d<=dim;d++){
     const dt=iso(y,m,d),wi=new Date(y,m,d).getDay();
@@ -1107,7 +1112,7 @@ function renderT(){
     const wM=im.length||MM[dt]==='wrk'||MM[dt]==='sby',wG=ig.length||GM[dt]==='wrk'||GM[dt]==='sby',cfree=hasM&&hasG&&!wM&&!wG&&dt>=todayIso;
     if(cfree){none++;if(!nextFree)nextFree=d+'.'}
     const ho=holOf(dt),lv=holLVof(dt);
-    let ch=im.map(x=>'<div class="chip tm">'+sh(x.s)+'–'+sh(x.e)+'</div>').join('')+ig.map(x=>'<div class="chip tg">'+(tzHU?sh(addT(x.s,-60))+'–'+sh(addT(x.e,-60)):sh(x.s)+'–'+sh(x.e))+'</div>').join('');
+    let ch=im.map(x=>'<div class="chip tm">'+sh(tzT('m',x.s))+'–'+sh(tzT('m',x.e))+'</div>').join('')+ig.map(x=>'<div class="chip tg">'+sh(tzT('g',x.s))+'–'+sh(tzT('g',x.e))+'</div>').join('');
     if(!im.length&&MM[dt])ch+='<div class="chip tm tf">'+mkL(MM[dt],1,false).toLowerCase()+'</div>';
     if(!ig.length&&GM[dt])ch+='<div class="chip tg tf">'+mkL(GM[dt],1,true)+'</div>';
     h+='<div class="cell'+((pre+d-1)%7>=5?' we':'')+(dt===todayIso?' today':'')+(cfree?' cfree':'')+((ho&&ho[1]!=='w')||lv?' hol':'')+'" data-d="'+dt+'"><div class="dh"><div class="daynum">'+d+'</div><span class="wdn"><i class="f">'+WF[wi]+'</i><i class="a">'+WA[wi]+'</i></span></div>'+(ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':'HU: '+ho[0])+'</div>':'')+(lv?'<div class="hl h">'+esc('LV: '+lv[0])+'</div>':'')+'<div class="shifts">'+ch+evChips(dt)+'</div></div>';
@@ -1124,7 +1129,7 @@ function openT(dt){
   $('m7t').textContent=new Date(dt+'T00:00:00').toLocaleDateString('hu-HU',{month:'long',day:'numeric'})+' · '+WF[wi];
   const blk=(name,col,arr,mk)=>{const isG=arr===GL;
     const its=arr.filter(x=>x.d===dt).sort((a,b)=>tm(a.s)-tm(b.s));
-    const body=its.length?its.map(x=>'<div class="ts">'+x.s+'–'+x.e+(isG?' (LV) · '+addT(x.s,-60)+'–'+addT(x.e,-60)+' (HU)':'')+' · '+fmt(mins(x))+(x.x?' · áthúzva':'')+'</div>').join(''):'<div class="ts">'+(mk[dt]?mkL(mk[dt],0,mk===GM):'Nincs beírva műszak')+'</div>';
+    const body=its.length?its.map(x=>'<div class="ts">'+tzT(isG?'g':'m',x.s)+'–'+tzT(isG?'g':'m',x.e)+' ('+tzZ+')'+' · '+fmt(mins(x))+(x.x?' · áthúzva':'')+'</div>').join(''):'<div class="ts">'+(mk[dt]?mkL(mk[dt],0,mk===GM):'Nincs beírva műszak')+'</div>';
     return '<div class="tdrow" style="--c:'+col+'"><div class="tt"><div class="tn">'+name+'</div>'+body+'</div></div>';
   };
   const ev=evOn(dt).map(o=>'<div class="tdrow" style="--c:'+EC[o.x.c||0]+'"><div class="tt"><div class="tn">'+esc(o.x.n)+'</div><div class="ts">'+(o.x.s?o.x.s+(o.x.e?'–'+o.x.e:''):'egész napos')+evLab(o.p)+'</div></div></div>').join('');
@@ -1132,7 +1137,7 @@ function openT(dt){
   $('m7b').innerHTML=hh+blk('Babo','#f5a623',ML,MM)+blk('Baba','#ff7ac8',GL,GM)+ev;
   sel=dt;$('m7').classList.add('open');
 }
-$('tzb').onclick=()=>{tzHU=!tzHU;try{localStorage.setItem('mf_tz',tzHU?'1':'0')}catch(e){}renderT()};
+$('tzs').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;tzZ=b.dataset.z;try{localStorage.setItem('mf_tz',tzZ)}catch(e){}renderT()};
 function setWho(w){
   if(w===who)return;
   sync();who=w;bind();

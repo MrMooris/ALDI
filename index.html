@@ -153,8 +153,23 @@ body:not(.wt) #lgt{display:none}
 .selbtn.wrkb{color:#a9b4ff;border-color:rgba(124,140,255,.5)}
 .cell.warn .daynum::after{content:'⚠';color:var(--red);font-size:.75em;margin-left:3px}
 .wtx{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(229,72,77,.1);border:1px solid rgba(229,72,77,.35);color:#ff9a9d;font-size:12.5px;line-height:1.4}
-.cell.cfree{box-shadow:inset 0 0 0 1.5px rgba(79,209,139,.65)}
-.legend#lgt i.cf{background:transparent;box-shadow:inset 0 0 0 1.5px #4fd18b}
+.cell.cfree{background:rgba(255,255,255,.05)}
+.cell.cfree{position:relative}
+.cell.cfree::before{content:'';position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:#dfe5ff}
+.legend#lgt i.cf{background:#dfe5ff}
+.lane{display:block;border-left:3px solid;border-radius:6px;padding:3px 6px;font-size:11.5px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.lane.lm{background:rgba(245,166,35,.16);border-color:#f5a623;color:#ffc766}
+.lane.lg{background:rgba(255,122,200,.15);border-color:#ff7ac8;color:#ffb3df}
+.lane.st-off{background:transparent;color:var(--dim);font-weight:500;opacity:.8}
+.lane.lm.st-vac{background:rgba(245,166,35,.07);color:#d9a85c;font-weight:500}
+.lane.lg.st-vac{background:rgba(255,122,200,.07);color:#e09ac4;font-weight:500}
+.lane.lm.st-wrk{background:rgba(245,166,35,.16);color:#ffc766}
+.lane.lg.st-wrk{background:rgba(125,211,252,.14);color:#9fdcff}
+.lane.lg.st-sby{background:rgba(255,122,200,.07);color:#ff9ad5;}
+.lane.lm.st-sby{background:rgba(245,166,35,.07);color:#ffb26b;}
+#tf{color:inherit!important}
+@media(max-width:619px){.lane{font-size:9px;padding:2px 2px 2px 3px;border-left-width:2px;border-radius:4px;letter-spacing:-.04em;white-space:normal;line-height:1.1}}
+@media(max-width:400px){.lane{font-size:8.5px}}
 .tzs{display:none;position:absolute;top:4px;right:6px;z-index:5;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.03)}
 body.wt .tzs{display:flex}
 .tzs button{height:16px;padding:0 4px;font-size:8.5px;font-weight:600;color:var(--dim);background:transparent;border:0;line-height:1}
@@ -473,7 +488,7 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
     <div class="totals" id="tott">
       <div class="stat"><div class="label">Babo · óra / hó</div><div class="value" id="tm" style="color:#ffbe4d">0</div></div>
       <div class="stat"><div class="label">Baba · óra / hó</div><div class="value" id="tg" style="color:#ffa3d8">0</div></div>
-      <div class="stat"><div class="label">Közös szabad</div><div class="value" id="tf" style="color:#4fd18b">–</div></div>
+      <div class="stat"><div class="label">Közös szabad</div><div class="value" id="tf">–</div></div>
     </div>
     <div class="totals" id="tot1">
       <div class="stat"><div class="label">Műszak / hó</div><div class="value" id="sc">0</div></div>
@@ -1118,10 +1133,12 @@ function renderT(){
     const wM=im.length||MM[dt]==='wrk'||MM[dt]==='sby',wG=ig.length||GM[dt]==='wrk'||GM[dt]==='sby',cfree=hasM&&hasG&&!wM&&!wG&&dt>=todayIso;
     if(cfree){none++;if(!nextFree)nextFree=d+'.'}
     const ho=holOf(dt),lv=holLVof(dt);
-    let ch=im.map(x=>'<div class="chip tm">'+sh(tzT('m',x.s))+'–'+sh(tzT('m',x.e))+'</div>').join('')+ig.map(x=>'<div class="chip tg">'+sh(tzT('g',x.s))+'–'+sh(tzT('g',x.e))+'</div>').join('');
-    if(!im.length&&MM[dt])ch+='<div class="chip tm tf">'+mkL(MM[dt],1,false).toLowerCase()+'</div>';
-    if(!ig.length&&GM[dt])ch+='<div class="chip tg tf">'+mkL(GM[dt],1,true)+'</div>';
-    h+='<div class="cell'+((pre+d-1)%7>=5?' we':'')+(dt===todayIso?' today':'')+(cfree?' cfree':'')+((ho&&ho[1]!=='w')||lv?' hol':'')+'" data-d="'+dt+'"><div class="dh"><div class="daynum">'+d+'</div><span class="wdn"><i class="f">'+WF[wi]+'</i><i class="a">'+WA[wi]+'</i></span></div>'+(ho?'<div class="hl '+ho[1]+'">'+esc(ho[1]==='w'?'Munkanap':'HU: '+ho[0])+'</div>':'')+(lv?'<div class="hl h">'+esc('LV: '+lv[0])+'</div>':'')+'<div class="shifts">'+ch+evChips(dt)+'</div></div>';
+    const lane=(c,t)=>t?'<div class="lane '+c+'">'+t+'</div>':'';
+    let mt=im.map(x=>sh(tzT('m',x.s))+'–'+sh(tzT('m',x.e))).join(' · '),mc='lm',gt=ig.map(x=>sh(tzT('g',x.s))+'–'+sh(tzT('g',x.e))).join(' · '),gc='lg';
+    if(!im.length&&MM[dt]){mt=mkL(MM[dt],1,false);mc='lm st-'+MM[dt]}
+    if(!ig.length&&GM[dt]){gt=mkL(GM[dt],1,true);gc='lg st-'+GM[dt]}
+    const ch=lane(mc,mt)+lane(gc,gt);
+    h+='<div class="cell'+((pre+d-1)%7>=5?' we':'')+(dt===todayIso?' today':'')+(cfree?' cfree':'')+((ho&&ho[1]!=='w')||lv?' hol':'')+'" data-d="'+dt+'"><div class="dh"><div class="daynum">'+d+'</div><span class="wdn"><i class="f">'+WF[wi]+'</i><i class="a">'+WA[wi]+'</i></span></div>'+((ho||lv)?'<div class="hl '+(ho?ho[1]:'h')+'">'+esc(ho&&ho[1]==='w'&&!lv?'Munkanap':(ho&&ho[1]!=='w'&&lv&&ho[0]===lv[0]?ho[0]:[ho&&ho[1]!=='w'?'HU: '+ho[0]:'',lv?'LV: '+lv[0]:''].filter(Boolean).join(' · ')))+'</div>':'')+'<div class="shifts">'+ch+evChips(dt)+'</div></div>';
   }
   const rest=(7-(pre+dim)%7)%7;for(let i=0;i<rest;i++)h+='<div class="cell out"></div>';
   $('grid').innerHTML=h;

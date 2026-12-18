@@ -567,6 +567,48 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
 .cell .lane:has(.lt){border-radius:12px!important}
 .cell .rst{font-size:calc(clamp(5.5px,calc(3.6px + 4.9cqw),12px) * .82)!important;font-weight:600!important}
 .cell .chip.wt .ct,.cell .lane .lt{margin-top:.3em!important;padding-top:.3em!important;line-height:1.15!important}
+
+/* ---- Napnézet (kinagyított nap, telefonon) ---- */
+.zv{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,7,12,.62);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.zv.open{display:flex}
+.zc{width:100%;max-width:420px;max-height:84vh;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);transform-origin:0 0;touch-action:pan-y}
+.zh{padding:16px 18px 10px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.zh h2{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:23px;font-weight:600;letter-spacing:-.02em;text-transform:capitalize}
+.zb{padding:2px 18px 14px;overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:90px}
+.zsh{border:1px solid var(--line);border-radius:14px;background:var(--bg-2);padding:9px 12px;text-align:center}
+.zsh .zt{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:21px;font-weight:700;color:var(--amber-hi)}
+.zsh .zl{height:1px;background:var(--line);margin:6px 0 5px}
+.zsh .zr{font-size:14px;font-weight:500;color:var(--text);overflow-wrap:anywhere}
+.zsh .zm{font-size:12.5px;color:var(--dim);margin-top:4px}
+.zsh.x .zt{text-decoration:line-through;text-decoration-color:var(--red);opacity:.65}
+.zmark{align-self:center;border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-weight:700;color:var(--text);background:var(--bg-2)}
+.zinf{font-size:13px;color:var(--dim);text-align:center}
+.zinf b{color:#b9a3ff;font-weight:600}
+.zev{display:flex;gap:8px;align-items:center;font-size:13.5px;border:1px solid var(--line-soft);border-radius:12px;padding:7px 10px;background:var(--bg-2)}
+.zev::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ec,var(--amber));flex:none}
+.zev small{color:var(--dim);margin-left:auto;font-size:11.5px}
+.znote{font-size:13.5px;border-left:3px solid var(--line);padding:2px 0 2px 10px;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.zempty{text-align:center;color:var(--dim);font-size:13.5px;padding:14px 0}
+.zmk{display:none;gap:6px;padding:0 14px 10px;flex-wrap:wrap;justify-content:center}
+.zmk.open{display:flex}
+.zmk button{padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface-2);font-size:12.5px;font-weight:600;color:var(--text)}
+.zmk button.on{border-color:var(--amber);color:var(--amber-hi)}
+.zline{height:1px;background:var(--line)}
+.zbar{display:flex;justify-content:space-around;gap:2px;padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px))}
+.zbar button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;color:var(--dim);background:none}
+.zbar button i{font-style:normal;font-size:19px;line-height:1.1}
+.zbar button span{font-size:10px;font-weight:600}
+.zbar button:active{background:var(--surface-2)}
+.zbar button.arm{background:rgba(229,72,77,.18);color:#ff9a9d}
+body.wg .zplus{display:none}
+@media(min-width:620px){.zv{display:none!important}}
+
+/* PC / tablet: nagyobb, méretarányos betű */
+@media(min-width:620px){
+.cell .chip,.cell .lane,.cell .badge,.cell .rst,.cell .hl,.cell .nt{font-size:clamp(11px,calc(5px + 5.6cqw),19px)!important}
+.cell.cfree::after{font-size:clamp(11px,calc(5px + 5.6cqw),19px)!important}
+.cell .rst{font-size:calc(clamp(11px,calc(5px + 5.6cqw),19px) * .82)!important}
+}
 </style>
 </head>
 <body>
@@ -680,6 +722,21 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
     <div class="qrow"><button class="save" id="eadd" style="flex:1">Program hozzáadása</button><button class="selbtn" id="ecancel" style="display:none">Mégse</button></div>
     <label style="margin-top:16px">Jegyzet erre a napra</label>
     <textarea id="note" rows="2" maxlength="300" placeholder="pl. helyettesítés, korábban jöttem el"></textarea>
+  </div>
+</div></div>
+
+<div class="zv" id="zv"><div class="zc" id="zc">
+  <div class="zh"><div><div class="dow" id="zdw"></div><h2 id="zdt"></h2><div class="holnote" id="zhol"></div></div><button class="close-x" id="zx" aria-label="Bezár">×</button></div>
+  <div class="zb" id="zb"></div>
+  <div class="zmk" id="zmk"></div>
+  <div class="zline"></div>
+  <div class="zbar" id="zbar">
+    <button type="button" data-z="edit"><i>✏️</i><span>Szerkeszt</span></button>
+    <button type="button" data-z="add"><i>＋</i><span>Műszak</span></button>
+    <button type="button" data-z="mark"><i>🏷️</i><span>Jelölés</span></button>
+    <button type="button" data-z="note"><i>📝</i><span>Jegyzet</span></button>
+    <button type="button" data-z="plus" class="zplus"><i>⏱</i><span>Plusz</span></button>
+    <button type="button" data-z="del"><i>🗑</i><span>Törlés</span></button>
   </div>
 </div></div>
 
@@ -1107,8 +1164,72 @@ function pasteTo(dt){
   selUI();render();if(n)toast('Átmásolva',1);
   if(!n)alert('Nem másoltam semmit, mert ott már minden megvan.');
 }
-$('grid').onclick=e=>{const c=e.target.closest('.cell[data-d]');if(!c)return;const dt=c.dataset.d;if(who==='t'){openT(dt);return}if(selMode){if(copySrc){pasteTo(dt);return}picked.has(dt)?picked.delete(dt):picked.add(dt);c.classList.toggle('sel');selUI()}else openDay(dt)};
+$('grid').onclick=e=>{const c=e.target.closest('.cell[data-d]');if(!c)return;const dt=c.dataset.d;if(who==='t'){openT(dt);return}if(selMode){if(copySrc){pasteTo(dt);return}picked.has(dt)?picked.delete(dt):picked.add(dt);c.classList.toggle('sel');selUI()}else if(isPh())zOpen(dt,c);else openDay(dt)};
 let xe=null;
+
+/* ---------- Napnézet: a nap kinagyodik (csak telefonon) ---------- */
+const isPh=()=>window.matchMedia('(max-width:619px)').matches;
+let zdt=null,zdq=0;
+function zRender(){
+  const dt=zdt;if(!dt)return;const d=new Date(dt+'T00:00:00');
+  $('zdw').textContent=d.toLocaleDateString('hu-HU',{weekday:'long'});
+  $('zdt').textContent=d.toLocaleDateString('hu-HU',{month:'long',day:'numeric'});
+  {const ho=holOf(dt);$('zhol').textContent=ho?ho[0]:''}
+  const g=who==='g',h=[];
+  if(M[dt])h.push('<div class="zmark">'+mkL(M[dt],0,g)+'</div>');
+  L.filter(x=>x.d===dt).sort((a,b)=>tm(a.s)-tm(b.s)).forEach(x=>{
+    h.push('<div class="zsh'+(x.x?' x':'')+'"><div class="zt">'+x.s+'–'+x.e+'</div>'+(x.t?'<div class="zl"></div><div class="zr">'+esc(x.t)+'</div>':'')+'<div class="zm">'+(x.x?'áthúzva':fmt(mins(x))+(x.p?' · +'+xlab(x.p):''))+'</div></div>')});
+  if(g){const r=restG()[dt],ns=nsG().prev[dt];
+    if(r!=null)h.push('<div class="zinf">'+(ns?'<b>Layover '+esc(ns.apt)+'</b> · ':'Rest ')+rstF(r)+'</div>');
+    const w=warnsG()[dt];if(w)h.push('<div class="wtx">⚠ '+w.map(esc).join('<br>⚠ ')+'</div>')}
+  evOn(dt).forEach(o=>{const x=o.x;h.push('<div class="zev" style="--ec:'+EC[x.c||0]+'"><span>'+(x.s?x.s+(x.e?'–'+x.e:'')+' ':'')+esc(x.n)+'</span><small>'+(x.s?'':'egész napos')+evLab(o.p).replace(/^\s*·\s*/,'')+'</small></div>')});
+  if(N[dt])h.push('<div class="znote">'+esc(N[dt])+'</div>');
+  if(!h.length)h.push('<div class="zempty">Nincs bejegyzés erre a napra</div>');
+  $('zb').innerHTML=h.join('');
+  const opts=g?['wrk','off','sby','vac']:['wrk','off','vac'];
+  $('zmk').innerHTML=opts.map(v=>'<button type="button" data-zm="'+v+'" class="'+(M[dt]===v?'on':'')+'">'+mkL(v,0,g)+'</button>').join('');
+}
+function zRect(dt){const c=document.querySelector('.cell[data-d="'+dt+'"]');return c?c.getBoundingClientRect():null}
+function zOpen(dt,cell){
+  zdt=dt;sel=dt;zdq=0;$('zmk').classList.remove('open');zRender();
+  const zv=$('zv'),zc=$('zc');zv.classList.add('open');
+  const r=(cell||document.querySelector('.cell[data-d="'+dt+'"]')).getBoundingClientRect(),f=zc.getBoundingClientRect();
+  if(zc.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    zv.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});
+    zc.animate([{transform:'translate('+(r.left-f.left)+'px,'+(r.top-f.top)+'px) scale('+(r.width/f.width)+','+(r.height/f.height)+')',borderRadius:'8px',opacity:.55},{transform:'none',borderRadius:'22px',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.85,.25,1)'});
+    $('zb').animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:300});
+  }
+}
+function zClose(anim){
+  const zv=$('zv');if(!zv.classList.contains('open'))return;
+  const dt=zdt,zc=$('zc'),r=zRect(dt),f=zc.getBoundingClientRect();zdt=null;
+  const done=()=>{zv.classList.remove('open')};
+  if(anim!==false&&r&&zc.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    zv.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-in',fill:'forwards'});
+    const a=zc.animate([{transform:'none',opacity:1},{transform:'translate('+(r.left-f.left)+'px,'+(r.top-f.top)+'px) scale('+(r.width/f.width)+','+(r.height/f.height)+')',opacity:.3}],{duration:240,easing:'cubic-bezier(.4,0,.8,.3)',fill:'forwards'});
+    a.onfinish=()=>{done();zv.getAnimations().forEach(x=>x.cancel());zc.getAnimations().forEach(x=>x.cancel())};
+  }else done();
+}
+$('zx').onclick=()=>zClose();
+$('zv').addEventListener('click',e=>{if(e.target===$('zv'))zClose()});
+{let y0=null;const zc=$('zc');
+ zc.addEventListener('touchstart',e=>{y0=e.target.closest('.zb')&&$('zb').scrollTop>0?null:e.touches[0].clientY},{passive:true});
+ zc.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>90)zClose();y0=null},{passive:true})}
+$('zmk').addEventListener('click',e=>{const b=e.target.closest('[data-zm]');if(!b)return;const v=b.dataset.zm,dt=zdt;
+  if(M[dt]===v){delete M[dt];save();render();toast('Jelölés törölve',1)}else setMarks([dt],v);zRender()});
+$('zbar').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const a=b.dataset.z,dt=zdt;if(!dt)return;
+  if(a!=='del'){zdq=0;$('zbar').querySelector('[data-z=del] span').textContent='Törlés';$('zbar').querySelector('[data-z=del]').classList.remove('arm')}
+  if(a==='mark'){$('zmk').classList.toggle('open');return}
+  if(a==='del'){const db=b;if(!zdq){zdq=1;db.querySelector('span').textContent='Biztos?';db.classList.add('arm');setTimeout(()=>{zdq=0;db.querySelector('span').textContent='Törlés';db.classList.remove('arm')},2500);return}
+    zdq=0;db.querySelector('span').textContent='Törlés';db.classList.remove('arm');
+    L=L.filter(x=>x.d!==dt);delete M[dt];delete N[dt];save();render();zRender();toast('Törölve',1);return}
+  zClose(false);openDay(dt);
+  if(a==='add')setTimeout(()=>$('add').scrollIntoView({block:'center',behavior:'smooth'}),60);
+  if(a==='note')setTimeout(()=>{$('note').scrollIntoView({block:'center',behavior:'smooth'})},60);
+  if(a==='plus'){const t=L.filter(x=>x.d===dt&&!x.x)[0];if(t){xe=t.id;openDay(dt)}else toast('Nincs műszak erre a napra',0)}
+});
+{const r0=render;render=function(){r0.apply(this,arguments);if(zdt&&$('zv').classList.contains('open'))zRender()}}
+
 $('sl').onclick=e=>{
   const xo=e.target.closest('[data-xo]');if(xo){xe=xe==xo.dataset.xo?null:xo.dataset.xo;openDay(sel);return}
   const xp=e.target.closest('[data-xp],[data-xc]');

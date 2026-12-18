@@ -601,6 +601,21 @@ textarea:focus{outline:none;border-color:var(--amber-line)}
 .zbar button:active{background:var(--surface-2)}
 .zbar button.arm{background:rgba(229,72,77,.18);color:#ff9a9d}
 body.wg .zplus{display:none}
+
+.zc .zt1{display:none}
+.zc.zt .zbar button:not(.zt1){display:none}
+.zc.zt .zt1{display:flex;flex-direction:row;justify-content:center;gap:8px;padding:12px 6px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)}
+.zc.zt .zt1 span{font-size:12.5px}
+.zc.zt .zbar{gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.zc.zt .zb1{border-color:rgba(245,166,35,.55);color:#ffc15e}
+.zc.zt .zb2{border-color:rgba(255,122,200,.55);color:#ffa3d8}
+.zc.zt .zt1 i{font-size:15px}
+.zp{border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%);border:1px solid color-mix(in srgb,var(--c) 38%,var(--line));padding:10px;display:flex;flex-direction:column;gap:7px}
+.zpn{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:700;font-size:15px;color:var(--c);display:flex;align-items:center;gap:7px}
+.zpn::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.zp .zsh{background:rgba(8,9,16,.45)}
+.zp .zsh .zt{color:var(--c)}
+.zp .zempty{padding:6px 0}
 @media(min-width:620px){.zv{display:none!important}}
 
 /* PC / tablet: mérsékelten nagyobb, méretarányos betű */
@@ -737,6 +752,8 @@ body.wg .zplus{display:none}
     <button type="button" data-z="note"><i>📝</i><span>Jegyzet</span></button>
     <button type="button" data-z="plus" class="zplus"><i>⏱</i><span>Plusz</span></button>
     <button type="button" data-z="del"><i>🗑</i><span>Törlés</span></button>
+    <button type="button" data-z="eb" class="zt1 zb1"><i>✏️</i><span>Babo szerkesztése</span></button>
+    <button type="button" data-z="eg" class="zt1 zb2"><i>✏️</i><span>Baba szerkesztése</span></button>
   </div>
 </div></div>
 
@@ -1164,7 +1181,7 @@ function pasteTo(dt){
   selUI();render();if(n)toast('Átmásolva',1);
   if(!n)alert('Nem másoltam semmit, mert ott már minden megvan.');
 }
-$('grid').onclick=e=>{const c=e.target.closest('.cell[data-d]');if(!c)return;const dt=c.dataset.d;if(who==='t'){openT(dt);return}if(selMode){if(copySrc){pasteTo(dt);return}picked.has(dt)?picked.delete(dt):picked.add(dt);c.classList.toggle('sel');selUI()}else if(isPh())zOpen(dt,c);else openDay(dt)};
+$('grid').onclick=e=>{const c=e.target.closest('.cell[data-d]');if(!c)return;const dt=c.dataset.d;if(who==='t'){if(isPh())zOpen(dt,c);else openT(dt);return}if(selMode){if(copySrc){pasteTo(dt);return}picked.has(dt)?picked.delete(dt):picked.add(dt);c.classList.toggle('sel');selUI()}else if(isPh())zOpen(dt,c);else openDay(dt)};
 let xe=null;
 
 /* ---------- Napnézet: a nap kinagyodik (csak telefonon) ---------- */
@@ -1175,6 +1192,18 @@ function zRender(){
   $('zdw').textContent=d.toLocaleDateString('hu-HU',{weekday:'long'});
   $('zdt').textContent=d.toLocaleDateString('hu-HU',{month:'long',day:'numeric'});
   {const ho=holOf(dt);$('zhol').textContent=ho?ho[0]:''}
+  $('zc').classList.toggle('zt',who==='t');
+  if(who==='t'){
+    const hh=[];
+    const blk=(name,col,arr,mk,isG)=>{const its=arr.filter(x=>x.d===dt).sort((a,b)=>tm(a.s)-tm(b.s));
+      let b='<div class="zp" style="--c:'+col+'"><div class="zpn">'+name+'</div>';
+      if(its.length)b+=its.map(x=>'<div class="zsh'+(x.x?' x':'')+'"><div class="zt">'+tzT(isG?'g':'m',x.s)+'–'+tzT(isG?'g':'m',x.e)+'</div>'+(x.t?'<div class="zl"></div><div class="zr">'+esc(x.t)+'</div>':'')+'<div class="zm">'+(x.x?'áthúzva':fmt(mins(x))+' · '+tzZ)+'</div></div>').join('');
+      else b+='<div class="zempty">'+(mk[dt]?mkL(mk[dt],0,isG):'Nincs beírva műszak')+'</div>';
+      return b+'</div>'};
+    {const a=holOf(dt),l=holLVof(dt);const t=[a&&a[1]!=='w'?'🇭🇺 '+a[0]:'',l?'🇱🇻 '+l[0]:''].filter(Boolean);if(a&&a[1]!=='w'&&l&&a[0]===l[0])hh.push('<div class="zinf">🇭🇺 🇱🇻 '+esc(a[0])+'</div>');else if(t.length)hh.push('<div class="zinf">'+t.map(esc).join(' &nbsp;·&nbsp; ')+'</div>')}
+    hh.push(blk('Babo','#f5a623',ML,MM,false),blk('Baba','#ff7ac8',GL,GM,true));
+    evOn(dt).forEach(o=>{const x=o.x;hh.push('<div class="zev" style="--ec:'+EC[x.c||0]+'"><span>'+(x.s?x.s+(x.e?'–'+x.e:'')+' ':'')+esc(x.n)+'</span><small>'+(x.s?'':'egész napos')+evLab(o.p).replace(/^\s*·\s*/,'')+'</small></div>')});
+    $('zb').innerHTML=hh.join('');$('zhol').textContent='';$('zmk').classList.remove('open');return}
   const g=who==='g',h=[];
   if(M[dt])h.push('<div class="zmark">'+mkL(M[dt],0,g)+'</div>');
   L.filter(x=>x.d===dt).sort((a,b)=>tm(a.s)-tm(b.s)).forEach(x=>{
@@ -1223,6 +1252,7 @@ $('zbar').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!
   if(a==='del'){const db=b;if(!zdq){zdq=1;db.querySelector('span').textContent='Biztos?';db.classList.add('arm');setTimeout(()=>{zdq=0;db.querySelector('span').textContent='Törlés';db.classList.remove('arm')},2500);return}
     zdq=0;db.querySelector('span').textContent='Törlés';db.classList.remove('arm');
     L=L.filter(x=>x.d!==dt);delete M[dt];delete N[dt];save();render();zRender();toast('Törölve',1);return}
+  if(a==='eb'||a==='eg'){zClose(false);setWho(a==='eb'?'m':'g');openDay(dt);return}
   zClose(false);openDay(dt);
   if(a==='add')setTimeout(()=>$('add').scrollIntoView({block:'center',behavior:'smooth'}),60);
   if(a==='note')setTimeout(()=>{$('note').scrollIntoView({block:'center',behavior:'smooth'})},60);
